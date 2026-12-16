@@ -16,11 +16,11 @@
 // capture can still be built, just honestly marked `headingFrame:
 // "magnetic"` (see `RoomCaptureGeometry.northRotation`, which then reports
 // `frame.north.referenceFrame: "magnetic"` regardless of what the caller
-// passed in, exactly like `sdks/fixtures/vastu-room-capture/magnetic-frame.json`).
+// passed in, exactly like the shared room-capture fixture `magnetic-frame.json`).
 //
 // UNVERIFIED ON A DEVICE: the iOS Simulator has no compass, so this file's
 // actual sampling behaviour (as opposed to its compile-time shape) has not
-// run. `sdks/ios-acceptance`'s 2026-09-23 lab notes (see that module's
+// run. the iOS acceptance app's 2026-09-23 lab notes (see that module's
 // README) found the *existing* `VastuArView.swift` compass path needed two
 // fixes for exactly this kind of gap (heading-filter-off + report-once);
 // the same class of defect is plausible here and would only surface on a

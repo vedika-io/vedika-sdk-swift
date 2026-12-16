@@ -2232,8 +2232,6 @@ private func readVastuArCaptureMergeDataPairResidualsItem(_ value: VastuArCaptur
 
 private func readVastuArCaptureMergeDataPricing(_ value: VastuArCaptureMergeDataPricing) -> [String: Any] {
     [
-        "attributableCostUsd": (value.attributableCostUsd as Any?) ?? NSNull(),
-        "markupMultiplier": (value.markupMultiplier as Any?) ?? NSNull(),
         "computedPriceUsd": (value.computedPriceUsd as Any?) ?? NSNull(),
         "settledChargeUsd": (value.settledChargeUsd as Any?) ?? NSNull(),
         "settlement": (value.settlement as Any?) ?? NSNull(),
@@ -2242,8 +2240,6 @@ private func readVastuArCaptureMergeDataPricing(_ value: VastuArCaptureMergeData
 
 private func readVastuPlotFromSurveyDataPricing(_ value: VastuPlotFromSurveyDataPricing) -> [String: Any] {
     [
-        "attributableCostUsd": (value.attributableCostUsd as Any?) ?? NSNull(),
-        "markupMultiplier": (value.markupMultiplier as Any?) ?? NSNull(),
         "computedPriceUsd": (value.computedPriceUsd as Any?) ?? NSNull(),
         "settledChargeUsd": (value.settledChargeUsd as Any?) ?? NSNull(),
         "settlement": (value.settlement as Any?) ?? NSNull(),

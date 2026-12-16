@@ -3,14 +3,32 @@
 Native Swift client for the [Vedika](https://vedika.io) astrology API, covering the
 Vastu surface and the AR view. URLSession only — no external dependencies.
 
-This repository is a mirror. The source of truth is `sdks/swift/` in the Vedika
+This repository is a mirror. The source of truth is the Swift package in the Vedika
 monorepo; the package lives here at the repository root because SwiftPM cannot
 resolve a package from a subdirectory of a larger repository.
+
+## Ask a question
+
+```swift
+let client = try VedikaClient(apiKey: key)  // on your server or a loopback proxy
+let answer = try await client
+    .streamQuestion("Career kaisa rahega?", birthDetails: birth)
+    .finalAnswer { event in if let text = event.text { print(text, terminator: "") } }
+
+if let ask = answer.askUser, let id = answer.conversationId {
+    let pick = ask.questions[0].options[0].label
+    _ = try await client.replyToAskUser([pick], conversationId: id, birthDetails: birth).finalAnswer()
+}
+```
+
+`ask` returns the whole reply at once. Leaving the `for try await` loop, or
+cancelling its task, stops the request. Photos go in `images` (base64, data URI
+or https URL) with `speed: "pro-ultra"`.
 
 ## Install
 
 ```swift
-.package(url: "https://github.com/vedika-io/vedika-sdk-swift.git", from: "1.4.2")
+.package(url: "https://github.com/vedika-io/vedika-sdk-swift.git", from: "1.5.0")
 ```
 
 Then add `VedikaSDK` to your target's dependencies. For the coached RoomPlan
@@ -209,6 +227,10 @@ result.registration.describe()  // the stated shared-point error
 - The stated error is the agreement of your picked points (RMS and maximum, in
   metres), not survey or house accuracy. A response that does not match what was
   sent throws `FloorMergeResponseError`; keep the original scans.
+
+## Changes
+
+- Paid Vastu pricing models carry the price only: read `price`, `computedPriceUsd` or `settledChargeUsd`. In earlier releases, reading one of the removed pricing accessors now crashes, because the API no longer sends it.
 
 ## Keys
 

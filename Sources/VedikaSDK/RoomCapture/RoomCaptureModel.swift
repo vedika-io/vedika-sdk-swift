@@ -3,9 +3,9 @@ import Foundation
 /// Native room capture for ARKit (and, by the same shape, RoomPlan's manual
 /// fallback and ARCore): tap/closeAt/undo/startRoom/addNorthSample/toSession/
 /// build. A line-for-line Swift port of `RoomCaptureModel` in
-/// `sdks/android-ar/src/main/kotlin/io/vedika/sdk/ar/RoomCaptureModel.kt`,
+/// the Android AR module (`RoomCaptureModel.kt`),
 /// itself a port of `createCaptureModel` in
-/// `web/vedika-public/js/vastu/room-capture-webxr.js` — see that file's header
+/// the web `room-capture-webxr.js` — see that file's header
 /// for what this pure model does and does not claim.
 ///
 /// This class touches no UIKit, ARKit or RoomPlan type — a capture

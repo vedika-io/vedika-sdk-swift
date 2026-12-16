@@ -4634,8 +4634,6 @@ public struct VastuArCaptureMergeDataPairResidualsItem {
 public struct VastuArCaptureMergeDataPricing {
     public let raw: [String: Any]
     public init(raw: [String: Any]) { self.raw = raw }
-    public var attributableCostUsd: String { (raw["attributableCostUsd"] as? String)! }
-    public var markupMultiplier: Int { vastuInt(raw["markupMultiplier"])! }
     public var computedPriceUsd: String { (raw["computedPriceUsd"] as? String)! }
     public var settledChargeUsd: String { (raw["settledChargeUsd"] as? String)! }
     public var settlement: String { (raw["settlement"] as? String)! }
@@ -6027,15 +6025,10 @@ public struct VastuPlanImportDataPricing {
     public let raw: [String: Any]
     public init(raw: [String: Any]) { self.raw = raw }
     public var currency: String { (raw["currency"] as? String)! }
-    public var attributableCost: String { (raw["attributableCost"] as? String)! }
-    public var modelCost: String { (raw["modelCost"] as? String)! }
-    public var computeCost: String { (raw["computeCost"] as? String)! }
-    public var markup: Int { vastuInt(raw["markup"])! }
     public var price: String { (raw["price"] as? String)! }
     public var unit: String { (raw["unit"] as? String)! }
     public var walletRounding: String { (raw["walletRounding"] as? String)! }
     public var computedPrice: String { (raw["computedPrice"] as? String)! }
-    public var deliveryCost: String { (raw["deliveryCost"] as? String)! }
 }
 
 public struct VastuPlanImportDxfDataPlanPlot {
@@ -6321,8 +6314,6 @@ public struct VastuPlanOptimizeDataPlotRegion {
 public struct VastuPlotFromSurveyDataPricing {
     public let raw: [String: Any]
     public init(raw: [String: Any]) { self.raw = raw }
-    public var attributableCostUsd: String { (raw["attributableCostUsd"] as? String)! }
-    public var markupMultiplier: Int { vastuInt(raw["markupMultiplier"])! }
     public var computedPriceUsd: String { (raw["computedPriceUsd"] as? String)! }
     public var settledChargeUsd: String { (raw["settledChargeUsd"] as? String)! }
     public var settlement: String { (raw["settlement"] as? String)! }
@@ -9173,8 +9164,8 @@ public enum VastuContracts {
 /// ships the 12 client methods that reach all of them, including the two
 /// escape hatches, `vastu` and `vastuReference`, for any op/table that
 /// doesn't have its own named method). Mirrors
-/// `sdks/android/src/main/kotlin/io/vedika/sdk/VastuService.kt` and
-/// `sdks/flutter/lib/src/services/astrology_service.dart` (lines 206-312).
+/// the Android `VastuService.kt` and
+/// the Flutter `astrology_service.dart` (lines 206-312).
 ///
 /// Vastu takes a BUILDING (plot polygon, room list, compass zone), never a
 /// birth chart — do not pass birth-details params here.

@@ -1,8 +1,8 @@
 import Foundation
 
 /// Base error for all Vedika API errors. Mirrors
-/// `sdks/android/.../exceptions/VedikaExceptions.kt`'s `VedikaApiError` and
-/// `sdks/flutter/lib/src/exceptions.dart`.
+/// the Android `VedikaExceptions.kt`'s `VedikaApiError` and
+/// the Flutter `exceptions.dart`.
 ///
 /// A class hierarchy (not an enum) on purpose: `catch let e as
 /// VedikaApiError` matches any of the subclasses below too, the same
@@ -11,7 +11,7 @@ import Foundation
 ///
 /// Only the 5 classes the Flutter SDK proved sufficient are ported here
 /// (design note: "do not
-/// build error-type parity beyond the 5 classes sdks/flutter already
+/// build error-type parity beyond the 5 classes the Flutter SDK already
 /// defines"). Dart's 6th class, `VedikaSubscriptionError` (HTTP 403), is
 /// intentionally NOT ported — a 403 falls through to the generic
 /// `VedikaApiError` via `VedikaClient`'s response-status `switch` (its

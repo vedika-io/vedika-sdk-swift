@@ -2,7 +2,7 @@
 // UIKit/ARKit/RoomPlan/CoreLocation import anywhere in this file: this file,
 // `RoomCaptureGeometry.swift` and `RoomCaptureModel.swift` must build and run
 // under a plain `swift build`/`swift test` on macOS, exactly like the JVM
-// port (`sdks/android-ar/src/main/kotlin/io/vedika/sdk/ar/RoomCaptureTypes.kt`)
+// port (the Android AR module (`RoomCaptureTypes.kt`))
 // builds on a bare JVM — see that file's header for why that matters for
 // cross-platform parity (this is a line-for-line Swift port of it).
 

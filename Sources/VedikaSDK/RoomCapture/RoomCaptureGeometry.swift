@@ -3,11 +3,11 @@ import Foundation
 /// AR room capture -> `VastuRoomCapture`, the body `ar/room-capture` takes.
 ///
 /// A line-for-line Swift port of `RoomCaptureGeometry` in
-/// `sdks/android-ar/src/main/kotlin/io/vedika/sdk/ar/RoomCaptureGeometry.kt`,
-/// itself a port of `web/vedika-public/js/vastu/room-capture-geometry.js`
+/// the Android AR module (`RoomCaptureGeometry.kt`),
+/// itself a port of the web `room-capture-geometry.js`
 /// (plus the circular-bearing helpers it borrows from `heading-provider.js`).
 /// `RoomCaptureGeometryTests` runs the same shared fixtures
-/// (`sdks/fixtures/vastu-room-capture/*.json`) through this port and asserts
+/// (the shared room-capture fixture `*.json`) through this port and asserts
 /// the same expected capture, within 1e-6 — the server, JS, Kotlin and Swift
 /// implementations must never silently drift apart. Do not change rounding,
 /// ordering, or the sign convention here without re-checking those fixtures.

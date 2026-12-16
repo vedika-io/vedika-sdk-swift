@@ -10,13 +10,13 @@ import Foundation
 /// ```
 ///
 /// First deliverable scope: the Vastu
-/// domain only, not the full 23-domain surface `sdks/flutter` covers. New
+/// domain only, not the full 23-domain surface the Flutter SDK covers. New
 /// domains get their own `*Service` class alongside `VastuService`, exposed
 /// as a new property here — this class's own shape (construction, origin
 /// policy, `get`/`post` primitives, response handling) does not need to
 /// change to add one.
 public final class VedikaClient {
-    private static let sdkVersion = "vedika-swift/1.4.2"
+    private static let sdkVersion = "vedika-swift/1.5.0"
 
     /// Two extra attempts for network failures and 5xx responses. Either
     /// can follow a completed charge, so billed requests must retain their
@@ -94,7 +94,7 @@ public final class VedikaClient {
     /// sent. The key is provably never forwarded because there is no
     /// second request.
     private let session: URLSession
-    private let redirectDelegate = RedirectRefusingDelegate()
+    let redirectDelegate = RedirectRefusingDelegate()
 
     /// Creates a `VedikaClient`.
     ///
@@ -139,13 +139,13 @@ public final class VedikaClient {
         // own — Apple's documented behavior. Invalidate it here so
         // `redirectDelegate` (and the session's internal state) don't leak
         // past this client's lifetime. Mirrors `VedikaClient.dispose()` in
-        // `sdks/flutter/lib/src/client.dart`, which exists for the same
+        // the Flutter `client.dart`, which exists for the same
         // reason; OkHttp (Android) doesn't need an equivalent because its
         // client owns no such retained delegate reference.
         session.finishTasksAndInvalidate()
     }
 
-    private func headers(idempotencyKey: String? = nil, path: String = "") -> [String: String] {
+    func headers(idempotencyKey: String? = nil, path: String = "") -> [String: String] {
         var result = [
             "Authorization": "Bearer \(config.apiKey)",
             "Content-Type": "application/json",
@@ -295,7 +295,7 @@ public final class VedikaClient {
         ((try? JSONSerialization.jsonObject(with: data, options: [])) as? [String: Any])?["code"] as? String
     }
 
-    private func handleResponse(_ response: HTTPURLResponse, data: Data) throws -> [String: Any] {
+    func handleResponse(_ response: HTTPURLResponse, data: Data) throws -> [String: Any] {
         let body: [String: Any]
         if let jsonAny = try? JSONSerialization.jsonObject(with: data, options: []),
             let parsed = jsonAny as? [String: Any]

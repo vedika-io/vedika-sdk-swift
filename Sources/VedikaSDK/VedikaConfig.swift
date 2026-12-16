@@ -1,8 +1,8 @@
 import Foundation
 
 /// Configuration for the Vedika Intelligence API client. Mirrors
-/// `sdks/android/src/main/kotlin/io/vedika/sdk/VedikaConfig.kt` and
-/// `sdks/flutter/lib/src/config.dart`.
+/// the Android `VedikaConfig.kt` and
+/// the Flutter `config.dart`.
 public struct VedikaConfig {
     /// Default base URL for the API.
     public static let defaultBaseURL = "https://api.vedika.io"

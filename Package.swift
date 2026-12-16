@@ -18,7 +18,7 @@ import PackageDescription
 //
 //     .package(url: "https://github.com/vedika-io/vedika-sdk-swift.git", from: "1.4.0")
 //
-// A local path consumer still works: `.package(path: "../vedika/sdks/swift")`.
+// A local path consumer still works: `.package(path: "<path to this package>")`.
 // This directory remains the source of truth; the mirror is synced from it.
 let package = Package(
     name: "VedikaSDK",
@@ -46,7 +46,7 @@ let package = Package(
             // monorepo. `monorepoFixtureURL` still prefers the canonical copy
             // when it is reachable, and `testBundledFixtureMatchesCanonical`
             // fails if the two ever drift. `RoomCaptureFixtures` is the same
-            // arrangement for sdks/fixtures/vastu-room-capture: a byte copy that
+            // arrangement for the shared room-capture fixtures: a byte copy that
             // `testBundledRoomCaptureFixturesMatchCanonical` pins to the source.
             resources: [.process("Resources"), .copy("RoomCaptureFixtures")]
         ),

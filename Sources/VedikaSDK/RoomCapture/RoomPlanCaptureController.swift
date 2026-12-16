@@ -111,7 +111,7 @@ public final class RoomPlanCaptureController: NSObject {
     /// Set once true declination is known (see `TrueHeadingSampler`); if
     /// never called, the capture is honestly built with `referenceFrame:
     /// "magnetic"` and the server refuses it, exactly like every other
-    /// platform's magnetic-frame case (`sdks/fixtures/vastu-room-capture/magnetic-frame.json`).
+    /// platform's magnetic-frame case (the shared room-capture fixture `magnetic-frame.json`).
     public func setDeclination(_ declinationDeg: Double, provenance: String) {
         self.declinationDeg = declinationDeg
         self.declinationProvenance = provenance

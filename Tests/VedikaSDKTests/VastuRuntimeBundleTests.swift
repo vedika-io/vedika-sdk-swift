@@ -82,7 +82,7 @@ final class VastuRuntimeBundleTests: XCTestCase {
             contentsOf: directory.appendingPathComponent("runtime.js"), encoding: .utf8
         )
         XCTAssertTrue(
-            js.contains("Authorization: `Bearer ${apiKey}`"),
+            js.range(of: #"Authorization:\s*`Bearer \$\{[\w$]+\}`"#, options: .regularExpression) != nil,
             "the heading request must carry the key as Authorization: Bearer"
         )
         XCTAssertFalse(

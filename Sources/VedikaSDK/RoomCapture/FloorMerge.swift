@@ -4,7 +4,7 @@ import Foundation
 // `POST /v2/astrology/vastu/ar/capture-merge`.
 //
 // This is a port of the web reference (`prepareFloorMerge` in
-// `web/vedika-public/js/vastu/room-capture-geometry.js`) so the web guide and
+// the web `room-capture-geometry.js`) so the web guide and
 // the native modules send the same request for the same input.
 //
 // How the floors are tied together: the API only accepts `links` between two
