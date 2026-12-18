@@ -572,8 +572,8 @@
         "query": {}
       },
       "requestFingerprint": "111fc9766c1ff8deacd2433b0e92896562bd7b6e5180de5b0e7ffe62421dbc89",
-      "responseFingerprint": "4c37285188bbc8487d8cd743a58e2ed8789d657070ad4f4d67413a9f1a8e359e",
-      "fixtureFingerprint": "0439a022a84ffc7f08c160d1946b11e521bf9f565aba829402db8cd5cf7f9c8f"
+      "responseFingerprint": "ee04e144fae1e2ea4e1420cc87d16b0ef4a659d5f9ab0463c4acb9e79076f942",
+      "fixtureFingerprint": "20818ea8c43501034168478c4cbc5238f219c0ac7958387f824d89a6eed4469b"
     },
     "vastu__plot_slope": {
       "request": {
@@ -629,8 +629,8 @@
         "query": {}
       },
       "requestFingerprint": "feb5c322f7e6028fd190cc0b1ba06e3857ba0bca6239fd873f90bd8e25f0fac7",
-      "responseFingerprint": "3173f40fee07b11b568f37e8164a2881d44957166d9e09065e1a042b7316a84e",
-      "fixtureFingerprint": "f0545c87c4c58628115aa7033375920a2d169986fc7e23baaf9e5059d3b4f87b"
+      "responseFingerprint": "6914327a56ca37ade14e2cfdcb845fde2cc9b0e827dedf5265504cfb0ba7e2a4",
+      "fixtureFingerprint": "55f352097539e13f589e9b81b840eb8fe8db2901905831ed7bb0e453e6459184"
     },
     "vastu__reference_directions_16": {
       "request": {
@@ -899,7 +899,7 @@
     "vastu__timing_bhumi_pujan": {
       "request": {
         "body": {
-          "date": "2026-07-02",
+          "date": "2027-02-10",
           "latitude": 28.6139,
           "longitude": 77.209,
           "time": "09:30",
@@ -911,14 +911,14 @@
         "path": "/sandbox/vastu/timing/bhumi-pujan",
         "query": {}
       },
-      "requestFingerprint": "a0883454e07829088aa69b3edcbbd2d0390ad5c64413a6185dd87f0343911679",
-      "responseFingerprint": "b4d2fe6f53374818d3511aa2618309d728a9d044658ab4ae5992d083babcb289",
-      "fixtureFingerprint": "779344ce1fb5ac94d473937b9426ec292dbb33349328706c8924b1c36474640c"
+      "requestFingerprint": "faef7eeb4a8ef54234e111f6a172c17e40a133d5ef9667869b04f49151e3ea4b",
+      "responseFingerprint": "6715b6e4e5c717c7f64206ea94aa5b473ccb6d348b23d7dbc12a37b41d8770ed",
+      "fixtureFingerprint": "2a4c8b65298694806830e18e75d86dadc2cabeb2e19d5c5760b852d93f32bde5"
     },
     "vastu__timing_grihapravesh": {
       "request": {
         "body": {
-          "date": "2026-07-02",
+          "date": "2027-02-10",
           "latitude": 28.6139,
           "longitude": 77.209,
           "time": "09:30",
@@ -930,14 +930,14 @@
         "path": "/sandbox/vastu/timing/grihapravesh",
         "query": {}
       },
-      "requestFingerprint": "55138a157bd923b1595d20436b91d67b01c6ffb713cdcfaef7250da31f059d9f",
-      "responseFingerprint": "9a0393d7354958c79978db5a0618b957c4449346816c64607717117e7ca67552",
-      "fixtureFingerprint": "b6def36603a802d03370eb6d3d7086f71237a9b4497332879f63bfa26486666b"
+      "requestFingerprint": "351934398f09b746f5d6bb8b6fdf36ec1df24849012f130633fd79544ce7af52",
+      "responseFingerprint": "13f9d1284593b8ef7dca3b81c3549ace58357950332053d85796e8f3611c35b9",
+      "fixtureFingerprint": "61f349e4bd7e6d787619b237f974950604f3a99a31238af098b9b8eae06ecabd"
     },
     "vastu__timing_construction_start": {
       "request": {
         "body": {
-          "date": "2026-07-02",
+          "date": "2027-02-10",
           "latitude": 28.6139,
           "longitude": 77.209,
           "time": "09:30",
@@ -949,9 +949,9 @@
         "path": "/sandbox/vastu/timing/construction-start",
         "query": {}
       },
-      "requestFingerprint": "19b2b468696bf9009cdbbe069069b5ee4f24676062531cb9e3a1af9930973d87",
-      "responseFingerprint": "7ea613ea51e3c8130d93e2d624985e61708a844afd9af81012fae585e36843d8",
-      "fixtureFingerprint": "be72d66d6e5703c5428e8783279cada01b8cd6a4592c12b81ea02c3050a1a23c"
+      "requestFingerprint": "e44dab9c48faecbd2ef9e6468e884733478601d7160d857f211ceabae35d525b",
+      "responseFingerprint": "272bf308c6f6c79d4aa7e9cc1f72cee203ea14bcef3df2fe472a9d08ccdb05ec",
+      "fixtureFingerprint": "ab95c446045b00acf66c847354e8a41df55f0bf9a9c6aa9e1434be1a5de8dcd8"
     },
     "vastu__timing_vastu_shanti": {
       "request": {
@@ -1182,8 +1182,8 @@
         "query": {}
       },
       "requestFingerprint": "69ca0afa7259f34daf84b65ede7cb0382a79ae5d1190e1f40c4d58c057c96b51",
-      "responseFingerprint": "fcf5ffc5698224392c8687cf6817010b322cbaca3e15b2cb1b5c538021aa3198",
-      "fixtureFingerprint": "be4a0ce987fde666145a1bcd3ca259221db95bbf7d04a8efdf1e86609d7664c9"
+      "responseFingerprint": "1eb17a1ff3a7a642ddd3456213af1a6c786ab4ef38bd3ff9c5f7818e6316926d",
+      "fixtureFingerprint": "6fc3b1c3716f07cb893cac882b8e18627bc895b836701abed71fb398df1f965e"
     },
     "vastu__placement_borewell": {
       "request": {
@@ -1224,8 +1224,8 @@
         "query": {}
       },
       "requestFingerprint": "3f314b7dd9b11f962db571c84ad398affc89b1d80f135d08650e71453bf0a82a",
-      "responseFingerprint": "12a3cb3b2e631874ddbfb24e910b18ba034ee51eb046ae935e7e4381fe901267",
-      "fixtureFingerprint": "2d189bdd0305550b9bf1056cd13b767c20aa774a4dccb723a4c487eb558266ce"
+      "responseFingerprint": "1a3886c129cbd38810cc9d7041f6f06b779e4c25d90bfdeb8b1fb04490a11b32",
+      "fixtureFingerprint": "6ecfcb454ab6795ecc4206d8abbb4ff41db9a280e8948dc9b21e5b42de422c6f"
     },
     "vastu__placement_main_gate": {
       "request": {
@@ -1442,8 +1442,8 @@
         "query": {}
       },
       "requestFingerprint": "5cc0212bc5f965119266678f9e58338acd6efcd2e3f0c5d931d402f6080cde9c",
-      "responseFingerprint": "4eb438bec5f45f8d51bda29462a263d73363e2036160e2e91470ac7ed4e6c668",
-      "fixtureFingerprint": "d0b177d2d5a9919c03af1db4e2f0fc00de09c64a5792ee46e108dec15bcbeb1e"
+      "responseFingerprint": "bc717dcf2915382c96bf2e681f913ddef3c9bcd315d0eeb4cc0fe3ce0695cf75",
+      "fixtureFingerprint": "9f3a3c72a804da2a2c54628785b80679821036770be1b1e2bcdf5ab40ec2c845"
     },
     "vastu__plan_generate": {
       "request": {
@@ -1522,8 +1522,8 @@
         "query": {}
       },
       "requestFingerprint": "15fa04c8d1290755db386d79c5dbf8a8d4baf6936d3ed31a86bd9b7d08265061",
-      "responseFingerprint": "2a53062f166532fb159a23b0692802646654a0ff69d2746c078a749f9a2ad3e4",
-      "fixtureFingerprint": "6b04262900915c7a707eae4775fa84bdb05d01378bd65a09411112ec7629ead5"
+      "responseFingerprint": "a92883c74fddc7c6240210a72f3bb22ae920d77ee808c480baba64e7d100ed7c",
+      "fixtureFingerprint": "7b2fad88052f98abad0159cac7bb71925080f0e8ab65d9b228a52e4c796a05fa"
     },
     "vastu__plan_from_requirements": {
       "request": {
@@ -1553,8 +1553,8 @@
         "query": {}
       },
       "requestFingerprint": "9be87b6df1c56c9a080f688f5c5b87c3e1c1e53b76a51ecaa4103cd3fbf84f97",
-      "responseFingerprint": "ed624712de2de92793424725e91ef8b10942d7c17a8d9db277e666572c470538",
-      "fixtureFingerprint": "b48b5808ac1499c6a3ebab86ed7db62add20c1b0bc9c891eacbec7fddba8e29a"
+      "responseFingerprint": "ce375ef9ccc652f11594b6f1db202a89ea62ae441c62cd28939ac0d12fd6dd0c",
+      "fixtureFingerprint": "3fff6dfa0903c1b50a75d6d775328c3a0dce822f130c5bd207819d9558ff8595"
     },
     "vastu__plan_optimize": {
       "request": {
@@ -1666,8 +1666,8 @@
         "query": {}
       },
       "requestFingerprint": "2d0d8e2ff413075ec72dfa984927e75e9e176e197dac855f1967f0be347f9eca",
-      "responseFingerprint": "d253468533162ca06d527334708e32f1bcb140347a99d165d387937c88f7b5a5",
-      "fixtureFingerprint": "0a23d3cd8f1b83b4a9b4ab0c7e742c9af9426c8e719df385bbda96d1582f36f5"
+      "responseFingerprint": "f44cf4b21f44040c5d533564103cda25f4b67710053ac97f09f33fe1110b6742",
+      "fixtureFingerprint": "d1545d299ecea4961c8aa605620a068fe27e7917293553ae45f80efc8ec21c95"
     },
     "vastu__ar_heatmap_raster": {
       "request": {
@@ -2041,8 +2041,8 @@
         "query": {}
       },
       "requestFingerprint": "1ebb83a0157a890ce669a3785837671de11daae74273545ba3a731fdfa965a41",
-      "responseFingerprint": "d872377bd2ccc15d81f2c22021478e6232b419ae395e21286a021919553cafed",
-      "fixtureFingerprint": "de5e19d126944692916f6294f13cb6ca7195fd9851f70ce6796efa1e9ca30454"
+      "responseFingerprint": "8ecaed6476436b9ee6b22c088c8d35a6f24f90fe2c4195627fc32783774de168",
+      "fixtureFingerprint": "c585c176d2995e243cafcfd938c7a8185b9f0d9a5dc3a7f03bcd3616c8add8fa"
     },
     "vastu__compare_before_after_remedy": {
       "request": {
@@ -2070,8 +2070,8 @@
         "query": {}
       },
       "requestFingerprint": "3a380ff843d7f2d6987bdcc9ca9d54caf25fd951d053bdd27a9e4679ecbea31e",
-      "responseFingerprint": "d2faf996a34b8c4446f17831b957b0a4a2d7f382ce835f16bae31fb2b899f241",
-      "fixtureFingerprint": "b004c9cece805b4c27512b9bac149a51984404df54b910aa06470c7733fd586b"
+      "responseFingerprint": "361839a439308e1e3b1de98024fa4844389193f9a727c5d2a31101d628070e74",
+      "fixtureFingerprint": "7318e0459291a2195b3b5fa640b788fb8bc81e2c2340792a5636872a30f6f730"
     },
     "vastu__ar_capture_merge": {
       "request": {
@@ -9651,6 +9651,7 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/plot/extensions-cuts"
       },
@@ -10108,6 +10109,7 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/reference/mandala/64-pada"
       },
@@ -10130,6 +10132,10 @@
             "devata": "Roga",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Roga",
+              "Pāpayakṣmā"
+            ],
             "id": "64pada-r0c0",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10168,6 +10174,9 @@
             "devata": "Ahi",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Ahi"
+            ],
             "id": "64pada-r0c1",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10206,6 +10215,9 @@
             "devata": "Mukhya",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Mukhya"
+            ],
             "id": "64pada-r0c2",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10244,6 +10256,9 @@
             "devata": "Bhallāṭa",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Bhallāṭa"
+            ],
             "id": "64pada-r0c3",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10282,6 +10297,9 @@
             "devata": "Soma",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Soma"
+            ],
             "id": "64pada-r0c4",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10317,9 +10335,12 @@
               0.94
             ],
             "col": 5,
-            "devata": "Aditi",
+            "devata": "Bhujaga",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Bhujaga"
+            ],
             "id": "64pada-r0c5",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10355,9 +10376,12 @@
               0.94
             ],
             "col": 6,
-            "devata": "Diti",
+            "devata": "Aditi",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Aditi"
+            ],
             "id": "64pada-r0c6",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10396,6 +10420,10 @@
             "devata": "Agni",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Agni",
+              "Diti"
+            ],
             "id": "64pada-r0c7",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10431,9 +10459,12 @@
               0.81
             ],
             "col": 0,
-            "devata": "Pāpayakṣmā",
+            "devata": "Śeṣa",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Śeṣa"
+            ],
             "id": "64pada-r1c0",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10472,6 +10503,9 @@
             "devata": "Rudra",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Rudra"
+            ],
             "id": "64pada-r1c1",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10507,9 +10541,12 @@
               0.81
             ],
             "col": 2,
-            "devata": "Śeṣa",
+            "devata": "Pṛthvīdhara",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Pṛthvīdhara"
+            ],
             "id": "64pada-r1c2",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10545,9 +10582,12 @@
               0.81
             ],
             "col": 3,
-            "devata": "Bhujaga",
+            "devata": "Pṛthvīdhara",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Pṛthvīdhara"
+            ],
             "id": "64pada-r1c3",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10586,6 +10626,9 @@
             "devata": "Pṛthvīdhara",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Pṛthvīdhara"
+            ],
             "id": "64pada-r1c4",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10621,9 +10664,12 @@
               0.81
             ],
             "col": 5,
-            "devata": "Āpa",
+            "devata": "Pṛthvīdhara",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Pṛthvīdhara"
+            ],
             "id": "64pada-r1c5",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10659,9 +10705,12 @@
               0.81
             ],
             "col": 6,
-            "devata": "Parjanya",
+            "devata": "Āpa",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Āpa"
+            ],
             "id": "64pada-r1c6",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10697,9 +10746,12 @@
               0.81
             ],
             "col": 7,
-            "devata": "Apavatsa",
+            "devata": "Parjanya",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Parjanya"
+            ],
             "id": "64pada-r1c7",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10735,9 +10787,12 @@
               0.69
             ],
             "col": 0,
-            "devata": "Rājayakṣmā",
+            "devata": "Asura",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Asura"
+            ],
             "id": "64pada-r2c0",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10773,9 +10828,12 @@
               0.69
             ],
             "col": 1,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Mitra",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Mitra"
+            ],
             "id": "64pada-r2c1",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10801,7 +10859,7 @@
               ]
             ],
             "row": 2,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "NW"
           },
           {
@@ -10811,9 +10869,12 @@
               0.69
             ],
             "col": 2,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Rājayakṣmā",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Rājayakṣmā"
+            ],
             "id": "64pada-r2c2",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10839,7 +10900,7 @@
               ]
             ],
             "row": 2,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "NW"
           },
           {
@@ -10849,9 +10910,12 @@
               0.69
             ],
             "col": 3,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Pṛthvīdhara",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Pṛthvīdhara"
+            ],
             "id": "64pada-r2c3",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10877,7 +10941,7 @@
               ]
             ],
             "row": 2,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "N"
           },
           {
@@ -10887,9 +10951,12 @@
               0.69
             ],
             "col": 4,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Pṛthvīdhara",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Pṛthvīdhara"
+            ],
             "id": "64pada-r2c4",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10915,7 +10982,7 @@
               ]
             ],
             "row": 2,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "N"
           },
           {
@@ -10925,9 +10992,12 @@
               0.69
             ],
             "col": 5,
-            "devata": "Jayanta",
+            "devata": "Apavatsa",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Apavatsa"
+            ],
             "id": "64pada-r2c5",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10963,9 +11033,12 @@
               0.69
             ],
             "col": 6,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Aryaman",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Aryaman"
+            ],
             "id": "64pada-r2c6",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -10991,7 +11064,7 @@
               ]
             ],
             "row": 2,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "NE"
           },
           {
@@ -11001,9 +11074,12 @@
               0.69
             ],
             "col": 7,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Jayanta",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Jayanta"
+            ],
             "id": "64pada-r2c7",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11029,7 +11105,7 @@
               ]
             ],
             "row": 2,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "NE"
           },
           {
@@ -11039,9 +11115,12 @@
               0.56
             ],
             "col": 0,
-            "devata": "Asura",
+            "devata": "Varuṇa",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Varuṇa"
+            ],
             "id": "64pada-r3c0",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11077,9 +11156,12 @@
               0.56
             ],
             "col": 1,
-            "devata": "Varuṇa",
+            "devata": "Mitra",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Mitra"
+            ],
             "id": "64pada-r3c1",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11118,6 +11200,9 @@
             "devata": "Mitra",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Mitra"
+            ],
             "id": "64pada-r3c2",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11156,6 +11241,9 @@
             "devata": "Brahmā",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Brahmā"
+            ],
             "id": "64pada-r3c3",
             "insidePlot": true,
             "isBrahmasthan": true,
@@ -11194,6 +11282,9 @@
             "devata": "Brahmā",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Brahmā"
+            ],
             "id": "64pada-r3c4",
             "insidePlot": true,
             "isBrahmasthan": true,
@@ -11229,9 +11320,12 @@
               0.56
             ],
             "col": 5,
-            "devata": "Indra",
+            "devata": "Aryaman",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Aryaman"
+            ],
             "id": "64pada-r3c5",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11270,6 +11364,9 @@
             "devata": "Aryaman",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Aryaman"
+            ],
             "id": "64pada-r3c6",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11305,9 +11402,12 @@
               0.56
             ],
             "col": 7,
-            "devata": "Sūrya",
+            "devata": "Indra",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Indra"
+            ],
             "id": "64pada-r3c7",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11346,6 +11446,9 @@
             "devata": "Kusumadanta",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Kusumadanta"
+            ],
             "id": "64pada-r4c0",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11381,9 +11484,12 @@
               0.44
             ],
             "col": 1,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Mitra",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Mitra"
+            ],
             "id": "64pada-r4c1",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11409,7 +11515,7 @@
               ]
             ],
             "row": 4,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "W"
           },
           {
@@ -11419,9 +11525,12 @@
               0.44
             ],
             "col": 2,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Mitra",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Mitra"
+            ],
             "id": "64pada-r4c2",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11447,7 +11556,7 @@
               ]
             ],
             "row": 4,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "W"
           },
           {
@@ -11460,6 +11569,9 @@
             "devata": "Brahmā",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Brahmā"
+            ],
             "id": "64pada-r4c3",
             "insidePlot": true,
             "isBrahmasthan": true,
@@ -11498,6 +11610,9 @@
             "devata": "Brahmā",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Brahmā"
+            ],
             "id": "64pada-r4c4",
             "insidePlot": true,
             "isBrahmasthan": true,
@@ -11533,9 +11648,12 @@
               0.44
             ],
             "col": 5,
-            "devata": "Satyā",
+            "devata": "Aryaman",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Aryaman"
+            ],
             "id": "64pada-r4c5",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11571,9 +11689,12 @@
               0.44
             ],
             "col": 6,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Aryaman",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Aryaman"
+            ],
             "id": "64pada-r4c6",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11599,7 +11720,7 @@
               ]
             ],
             "row": 4,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "E"
           },
           {
@@ -11609,9 +11730,12 @@
               0.44
             ],
             "col": 7,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Sūrya",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Sūrya"
+            ],
             "id": "64pada-r4c7",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11637,7 +11761,7 @@
               ]
             ],
             "row": 4,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "E"
           },
           {
@@ -11650,6 +11774,9 @@
             "devata": "Sugrīva",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Sugrīva"
+            ],
             "id": "64pada-r5c0",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11685,9 +11812,12 @@
               0.31
             ],
             "col": 1,
-            "devata": "Indra",
+            "devata": "Mitra",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Mitra"
+            ],
             "id": "64pada-r5c1",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11723,9 +11853,12 @@
               0.31
             ],
             "col": 2,
-            "devata": "Dauvārika",
+            "devata": "Indra",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Indra"
+            ],
             "id": "64pada-r5c2",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11764,6 +11897,9 @@
             "devata": "Vivasvān",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Vivasvān"
+            ],
             "id": "64pada-r5c3",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11799,9 +11935,12 @@
               0.31
             ],
             "col": 4,
-            "devata": "Gandharva",
+            "devata": "Vivasvān",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Vivasvān"
+            ],
             "id": "64pada-r5c4",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11840,6 +11979,9 @@
             "devata": "Savitā",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Savitā"
+            ],
             "id": "64pada-r5c5",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11875,9 +12017,12 @@
               0.31
             ],
             "col": 6,
-            "devata": "Bhṛśa",
+            "devata": "Aryaman",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Aryaman"
+            ],
             "id": "64pada-r5c6",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11913,9 +12058,12 @@
               0.31
             ],
             "col": 7,
-            "devata": "Sāvitra",
+            "devata": "Satyā",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Satyā"
+            ],
             "id": "64pada-r5c7",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11951,9 +12099,12 @@
               0.19
             ],
             "col": 0,
-            "devata": "Jaya",
+            "devata": "Dauvārika",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Dauvārika"
+            ],
             "id": "64pada-r6c0",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -11989,9 +12140,12 @@
               0.19
             ],
             "col": 1,
-            "devata": "Pitṛ",
+            "devata": "Jaya",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Jaya"
+            ],
             "id": "64pada-r6c1",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12027,9 +12181,12 @@
               0.19
             ],
             "col": 2,
-            "devata": "Mṛga",
+            "devata": "Vivasvān",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Vivasvān"
+            ],
             "id": "64pada-r6c2",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12065,9 +12222,12 @@
               0.19
             ],
             "col": 3,
-            "devata": "Yama",
+            "devata": "Vivasvān",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Vivasvān"
+            ],
             "id": "64pada-r6c3",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12103,9 +12263,12 @@
               0.19
             ],
             "col": 4,
-            "devata": "Bṛhatkṣata",
+            "devata": "Vivasvān",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Vivasvān"
+            ],
             "id": "64pada-r6c4",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12141,9 +12304,12 @@
               0.19
             ],
             "col": 5,
-            "devata": "Antariksa",
+            "devata": "Vivasvān",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Vivasvān"
+            ],
             "id": "64pada-r6c5",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12179,9 +12345,12 @@
               0.19
             ],
             "col": 6,
-            "devata": "Vitatha",
+            "devata": "Sāvitra",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Sāvitra"
+            ],
             "id": "64pada-r6c6",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12217,9 +12386,12 @@
               0.19
             ],
             "col": 7,
-            "devata": "Pūṣa",
+            "devata": "Bhṛśa",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Bhṛśa"
+            ],
             "id": "64pada-r6c7",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12255,9 +12427,13 @@
               0.06
             ],
             "col": 0,
-            "devata": "Bhṛṅgarāja",
+            "devata": "Pitṛ",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Pitṛ",
+              "Mṛga"
+            ],
             "id": "64pada-r7c0",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12293,9 +12469,12 @@
               0.06
             ],
             "col": 1,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Bhṛṅgarāja",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Bhṛṅgarāja"
+            ],
             "id": "64pada-r7c1",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12321,7 +12500,7 @@
               ]
             ],
             "row": 7,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "SW"
           },
           {
@@ -12331,9 +12510,12 @@
               0.06
             ],
             "col": 2,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Gandharva",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Gandharva"
+            ],
             "id": "64pada-r7c2",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12359,7 +12541,7 @@
               ]
             ],
             "row": 7,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "SW"
           },
           {
@@ -12369,9 +12551,12 @@
               0.06
             ],
             "col": 3,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Yama",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Yama"
+            ],
             "id": "64pada-r7c3",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12397,7 +12582,7 @@
               ]
             ],
             "row": 7,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "S"
           },
           {
@@ -12407,9 +12592,12 @@
               0.06
             ],
             "col": 4,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Bṛhatkṣata",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Bṛhatkṣata"
+            ],
             "id": "64pada-r7c4",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12435,7 +12623,7 @@
               ]
             ],
             "row": 7,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "S"
           },
           {
@@ -12445,9 +12633,12 @@
               0.06
             ],
             "col": 5,
-            "devata": "Vāyu",
+            "devata": "Vitatha",
             "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Vitatha"
+            ],
             "id": "64pada-r7c5",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12483,9 +12674,12 @@
               0.06
             ],
             "col": 6,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Pūṣa",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Pūṣa"
+            ],
             "id": "64pada-r7c6",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12511,7 +12705,7 @@
               ]
             ],
             "row": 7,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "SE"
           },
           {
@@ -12521,9 +12715,13 @@
               0.06
             ],
             "col": 7,
-            "devata": null,
-            "devataNameVerified": false,
+            "devata": "Vāyu",
+            "devataNameVerified": true,
             "devataVerified": false,
+            "devatas": [
+              "Vāyu",
+              "Antariksa"
+            ],
             "id": "64pada-r7c7",
             "insidePlot": true,
             "isBrahmasthan": false,
@@ -12549,7 +12747,7 @@
               ]
             ],
             "row": 7,
-            "source": "later Vastu tradition (convention, not a specific classical verse)",
+            "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)",
             "zone": "SE"
           }
         ],
@@ -12565,14 +12763,14 @@
           "source": "Brihat Samhita 53.43-48 (Iyer 1884, PD)"
         },
         "method": "manduka-64-pada-mandala",
-        "note": "Each zone's cells carry the devata names Brihat Samhita 53.43-48 seats on a square inside that compass zone of its 81-square plan, one name per cell in row-major order; Brahmā, whom the verse puts on all nine central squares, covers the 2×2 centre block. A zone with more cells than verse names leaves the rest unnamed (devata null). The names are verse-backed (devataNameVerified); the 8×8 (64-pada) cell geometry, its zone bands, the projection onto a plot, and which cell receives which name are deterministic layout convention, NOT a specific verse, so no cell is devataVerified and every placementClassification is convention.",
+        "note": "Manduka placement of the Brihat Samhita 53.43-48 devata names: the 32 outer devatas on the 28 perimeter cells clockwise from the NE corner, each corner cell shared by its own devata (listed first in devatas) and the last devata of the preceding side; the eight inner-corner and diagonal ring devatas on one diagonal cell each; Aryaman, Vivasvān, Mitra and Pṛthvīdhara on six cells each on their side; Brahmā on the 2×2 centre block. Every cell is named. Traditions differ on how 32 names fit 28 cells; this is one standard reading. The names are verse-backed (devataNameVerified); the 8×8 (64-pada) cell geometry, its zone bands, the projection onto a plot, and which cell receives which name are deterministic layout convention, NOT a specific verse, so no cell is devataVerified and every placementClassification is convention.",
         "padaCount": 64,
         "plotCentroid": [
           0.5,
           0.5
         ],
         "projected": false,
-        "referenceVersion": "sha256:cda3ba5e8de4583f3c603e11362d008bd6185baa2f53bf6259e347380a2287a4",
+        "referenceVersion": "sha256:f0aa666a07aa35f69ceea7e095107718a267838a6a0aebc719e42b483f86dce4",
         "rulesVersion": "vastu-rules-2026-10-20",
         "system": "vastu",
         "tradition": "Manduka 64-pada grid is layout convention; the devata names, and the compass zone of the verse square each name sits on, are verse-backed (Brihat Samhita 53.43-48)",
@@ -14881,12 +15079,398 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/timing/bhumi-pujan"
       },
       "data": {
         "activity": "Ground-breaking / foundation laying (Bhumi Pujan, Shilanyasa)",
-        "auspiciousDates": [],
+        "auspiciousDates": [
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 44.36,
+              "end": "2027-02-11T07:27:42.932Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-11T06:43:21.066Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-11T09:51:54.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-11T08:28:43.000Z"
+            },
+            "date": "2027-02-11T06:30:00.000Z",
+            "localDate": "2027-02-11",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Revati",
+              "nakshatraLord": "Mercury",
+              "paksha": "Shukla",
+              "tithi": "Panchami",
+              "vara": "Thursday",
+              "yoga": "Sadhya",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Revati (lord Mercury) is conventionally preferred for this rite",
+              "Shukla paksha (waxing) Panchami — conventionally favoured for new beginnings",
+              "Yoga Sadhya is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 100,
+            "weekday": "Thursday"
+          },
+          {
+            "abhijitMuhurta": {
+              "durationMinutes": 47.31,
+              "end": "2027-03-10T07:25:23.400Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-10T06:38:04.600Z"
+            },
+            "auspiciousWindow": {
+              "durationMinutes": 23.66,
+              "end": "2027-03-10T07:01:44.000Z",
+              "name": "Abhijit Muhurta",
+              "note": "Shortened so it does not overlap Rahu Kaal; the full Abhijit Muhurta window is in abhijitMuhurta.",
+              "start": "2027-03-10T06:38:04.600Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-10T08:30:26.750Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-10T07:01:44.000Z"
+            },
+            "date": "2027-03-10T06:30:00.000Z",
+            "localDate": "2027-03-10",
+            "overlapResolved": true,
+            "panchang": {
+              "masa": "Phalguna",
+              "masaSystem": "amanta",
+              "nakshatra": "Revati",
+              "nakshatraLord": "Mercury",
+              "paksha": "Shukla",
+              "tithi": "Dwitiya",
+              "vara": "Wednesday",
+              "yoga": "Shukla",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Revati (lord Mercury) is conventionally preferred for this rite",
+              "Shukla paksha (waxing) Dwitiya — conventionally favoured for new beginnings",
+              "Yoga Shukla is auspicious",
+              "Wednesday (lord Mercury) is a conventionally preferred weekday",
+              "Month Phalguna is suitable"
+            ],
+            "rating": "excellent",
+            "score": 100,
+            "weekday": "Wednesday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 45.52,
+              "end": "2027-02-22T07:27:36.666Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-22T06:42:05.333Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-22T04:14:08.500Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-22T02:48:47.250Z"
+            },
+            "date": "2027-02-22T06:30:00.000Z",
+            "localDate": "2027-02-22",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Uttara Phalguni",
+              "nakshatraLord": "Sun",
+              "paksha": "Krishna",
+              "tithi": "Dwitiya",
+              "vara": "Monday",
+              "yoga": "Dhriti",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Uttara Phalguni (lord Sun) is conventionally preferred for this rite",
+              "Krishna paksha Dwitiya — acceptable",
+              "Yoga Dhriti is auspicious",
+              "Monday (lord Moon) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 88,
+            "weekday": "Monday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 46.63,
+              "end": "2027-03-04T07:26:26.932Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-04T06:39:49.066Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-04T09:58:00.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-04T08:30:34.000Z"
+            },
+            "date": "2027-03-04T06:30:00.000Z",
+            "localDate": "2027-03-04",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Uttara Ashadha",
+              "nakshatraLord": "Sun",
+              "paksha": "Krishna",
+              "tithi": "Dwadashi",
+              "vara": "Thursday",
+              "yoga": "Variyan",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Uttara Ashadha (lord Sun) is conventionally preferred for this rite",
+              "Krishna paksha Dwadashi — acceptable",
+              "Yoga Variyan is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 88,
+            "weekday": "Thursday"
+          },
+          {
+            "abhijitMuhurta": {
+              "durationMinutes": 44.47,
+              "end": "2027-02-12T07:27:45.466Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-12T06:43:17.533Z"
+            },
+            "auspiciousWindow": {
+              "durationMinutes": 22.23,
+              "end": "2027-02-12T07:27:45.466Z",
+              "name": "Abhijit Muhurta",
+              "note": "Shortened so it does not overlap Rahu Kaal; the full Abhijit Muhurta window is in abhijitMuhurta.",
+              "start": "2027-02-12T07:05:31.500Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-12T07:05:31.500Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-12T05:42:09.125Z"
+            },
+            "date": "2027-02-12T06:30:00.000Z",
+            "localDate": "2027-02-12",
+            "overlapResolved": true,
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Ashwini",
+              "nakshatraLord": "Ketu",
+              "paksha": "Shukla",
+              "tithi": "Shashthi",
+              "vara": "Friday",
+              "yoga": "Shubha",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Ashwini is permissible (not forbidden)",
+              "Shukla paksha (waxing) Shashthi — conventionally favoured for new beginnings",
+              "Yoga Shubha is auspicious",
+              "Friday (lord Venus) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "good",
+            "score": 77,
+            "weekday": "Friday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 45.09,
+              "end": "2027-02-18T07:27:48.732Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-18T06:42:43.266Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-18T09:54:21.500Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-18T08:29:48.750Z"
+            },
+            "date": "2027-02-18T06:30:00.000Z",
+            "localDate": "2027-02-18",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Punarvasu",
+              "nakshatraLord": "Jupiter",
+              "paksha": "Shukla",
+              "tithi": "Dwadashi",
+              "vara": "Thursday",
+              "yoga": "Ayushman",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Punarvasu is permissible (not forbidden)",
+              "Shukla paksha (waxing) Dwadashi — conventionally favoured for new beginnings",
+              "Yoga Ayushman is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "good",
+            "score": 77,
+            "weekday": "Thursday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 47.43,
+              "end": "2027-03-11T07:25:11.800Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-11T06:37:46.200Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-11T09:59:20.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-11T08:30:24.500Z"
+            },
+            "date": "2027-03-11T06:30:00.000Z",
+            "localDate": "2027-03-11",
+            "panchang": {
+              "masa": "Phalguna",
+              "masaSystem": "amanta",
+              "nakshatra": "Ashwini",
+              "nakshatraLord": "Ketu",
+              "paksha": "Shukla",
+              "tithi": "Tritiya",
+              "vara": "Thursday",
+              "yoga": "Brahma",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Ashwini is permissible (not forbidden)",
+              "Shukla paksha (waxing) Tritiya — conventionally favoured for new beginnings",
+              "Yoga Brahma is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Phalguna is suitable"
+            ],
+            "rating": "good",
+            "score": 77,
+            "weekday": "Thursday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 46.86,
+              "end": "2027-03-06T07:26:07.732Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-06T06:39:16.266Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-06T05:34:50.500Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-06T04:06:59.000Z"
+            },
+            "date": "2027-03-06T06:30:00.000Z",
+            "localDate": "2027-03-06",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Dhanishta",
+              "nakshatraLord": "Mars",
+              "paksha": "Krishna",
+              "tithi": "Trayodashi",
+              "vara": "Saturday",
+              "yoga": "Shiva",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Dhanishta (lord Mars) is conventionally preferred for this rite",
+              "Krishna paksha Trayodashi — acceptable",
+              "Yoga Shiva is auspicious",
+              "Saturday is permissible",
+              "Month Magha is suitable"
+            ],
+            "rating": "good",
+            "score": 76,
+            "weekday": "Saturday"
+          },
+          {
+            "abhijitMuhurta": {
+              "durationMinutes": 46.74,
+              "end": "2027-03-05T07:26:17.332Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-05T06:39:32.666Z"
+            },
+            "auspiciousWindow": {
+              "durationMinutes": 23.37,
+              "end": "2027-03-05T07:26:17.332Z",
+              "name": "Abhijit Muhurta",
+              "note": "Shortened so it does not overlap Rahu Kaal; the full Abhijit Muhurta window is in abhijitMuhurta.",
+              "start": "2027-03-05T07:02:55.000Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-05T07:02:55.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-05T05:35:16.250Z"
+            },
+            "date": "2027-03-05T06:30:00.000Z",
+            "localDate": "2027-03-05",
+            "overlapResolved": true,
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Shravana",
+              "nakshatraLord": "Moon",
+              "paksha": "Krishna",
+              "tithi": "Trayodashi",
+              "vara": "Friday",
+              "yoga": "Parigha",
+              "yogaQuality": "Inauspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Shravana (lord Moon) is conventionally preferred for this rite",
+              "Krishna paksha Trayodashi — acceptable",
+              "Yoga Parigha is weak — proceed only within Abhijit Muhurta",
+              "Friday (lord Venus) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "good",
+            "score": 70,
+            "weekday": "Friday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 45.85,
+              "end": "2027-02-25T07:27:21.466Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-25T06:41:30.533Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-25T09:56:22.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-25T08:30:24.000Z"
+            },
+            "date": "2027-02-25T06:30:00.000Z",
+            "localDate": "2027-02-25",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Swati",
+              "nakshatraLord": "Rahu",
+              "paksha": "Krishna",
+              "tithi": "Panchami",
+              "vara": "Thursday",
+              "yoga": "Vriddhi",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Swati is permissible (not forbidden)",
+              "Krishna paksha Panchami — acceptable",
+              "Yoga Vriddhi is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "good",
+            "score": 65,
+            "weekday": "Thursday"
+          }
+        ],
         "foundationRite": {
           "firstStone": "NE corner",
           "order": "clockwise (left to right)",
@@ -14908,7 +15492,8 @@
         "input": {
           "latitude": 28.6139,
           "longitude": 77.209,
-          "scanStart": "2026-07-02T04:00:00.000Z",
+          "panchangSampledAt": "local noon (12:00 in the supplied timezone) on each date",
+          "scanStart": "2027-02-10T04:00:00.000Z",
           "timezone": "Asia/Kolkata",
           "windowDays": 30
         },
@@ -14937,9 +15522,9 @@
         },
         "method": "bhumi-pujan-muhurta",
         "summary": {
-          "daysQualified": 0,
+          "daysQualified": 12,
           "daysScanned": 30,
-          "returned": 0
+          "returned": 10
         },
         "system": "vastu"
       },
@@ -14974,12 +15559,362 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/timing/grihapravesh"
       },
       "data": {
         "activity": "House-warming / first entry into a new home (Griha Pravesh)",
-        "auspiciousDates": [],
+        "auspiciousDates": [
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 44.36,
+              "end": "2027-02-11T07:27:42.932Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-11T06:43:21.066Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-11T09:51:54.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-11T08:28:43.000Z"
+            },
+            "date": "2027-02-11T06:30:00.000Z",
+            "localDate": "2027-02-11",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Revati",
+              "nakshatraLord": "Mercury",
+              "paksha": "Shukla",
+              "tithi": "Panchami",
+              "vara": "Thursday",
+              "yoga": "Sadhya",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Revati (lord Mercury) is conventionally preferred for this rite",
+              "Shukla paksha (waxing) Panchami — conventionally favoured for new beginnings",
+              "Yoga Sadhya is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 100,
+            "weekday": "Thursday"
+          },
+          {
+            "abhijitMuhurta": {
+              "durationMinutes": 47.31,
+              "end": "2027-03-10T07:25:23.400Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-10T06:38:04.600Z"
+            },
+            "auspiciousWindow": {
+              "durationMinutes": 23.66,
+              "end": "2027-03-10T07:01:44.000Z",
+              "name": "Abhijit Muhurta",
+              "note": "Shortened so it does not overlap Rahu Kaal; the full Abhijit Muhurta window is in abhijitMuhurta.",
+              "start": "2027-03-10T06:38:04.600Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-10T08:30:26.750Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-10T07:01:44.000Z"
+            },
+            "date": "2027-03-10T06:30:00.000Z",
+            "localDate": "2027-03-10",
+            "overlapResolved": true,
+            "panchang": {
+              "masa": "Phalguna",
+              "masaSystem": "amanta",
+              "nakshatra": "Revati",
+              "nakshatraLord": "Mercury",
+              "paksha": "Shukla",
+              "tithi": "Dwitiya",
+              "vara": "Wednesday",
+              "yoga": "Shukla",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Revati (lord Mercury) is conventionally preferred for this rite",
+              "Shukla paksha (waxing) Dwitiya — conventionally favoured for new beginnings",
+              "Yoga Shukla is auspicious",
+              "Wednesday (lord Mercury) is a conventionally preferred weekday",
+              "Month Phalguna is suitable"
+            ],
+            "rating": "excellent",
+            "score": 100,
+            "weekday": "Wednesday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 45.52,
+              "end": "2027-02-22T07:27:36.666Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-22T06:42:05.333Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-22T04:14:08.500Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-22T02:48:47.250Z"
+            },
+            "date": "2027-02-22T06:30:00.000Z",
+            "localDate": "2027-02-22",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Uttara Phalguni",
+              "nakshatraLord": "Sun",
+              "paksha": "Krishna",
+              "tithi": "Dwitiya",
+              "vara": "Monday",
+              "yoga": "Dhriti",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Uttara Phalguni (lord Sun) is conventionally preferred for this rite",
+              "Krishna paksha Dwitiya — acceptable",
+              "Yoga Dhriti is auspicious",
+              "Monday (lord Moon) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 88,
+            "weekday": "Monday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 45.85,
+              "end": "2027-02-25T07:27:21.466Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-25T06:41:30.533Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-25T09:56:22.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-25T08:30:24.000Z"
+            },
+            "date": "2027-02-25T06:30:00.000Z",
+            "localDate": "2027-02-25",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Swati",
+              "nakshatraLord": "Rahu",
+              "paksha": "Krishna",
+              "tithi": "Panchami",
+              "vara": "Thursday",
+              "yoga": "Vriddhi",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Swati (lord Rahu) is conventionally preferred for this rite",
+              "Krishna paksha Panchami — acceptable",
+              "Yoga Vriddhi is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 88,
+            "weekday": "Thursday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 46.63,
+              "end": "2027-03-04T07:26:26.932Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-04T06:39:49.066Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-04T09:58:00.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-04T08:30:34.000Z"
+            },
+            "date": "2027-03-04T06:30:00.000Z",
+            "localDate": "2027-03-04",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Uttara Ashadha",
+              "nakshatraLord": "Sun",
+              "paksha": "Krishna",
+              "tithi": "Dwadashi",
+              "vara": "Thursday",
+              "yoga": "Variyan",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Uttara Ashadha (lord Sun) is conventionally preferred for this rite",
+              "Krishna paksha Dwadashi — acceptable",
+              "Yoga Variyan is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 88,
+            "weekday": "Thursday"
+          },
+          {
+            "abhijitMuhurta": {
+              "durationMinutes": 44.47,
+              "end": "2027-02-12T07:27:45.466Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-12T06:43:17.533Z"
+            },
+            "auspiciousWindow": {
+              "durationMinutes": 22.23,
+              "end": "2027-02-12T07:27:45.466Z",
+              "name": "Abhijit Muhurta",
+              "note": "Shortened so it does not overlap Rahu Kaal; the full Abhijit Muhurta window is in abhijitMuhurta.",
+              "start": "2027-02-12T07:05:31.500Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-12T07:05:31.500Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-12T05:42:09.125Z"
+            },
+            "date": "2027-02-12T06:30:00.000Z",
+            "localDate": "2027-02-12",
+            "overlapResolved": true,
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Ashwini",
+              "nakshatraLord": "Ketu",
+              "paksha": "Shukla",
+              "tithi": "Shashthi",
+              "vara": "Friday",
+              "yoga": "Shubha",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Ashwini is permissible (not forbidden)",
+              "Shukla paksha (waxing) Shashthi — conventionally favoured for new beginnings",
+              "Yoga Shubha is auspicious",
+              "Friday (lord Venus) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "good",
+            "score": 77,
+            "weekday": "Friday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 45.09,
+              "end": "2027-02-18T07:27:48.732Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-18T06:42:43.266Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-18T09:54:21.500Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-18T08:29:48.750Z"
+            },
+            "date": "2027-02-18T06:30:00.000Z",
+            "localDate": "2027-02-18",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Punarvasu",
+              "nakshatraLord": "Jupiter",
+              "paksha": "Shukla",
+              "tithi": "Dwadashi",
+              "vara": "Thursday",
+              "yoga": "Ayushman",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Punarvasu is permissible (not forbidden)",
+              "Shukla paksha (waxing) Dwadashi — conventionally favoured for new beginnings",
+              "Yoga Ayushman is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "good",
+            "score": 77,
+            "weekday": "Thursday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 47.43,
+              "end": "2027-03-11T07:25:11.800Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-11T06:37:46.200Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-11T09:59:20.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-11T08:30:24.500Z"
+            },
+            "date": "2027-03-11T06:30:00.000Z",
+            "localDate": "2027-03-11",
+            "panchang": {
+              "masa": "Phalguna",
+              "masaSystem": "amanta",
+              "nakshatra": "Ashwini",
+              "nakshatraLord": "Ketu",
+              "paksha": "Shukla",
+              "tithi": "Tritiya",
+              "vara": "Thursday",
+              "yoga": "Brahma",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Ashwini is permissible (not forbidden)",
+              "Shukla paksha (waxing) Tritiya — conventionally favoured for new beginnings",
+              "Yoga Brahma is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Phalguna is suitable"
+            ],
+            "rating": "good",
+            "score": 77,
+            "weekday": "Thursday"
+          },
+          {
+            "abhijitMuhurta": {
+              "durationMinutes": 46.74,
+              "end": "2027-03-05T07:26:17.332Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-05T06:39:32.666Z"
+            },
+            "auspiciousWindow": {
+              "durationMinutes": 23.37,
+              "end": "2027-03-05T07:26:17.332Z",
+              "name": "Abhijit Muhurta",
+              "note": "Shortened so it does not overlap Rahu Kaal; the full Abhijit Muhurta window is in abhijitMuhurta.",
+              "start": "2027-03-05T07:02:55.000Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-05T07:02:55.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-05T05:35:16.250Z"
+            },
+            "date": "2027-03-05T06:30:00.000Z",
+            "localDate": "2027-03-05",
+            "overlapResolved": true,
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Shravana",
+              "nakshatraLord": "Moon",
+              "paksha": "Krishna",
+              "tithi": "Trayodashi",
+              "vara": "Friday",
+              "yoga": "Parigha",
+              "yogaQuality": "Inauspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Shravana (lord Moon) is conventionally preferred for this rite",
+              "Krishna paksha Trayodashi — acceptable",
+              "Yoga Parigha is weak — proceed only within Abhijit Muhurta",
+              "Friday (lord Venus) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "good",
+            "score": 70,
+            "weekday": "Friday"
+          }
+        ],
         "guidance": {
           "convention": {
             "classical": false,
@@ -14990,7 +15925,8 @@
         "input": {
           "latitude": 28.6139,
           "longitude": 77.209,
-          "scanStart": "2026-07-02T04:00:00.000Z",
+          "panchangSampledAt": "local noon (12:00 in the supplied timezone) on each date",
+          "scanStart": "2027-02-10T04:00:00.000Z",
           "timezone": "Asia/Kolkata",
           "windowDays": 30
         },
@@ -15014,9 +15950,9 @@
         },
         "method": "grihapravesh-muhurta",
         "summary": {
-          "daysQualified": 0,
+          "daysQualified": 9,
           "daysScanned": 30,
-          "returned": 0
+          "returned": 9
         },
         "system": "vastu"
       },
@@ -15051,12 +15987,398 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/timing/construction-start"
       },
       "data": {
         "activity": "Commencement of construction / raising walls (Griha Arambha)",
-        "auspiciousDates": [],
+        "auspiciousDates": [
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 44.36,
+              "end": "2027-02-11T07:27:42.932Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-11T06:43:21.066Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-11T09:51:54.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-11T08:28:43.000Z"
+            },
+            "date": "2027-02-11T06:30:00.000Z",
+            "localDate": "2027-02-11",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Revati",
+              "nakshatraLord": "Mercury",
+              "paksha": "Shukla",
+              "tithi": "Panchami",
+              "vara": "Thursday",
+              "yoga": "Sadhya",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Revati (lord Mercury) is conventionally preferred for this rite",
+              "Shukla paksha (waxing) Panchami — conventionally favoured for new beginnings",
+              "Yoga Sadhya is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 100,
+            "weekday": "Thursday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 45.09,
+              "end": "2027-02-18T07:27:48.732Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-18T06:42:43.266Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-18T09:54:21.500Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-18T08:29:48.750Z"
+            },
+            "date": "2027-02-18T06:30:00.000Z",
+            "localDate": "2027-02-18",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Punarvasu",
+              "nakshatraLord": "Jupiter",
+              "paksha": "Shukla",
+              "tithi": "Dwadashi",
+              "vara": "Thursday",
+              "yoga": "Ayushman",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Punarvasu (lord Jupiter) is conventionally preferred for this rite",
+              "Shukla paksha (waxing) Dwadashi — conventionally favoured for new beginnings",
+              "Yoga Ayushman is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 100,
+            "weekday": "Thursday"
+          },
+          {
+            "abhijitMuhurta": {
+              "durationMinutes": 47.31,
+              "end": "2027-03-10T07:25:23.400Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-10T06:38:04.600Z"
+            },
+            "auspiciousWindow": {
+              "durationMinutes": 23.66,
+              "end": "2027-03-10T07:01:44.000Z",
+              "name": "Abhijit Muhurta",
+              "note": "Shortened so it does not overlap Rahu Kaal; the full Abhijit Muhurta window is in abhijitMuhurta.",
+              "start": "2027-03-10T06:38:04.600Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-10T08:30:26.750Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-10T07:01:44.000Z"
+            },
+            "date": "2027-03-10T06:30:00.000Z",
+            "localDate": "2027-03-10",
+            "overlapResolved": true,
+            "panchang": {
+              "masa": "Phalguna",
+              "masaSystem": "amanta",
+              "nakshatra": "Revati",
+              "nakshatraLord": "Mercury",
+              "paksha": "Shukla",
+              "tithi": "Dwitiya",
+              "vara": "Wednesday",
+              "yoga": "Shukla",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Revati (lord Mercury) is conventionally preferred for this rite",
+              "Shukla paksha (waxing) Dwitiya — conventionally favoured for new beginnings",
+              "Yoga Shukla is auspicious",
+              "Wednesday (lord Mercury) is a conventionally preferred weekday",
+              "Month Phalguna is suitable"
+            ],
+            "rating": "excellent",
+            "score": 100,
+            "weekday": "Wednesday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 45.52,
+              "end": "2027-02-22T07:27:36.666Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-22T06:42:05.333Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-22T04:14:08.500Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-22T02:48:47.250Z"
+            },
+            "date": "2027-02-22T06:30:00.000Z",
+            "localDate": "2027-02-22",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Uttara Phalguni",
+              "nakshatraLord": "Sun",
+              "paksha": "Krishna",
+              "tithi": "Dwitiya",
+              "vara": "Monday",
+              "yoga": "Dhriti",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Uttara Phalguni (lord Sun) is conventionally preferred for this rite",
+              "Krishna paksha Dwitiya — acceptable",
+              "Yoga Dhriti is auspicious",
+              "Monday (lord Moon) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 88,
+            "weekday": "Monday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 45.85,
+              "end": "2027-02-25T07:27:21.466Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-25T06:41:30.533Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-25T09:56:22.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-25T08:30:24.000Z"
+            },
+            "date": "2027-02-25T06:30:00.000Z",
+            "localDate": "2027-02-25",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Swati",
+              "nakshatraLord": "Rahu",
+              "paksha": "Krishna",
+              "tithi": "Panchami",
+              "vara": "Thursday",
+              "yoga": "Vriddhi",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Swati (lord Rahu) is conventionally preferred for this rite",
+              "Krishna paksha Panchami — acceptable",
+              "Yoga Vriddhi is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 88,
+            "weekday": "Thursday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 46.63,
+              "end": "2027-03-04T07:26:26.932Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-04T06:39:49.066Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-04T09:58:00.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-04T08:30:34.000Z"
+            },
+            "date": "2027-03-04T06:30:00.000Z",
+            "localDate": "2027-03-04",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Uttara Ashadha",
+              "nakshatraLord": "Sun",
+              "paksha": "Krishna",
+              "tithi": "Dwadashi",
+              "vara": "Thursday",
+              "yoga": "Variyan",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Uttara Ashadha (lord Sun) is conventionally preferred for this rite",
+              "Krishna paksha Dwadashi — acceptable",
+              "Yoga Variyan is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "excellent",
+            "score": 88,
+            "weekday": "Thursday"
+          },
+          {
+            "abhijitMuhurta": {
+              "durationMinutes": 44.47,
+              "end": "2027-02-12T07:27:45.466Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-02-12T06:43:17.533Z"
+            },
+            "auspiciousWindow": {
+              "durationMinutes": 22.23,
+              "end": "2027-02-12T07:27:45.466Z",
+              "name": "Abhijit Muhurta",
+              "note": "Shortened so it does not overlap Rahu Kaal; the full Abhijit Muhurta window is in abhijitMuhurta.",
+              "start": "2027-02-12T07:05:31.500Z"
+            },
+            "avoidWindow": {
+              "end": "2027-02-12T07:05:31.500Z",
+              "name": "Rahu Kaal",
+              "start": "2027-02-12T05:42:09.125Z"
+            },
+            "date": "2027-02-12T06:30:00.000Z",
+            "localDate": "2027-02-12",
+            "overlapResolved": true,
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Ashwini",
+              "nakshatraLord": "Ketu",
+              "paksha": "Shukla",
+              "tithi": "Shashthi",
+              "vara": "Friday",
+              "yoga": "Shubha",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Ashwini is permissible (not forbidden)",
+              "Shukla paksha (waxing) Shashthi — conventionally favoured for new beginnings",
+              "Yoga Shubha is auspicious",
+              "Friday (lord Venus) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "good",
+            "score": 77,
+            "weekday": "Friday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 47.43,
+              "end": "2027-03-11T07:25:11.800Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-11T06:37:46.200Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-11T09:59:20.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-11T08:30:24.500Z"
+            },
+            "date": "2027-03-11T06:30:00.000Z",
+            "localDate": "2027-03-11",
+            "panchang": {
+              "masa": "Phalguna",
+              "masaSystem": "amanta",
+              "nakshatra": "Ashwini",
+              "nakshatraLord": "Ketu",
+              "paksha": "Shukla",
+              "tithi": "Tritiya",
+              "vara": "Thursday",
+              "yoga": "Brahma",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Ashwini is permissible (not forbidden)",
+              "Shukla paksha (waxing) Tritiya — conventionally favoured for new beginnings",
+              "Yoga Brahma is auspicious",
+              "Thursday (lord Jupiter) is a conventionally preferred weekday",
+              "Month Phalguna is suitable"
+            ],
+            "rating": "good",
+            "score": 77,
+            "weekday": "Thursday"
+          },
+          {
+            "auspiciousWindow": {
+              "durationMinutes": 46.86,
+              "end": "2027-03-06T07:26:07.732Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-06T06:39:16.266Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-06T05:34:50.500Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-06T04:06:59.000Z"
+            },
+            "date": "2027-03-06T06:30:00.000Z",
+            "localDate": "2027-03-06",
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Dhanishta",
+              "nakshatraLord": "Mars",
+              "paksha": "Krishna",
+              "tithi": "Trayodashi",
+              "vara": "Saturday",
+              "yoga": "Shiva",
+              "yogaQuality": "Auspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Dhanishta (lord Mars) is conventionally preferred for this rite",
+              "Krishna paksha Trayodashi — acceptable",
+              "Yoga Shiva is auspicious",
+              "Saturday is permissible",
+              "Month Magha is suitable"
+            ],
+            "rating": "good",
+            "score": 76,
+            "weekday": "Saturday"
+          },
+          {
+            "abhijitMuhurta": {
+              "durationMinutes": 46.74,
+              "end": "2027-03-05T07:26:17.332Z",
+              "name": "Abhijit Muhurta",
+              "start": "2027-03-05T06:39:32.666Z"
+            },
+            "auspiciousWindow": {
+              "durationMinutes": 23.37,
+              "end": "2027-03-05T07:26:17.332Z",
+              "name": "Abhijit Muhurta",
+              "note": "Shortened so it does not overlap Rahu Kaal; the full Abhijit Muhurta window is in abhijitMuhurta.",
+              "start": "2027-03-05T07:02:55.000Z"
+            },
+            "avoidWindow": {
+              "end": "2027-03-05T07:02:55.000Z",
+              "name": "Rahu Kaal",
+              "start": "2027-03-05T05:35:16.250Z"
+            },
+            "date": "2027-03-05T06:30:00.000Z",
+            "localDate": "2027-03-05",
+            "overlapResolved": true,
+            "panchang": {
+              "masa": "Magha",
+              "masaSystem": "amanta",
+              "nakshatra": "Shravana",
+              "nakshatraLord": "Moon",
+              "paksha": "Krishna",
+              "tithi": "Trayodashi",
+              "vara": "Friday",
+              "yoga": "Parigha",
+              "yogaQuality": "Inauspicious"
+            },
+            "qualifyingFactors": [
+              "Nakshatra Shravana (lord Moon) is conventionally preferred for this rite",
+              "Krishna paksha Trayodashi — acceptable",
+              "Yoga Parigha is weak — proceed only within Abhijit Muhurta",
+              "Friday (lord Venus) is a conventionally preferred weekday",
+              "Month Magha is suitable"
+            ],
+            "rating": "good",
+            "score": 70,
+            "weekday": "Friday"
+          }
+        ],
         "foundationRite": {
           "firstStone": "NE corner",
           "order": "clockwise (left to right)",
@@ -15078,7 +16400,8 @@
         "input": {
           "latitude": 28.6139,
           "longitude": 77.209,
-          "scanStart": "2026-07-02T04:00:00.000Z",
+          "panchangSampledAt": "local noon (12:00 in the supplied timezone) on each date",
+          "scanStart": "2027-02-10T04:00:00.000Z",
           "timezone": "Asia/Kolkata",
           "windowDays": 30
         },
@@ -15107,9 +16430,9 @@
         },
         "method": "construction-start-muhurta",
         "summary": {
-          "daysQualified": 0,
+          "daysQualified": 12,
           "daysScanned": 30,
-          "returned": 0
+          "returned": 10
         },
         "system": "vastu"
       },
@@ -16809,6 +18132,7 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/room/water-storage"
       },
@@ -17062,6 +18386,7 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/placement/overhead-tank"
       },
@@ -17096,7 +18421,7 @@
         "principle": "Traditional Vastu convention assigns heavy / elevated load (an overhead water tank) to the SW (which should carry the most mass), secondarily W / S, and keeps it off the NE and the centre. The \"SW must be heaviest\" rule is convention, not a classical verse.",
         "proposedZone": "SE",
         "reason": "overhead-tank in SE (Agni) is permitted but sub-optimal; the prescribed zone(s) are SW.",
-        "remedy": "Convention places the overhead tank over the SW or W. A NE tank is treated as a defect; this is not an instruction to move it. Keeping it small, and never the tallest mass on the roof, is the customary measure.",
+        "remedy": "Convention places the overhead tank over the SW, with the W as the next choice. A NE tank is treated as a defect; this is not an instruction to move it. Keeping it small, and never the tallest mass on the roof, is the customary measure.",
         "remedyType": "modern remedial practice",
         "severity": "minor",
         "sources": [
@@ -18341,6 +19666,7 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/floor/level-analysis"
       },
@@ -18413,7 +19739,7 @@
         },
         "method": "floor-level-analysis",
         "observedAnalysis": {
-          "compliant": false,
+          "compliant": true,
           "orderingDefects": [],
           "perDirection": [
             {
@@ -18428,18 +19754,18 @@
               "status": "compliant"
             },
             {
-              "compliant": false,
+              "compliant": true,
               "direction": "SW",
               "grade": "ideal",
-              "issue": "SW floor is too HIGH (2m) vs the convention ~0.00m (Vedika practitioner ratio).",
+              "issue": null,
               "levelFactor": 1.3,
               "note": "SW (Nairutya) is the HIGHEST floor level — the heavy, grounding corner.",
               "observedMeters": 2,
               "relativeLevel": "highest",
-              "status": "non-compliant"
+              "status": "compliant"
             }
           ],
-          "status": "non-compliant"
+          "status": "compliant"
         },
         "principle": "Floor level HIGH in S/SW/W, LOW in N/NE/E; NE (Ishanya) the LOWEST — water must finally drain to NE. levelFactor is a traditional practitioner ratio vs the N/NE reference (=1.0), not a literal figure from any text.",
         "rulesVersion": "vastu-rules-2026-10-20",
@@ -18481,6 +19807,7 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/plan/generate"
       },
@@ -21584,6 +22911,7 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/plan/from-requirements"
       },
@@ -32422,6 +33750,7 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/plan/report"
       },
@@ -39162,6 +40491,7 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/fusion/chart"
       },
@@ -39216,7 +40546,7 @@
         ],
         "grahaDirections": [
           {
-            "degree": 0.4,
+            "degree": 0.39,
             "deity": "Indra",
             "digBalaPct": 83,
             "digBalaVirupas": 50,
@@ -39237,7 +40567,7 @@
             "zone": "E"
           },
           {
-            "degree": 29.85,
+            "degree": 29.84,
             "deity": "Vayavya (Vayu)",
             "digBalaPct": 67,
             "digBalaVirupas": 40,
@@ -39259,7 +40589,7 @@
             "zone": "NW"
           },
           {
-            "degree": 24.4,
+            "degree": 24.39,
             "deity": "Yama",
             "digBalaPct": 67,
             "digBalaVirupas": 40,
@@ -39283,7 +40613,7 @@
             "zone": "S"
           },
           {
-            "degree": 14.33,
+            "degree": 14.32,
             "deity": "Kubera",
             "digBalaPct": 50,
             "digBalaVirupas": 30,
@@ -39308,7 +40638,7 @@
             "zone": "N"
           },
           {
-            "degree": 15.77,
+            "degree": 15.76,
             "deity": "Ishanya (Shiva)",
             "digBalaPct": 83,
             "digBalaVirupas": 50,
@@ -39334,7 +40664,7 @@
             "zone": "NE"
           },
           {
-            "degree": 18.77,
+            "degree": 18.76,
             "deity": "Agneya (Agni)",
             "digBalaPct": 17,
             "digBalaVirupas": 10,
@@ -39357,7 +40687,7 @@
             "zone": "SE"
           },
           {
-            "degree": 1.54,
+            "degree": 1.53,
             "deity": "Varuna",
             "digBalaPct": 100,
             "digBalaVirupas": 60,
@@ -39379,7 +40709,7 @@
             "zone": "W"
           },
           {
-            "degree": 16.54,
+            "degree": 16.53,
             "deity": "Nairutya (Pitru / Nirrti)",
             "digBalaPct": 50,
             "digBalaVirupas": 30,
@@ -39406,7 +40736,7 @@
             "zone": "SW"
           },
           {
-            "degree": 16.54,
+            "degree": 16.53,
             "deity": "Nairutya (Pitru / Nirrti)",
             "digBalaPct": 50,
             "digBalaVirupas": 30,
@@ -39476,6 +40806,7 @@
         "balanceBefore": 100,
         "category": "astrology",
         "charged": 0,
+        "chargedMillicents": 0,
         "currency": "USD",
         "endpoint": "/sandbox/vastu/compare/before-after-remedy"
       },

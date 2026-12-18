@@ -86,4 +86,18 @@ final class AnswerStreamTests: XCTestCase {
         } catch is VedikaApiError {}
         XCTAssertEqual(server.requests().count, 1)
     }
+
+    func testAPhotoIsEncodedForImagesAndAnEmptyOneIsRefused() async throws {
+        let photo = try VedikaClient.encodeImage(Data([0x89, 0x50, 0x4E, 0x47]))
+        XCTAssertEqual(photo, "iVBORw==")
+        server.enqueue(.init())
+        _ = try await client().ask("meri kundli ki photo dekho", birthDetails: birth, speed: "pro-ultra", images: [photo])
+        XCTAssertEqual(try sent(0)["images"] as? [String], ["iVBORw=="])
+        do {
+            _ = try VedikaClient.encodeImage(Data())
+            XCTFail("an empty photo must be refused")
+        } catch let error as VedikaApiError {
+            XCTAssertEqual(error.code, "IMAGE_INPUT_INVALID")
+        }
+    }
 }

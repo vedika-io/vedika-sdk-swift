@@ -174,6 +174,15 @@ extension VedikaClient {
     /// The most photos one question takes.
     public static let maxQuestionImages = 5
 
+    /// A photo for `images`, as the base64 the API takes: JPEG, PNG, WebP or
+    /// GIF, 5 MB or smaller. HEIC is refused by the API, so send a JPEG or PNG.
+    public static func encodeImage(_ data: Data) throws -> String {
+        guard !data.isEmpty else {
+            throw VedikaApiError("The photo is empty", body: ["code": "IMAGE_INPUT_INVALID"])
+        }
+        return data.base64EncodedString()
+    }
+
     private func questionBody(
         _ question: String, birthDetails: [String: Any], language: String?, conversationId: String?,
         system: String?, speed: String?, images: [String]

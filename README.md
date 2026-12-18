@@ -23,12 +23,13 @@ if let ask = answer.askUser, let id = answer.conversationId {
 
 `ask` returns the whole reply at once. Leaving the `for try await` loop, or
 cancelling its task, stops the request. Photos go in `images` (base64, data URI
-or https URL) with `speed: "pro-ultra"`.
+or https URL) with `speed: "pro-ultra"`. `VedikaClient.encodeImage(data)` turns
+photo bytes into that base64.
 
 ## Install
 
 ```swift
-.package(url: "https://github.com/vedika-io/vedika-sdk-swift.git", from: "1.5.0")
+.package(url: "https://github.com/vedika-io/vedika-sdk-swift.git", from: "1.6.0")
 ```
 
 Then add `VedikaSDK` to your target's dependencies. For the coached RoomPlan
