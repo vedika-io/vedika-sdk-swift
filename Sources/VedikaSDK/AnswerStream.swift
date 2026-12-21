@@ -60,10 +60,10 @@ public struct VedikaStreamEvent {
     /// The question of an `ask_user` frame.
     public let askUser: AskUser?
 
-    /// The text of a `clause` frame.
-    public var text: String? {
-        kind == .clause ? (data as? [String: Any])?["text"] as? String : nil
-    }
+    /// What to print for this event, or nil when there is nothing: the next piece of
+    /// the answer with the space or line break in front of it, or the whole answer when
+    /// it came in one piece. Printing the `text` of every event prints the answer.
+    public internal(set) var text: String?
 
     init(name: String, raw: String) {
         self.name = name
@@ -150,6 +150,21 @@ extension AsyncThrowingStream where Element == VedikaStreamEvent, Failure == Err
 private struct FrameReader {
     private var name = ""
     private var data: [String] = []
+    private var answering = false
+
+    private mutating func event() -> VedikaStreamEvent {
+        var event = VedikaStreamEvent(name: name.isEmpty ? "message" : name, raw: data.joined(separator: "\n"))
+        let map = event.data as? [String: Any]
+        if event.kind == .clause, let text = map?["text"] as? String {
+            // The API names the separator only when it is not one space.
+            event.text = (map?["gap"] as? String ?? (answering ? " " : "")) + text
+            answering = true
+        } else if event.kind == .completed, !answering {
+            // A short answer comes whole, with no clause before it.
+            event.text = map?["response"] as? String
+        }
+        return event
+    }
 
     mutating func take(_ line: String) -> VedikaStreamEvent? {
         if line.isEmpty {
@@ -157,9 +172,7 @@ private struct FrameReader {
                 name = ""
                 data = []
             }
-            return data.isEmpty
-                ? nil
-                : VedikaStreamEvent(name: name.isEmpty ? "message" : name, raw: data.joined(separator: "\n"))
+            return data.isEmpty ? nil : event()
         }
         let parts = line.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
         var value = parts.count > 1 ? String(parts[1]) : ""

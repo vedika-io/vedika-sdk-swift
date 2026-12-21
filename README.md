@@ -29,7 +29,7 @@ photo bytes into that base64.
 ## Install
 
 ```swift
-.package(url: "https://github.com/vedika-io/vedika-sdk-swift.git", from: "1.6.0")
+.package(url: "https://github.com/vedika-io/vedika-sdk-swift.git", from: "1.7.0")
 ```
 
 Then add `VedikaSDK` to your target's dependencies. For the coached RoomPlan

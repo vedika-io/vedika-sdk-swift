@@ -50,6 +50,37 @@ final class AnswerStreamTests: XCTestCase {
         XCTAssertEqual(reply["conversationId"] as? String, "conv_abc123")
     }
 
+    func testPrintingTheTextOfEveryEventPrintsTheAnswer() async throws {
+        func frame(_ name: String, _ data: [String: Any]) throws -> String {
+            let json = String(decoding: try JSONSerialization.data(withJSONObject: data), as: UTF8.self)
+            return "event: \(name)\ndata: \(json)\n\n"
+        }
+        for (first, second, third) in [
+            ("Your Moon is in Aquarius.", "It sits in your 6th house.", "Keep evenings for rest."),
+            ("Aapka Moon Kumbh mein hai.", "Yeh 6th house mein baitha hai.", "Shaam ko aaram kijiye, btaiye kb free hain?"),
+            ("आपका चंद्रमा कुंभ में है।", "यह छठे भाव में है।", "शाम को आराम कीजिए।"),
+        ] {
+            let answer = "\(first) \(second)\n\n\(third)"
+            let pieces = try frame("clause", ["text": first]) + frame("clause", ["text": second])
+                + frame("clause", ["text": third, "gap": "\n\n"])
+            let done = try frame("completed", ["success": true, "response": answer])
+            // In pieces, and whole: a short answer has no clause event.
+            for body in [pieces + done, done] {
+                server.enqueue(.init(headers: ["Content-Type": "text/event-stream"], body: body))
+                var printed = ""
+                for try await event in try client().streamQuestion("q", birthDetails: birth) { printed += event.text ?? "" }
+                XCTAssertEqual(printed, answer)
+            }
+            server.enqueue(.init(body: pieces))
+            do {
+                _ = try await client().streamQuestion("q", birthDetails: birth).finalAnswer()
+                XCTFail("a cut stream must throw")
+            } catch let error as VedikaStreamCutError {
+                XCTAssertEqual(error.partialAnswer, answer)
+            }
+        }
+    }
+
     func testACutStreamKeepsTheTextAndIsNotAnAnswer() async throws {
         server.enqueue(.init(body: "event: clause\ndata: {\"text\":\"Shani \"}\n\n"))
         do {

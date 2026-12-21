@@ -207,6 +207,6 @@ final class ErrorHandlingTests: XCTestCase {
         server.enqueue(stub(200, #"{"success":true}"#))
         _ = try await client().vastu.vastuScore("overall", params: [:])
         let wire = try XCTUnwrap(server.requests().first)
-        XCTAssertEqual(header(wire, "X-SDK"), "vedika-swift/1.6.0")
+        XCTAssertEqual(header(wire, "X-SDK"), "vedika-swift/1.7.0")
     }
 }
