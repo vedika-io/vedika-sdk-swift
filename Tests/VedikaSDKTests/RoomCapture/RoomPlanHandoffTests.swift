@@ -42,9 +42,9 @@ final class RoomPlanHandoffTests: XCTestCase {
         RoomCaptureUploader(service: try VedikaClient(apiKey: "vk_test_x", baseURL: server.baseURL).vastu)
     }
 
-    /// The server rule (vastu_room_capture.rs): a label with labelSource user or
-    /// roomplan-section, or no label with labelSource none; at least one
-    /// labelled room; quality.roomsTagged equals the labelled rooms.
+    /// Labels come from the user or a RoomPlan section. Unlabelled rooms
+    /// use labelSource none. At least one room must have a label, and
+    /// quality.roomsTagged must match the number of labelled rooms.
     private func assertServerAcceptsLabels(_ body: [String: Any], file: StaticString = #filePath, line: UInt = #line) {
         let rooms = body["rooms"] as? [[String: Any]] ?? []
         var tagged = 0

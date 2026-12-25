@@ -8,7 +8,7 @@
 # macOS and Xcode (see the PR that added this file for the exact commands).
 Pod::Spec.new do |s|
   s.name         = 'VedikaSDK'
-  s.version      = '1.7.0'
+  s.version      = '1.8.0'
   s.summary      = 'Native Swift client for the Vedika astrology API: Vastu reviews, saved scans and the AR view.'
   s.description  = <<-DESC
     URLSession-only Swift client for the Vedika API, covering the Vastu surface and the offline AR view.

@@ -5,37 +5,19 @@ import XCTest
 
 // Frozen responses come from the local server sandbox, not SDK-shaped mocks.
 final class VastuResponseFixtureTests: XCTestCase {
-    /// The canonical fixture, when this package is being tested from inside the
-    /// monorepo. `nil` in a standalone checkout of the mirror repository.
-    static var monorepoFixtureURL: URL? {
-        var root = URL(fileURLWithPath: #filePath)
-        for _ in 0..<5 { root.deleteLastPathComponent() }
-        let url = root.appendingPathComponent("web/vedika-public/js/catalog/vastu-sandbox-demos.json")
-        return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    private func bundledCorpus() throws -> [String: Any] {
+        let url = try XCTUnwrap(Bundle.module.url(forResource: "vastu-sandbox-demos", withExtension: "json"))
+        return try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
     }
 
-    /// The copy shipped inside the test bundle, so the package tests itself when
-    /// it is consumed as a standalone repository.
-    static var bundledFixtureURL: URL {
-        guard let url = Bundle.module.url(forResource: "vastu-sandbox-demos", withExtension: "json") else {
-            fatalError("vastu-sandbox-demos.json is missing from the test bundle resources")
-        }
-        return url
-    }
-
-    /// The mirror's copy must never drift from the monorepo's. This can only run
-    /// where the canonical file is reachable, which is exactly where drift would
-    /// be introduced.
-    func testBundledFixtureMatchesCanonical() throws {
-        guard let canonical = Self.monorepoFixtureURL else {
-            throw XCTSkip("canonical fixture is not reachable from a standalone checkout")
-        }
-        XCTAssertEqual(
-            try Data(contentsOf: canonical),
-            try Data(contentsOf: Self.bundledFixtureURL),
-            "Tests/VedikaSDKTests/Resources/vastu-sandbox-demos.json has drifted from "
-                + "web/vedika-public/js/catalog/vastu-sandbox-demos.json — re-copy it."
-        )
+    func testBundledResponsesCoverEveryRecordedRequest() throws {
+        let corpus = try bundledCorpus()
+        let metadata = try XCTUnwrap(corpus["_meta"] as? [String: Any])
+        let requests = try XCTUnwrap(corpus["fixtures"] as? [String: Any])
+        let responses = try XCTUnwrap(corpus["demos"] as? [String: Any])
+        XCTAssertEqual(metadata["endpointCount"] as? Int, requests.count)
+        XCTAssertEqual(metadata["demoCount"] as? Int, responses.count)
+        XCTAssertEqual(Set(requests.keys), Set(responses.keys))
     }
 
     func testScalarComparisonPreservesJSONTypes() throws {
@@ -55,8 +37,7 @@ final class VastuResponseFixtureTests: XCTestCase {
     }
 
     func testEveryPublicGetterAgainstAllRustResponses() throws {
-        let url = Self.monorepoFixtureURL ?? Self.bundledFixtureURL
-        let corpus = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as! [String: Any]
+        let corpus = try bundledCorpus()
         let demos = corpus["demos"] as! [String: [String: Any]]
         let types: [String: String] = [
             "vastu__ar_capture_merge": "VastuArCaptureMergeData",

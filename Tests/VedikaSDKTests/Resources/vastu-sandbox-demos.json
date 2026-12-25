@@ -1,8 +1,8 @@
 {
   "_meta": {
     "schemaVersion": 2,
-    "source": "frozen local vedika-v2 sandbox_router handlers",
-    "generatedBy": "scripts/catalog/harvest-vastu-sandbox-demos.mjs",
+    "source": "Recorded Vedika sandbox responses",
+    "generatedBy": "harvest-vastu-sandbox-demos.mjs",
     "endpointCount": 103,
     "demoCount": 103,
     "unavailableCount": 0,

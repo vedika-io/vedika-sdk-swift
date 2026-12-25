@@ -16,7 +16,7 @@ import Foundation
 /// policy, `get`/`post` primitives, response handling) does not need to
 /// change to add one.
 public final class VedikaClient {
-    private static let sdkVersion = "vedika-swift/1.7.0"
+    private static let sdkVersion = "vedika-swift/1.8.0"
 
     /// Two extra attempts for network failures and 5xx responses. Either
     /// can follow a completed charge, so billed requests must retain their
@@ -28,48 +28,6 @@ public final class VedikaClient {
         "/v2/vastu/assessments/batch", "/v2/astrology/vastu/assessments/batch",
         "/v2/vastu/jobs", "/v2/astrology/vastu/jobs",
     ]
-
-    private static let billedVastuGetPaths = Set(
-        ["/v2/vastu/", "/v2/astrology/vastu/"].flatMap { prefix in
-            [
-                "reference/directions/8",
-                "reference/directions/16",
-                "reference/directions/32",
-                "reference/mandala/9-zone",
-                "reference/mandala/45-devatas",
-                "reference/mandala/64-pada",
-                "reference/defects/catalog",
-                "reference/remedies/catalog",
-                "reference/colors-by-zone",
-                "reference/materials-by-zone",
-                "reference/gate-obstructions",
-                "direction/declination",
-            ].map { prefix + $0 }
-        }
-    )
-
-    /// Header spelling per operation. The live spec names `X-Idempotency-Key` on
-    /// `/api/v1/astrology/query` and `Idempotency-Key` on the Vastu operations.
-    static func idempotencyHeaderName(for path: String) -> String {
-        bareAPIPath(path) == "/api/v1/astrology/query" ? "X-Idempotency-Key" : "Idempotency-Key"
-    }
-
-    /// True for the paths where the client may attach a key the caller did not
-    /// supply: the Vastu operations, which accept one, and the report-chat
-    /// query. Anything else (the free `/sandbox` routes, unknown paths) gets a
-    /// key only when the caller passes one, because a key sent to an operation
-    /// that does not take it is answered 422 `IDEMPOTENCY_NOT_SUPPORTED`.
-    static func acceptsAutomaticKey(_ path: String) -> Bool {
-        let bare = bareAPIPath(path)
-        return bare.hasPrefix("/v2/vastu/") || bare.hasPrefix("/v2/astrology/vastu/")
-            || bare == "/api/v1/astrology/query"
-    }
-
-    private static func bareAPIPath(_ path: String) -> String {
-        String(path.split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false).first ?? "")
-    }
-
-    private static let idempotencyHeaderNames = ["Idempotency-Key", "X-Idempotency-Key"]
 
     /// Linear backoff base; attempt 0 waits this long, attempt 1 waits 2x, etc.
     private static let retryBackoffBaseSeconds: UInt64 = 250_000_000 // 250ms, in nanoseconds
@@ -145,6 +103,9 @@ public final class VedikaClient {
         session.finishTasksAndInvalidate()
     }
 
+    /// The headers of one request. It carries one `Idempotency-Key` (the
+    /// caller's, else a new one), so every retry of it is charged once; the
+    /// scan operations send none.
     func headers(idempotencyKey: String? = nil, path: String = "") -> [String: String] {
         var result = [
             "Authorization": "Bearer \(config.apiKey)",
@@ -152,13 +113,13 @@ public final class VedikaClient {
             "Accept": "application/json",
             "X-SDK": Self.sdkVersion,
         ]
-        if let idempotencyKey {
-            result[Self.idempotencyHeaderName(for: path)] = idempotencyKey
+        if !usesBodyIdentity(path) {
+            result["Idempotency-Key"] = idempotencyKey ?? UUID().uuidString
         }
         return result
     }
 
-    /// Sends GET with one key per billed Vastu call, shared by its retries.
+    /// Sends GET with one key per call, shared by its retries.
     @discardableResult
     func get(_ path: String, queryParams: [String: String] = [:], idempotencyKey: String? = nil) async throws -> [String: Any] {
         guard var components = URLComponents(string: config.baseURL + path) else {
@@ -170,31 +131,22 @@ public final class VedikaClient {
         guard let url = components.url else {
             throw VedikaApiError("Invalid path: \(path)")
         }
-        let pathOnly = String(path.split(separator: "?", maxSplits: 1).first ?? "")
-        let automatic = idempotencyKey == nil && Self.billedVastuGetPaths.contains(pathOnly)
-        let key = idempotencyKey ?? (automatic ? UUID().uuidString : nil)
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
-        for (name, value) in headers(idempotencyKey: key, path: path) {
+        for (name, value) in headers(idempotencyKey: idempotencyKey, path: path) {
             request.setValue(value, forHTTPHeaderField: name)
         }
-        return try await execute(request, keyIsAutomatic: automatic)
+        return try await execute(request)
     }
 
     /// Sends a POST request to the Vedika API.
     ///
-    /// - Parameter idempotencyKey: every paid POST needs one so a
-    ///   client-side retry after a LOST response (the request reached the
-    ///   server and was billed, but the reply never made it back to the
-    ///   phone) cannot create a duplicate charge — the server dedupes on
-    ///   this key and returns the original result instead of billing again.
-    ///   If the caller does not supply one, a fresh random UUID is generated
-    ///   per logical call except for assessment batches, which require a
-    ///   retained caller key. This client's own automatic retries (see
-    ///   `execute`) are always safe by default; callers doing their OWN
-    ///   outer retry (e.g. after a process restart) should pass the same
-    ///   key explicitly to get that same safety across calls this client
-    ///   can't see.
+    /// Every call carries an `Idempotency-Key`, so a resend of a billed call
+    /// is charged once: the caller's `idempotencyKey` (or the one named in the
+    /// body), else a new one per call. Assessment batches and jobs require a
+    /// retained caller key; scan operations send none. Pass your own key to
+    /// make a resend from your code (e.g. after a process restart) a retry of
+    /// the same call.
     @discardableResult
     func post(_ path: String, body: [String: Any], idempotencyKey: String? = nil) async throws -> [String: Any] {
         if Self.retainedKeyPaths.contains(String(path.split(separator: "?", maxSplits: 1).first ?? "")) {
@@ -211,15 +163,14 @@ public final class VedikaClient {
         if bodyIdentity && idempotencyKey != nil {
             throw VedikaApiError("Scan operations use scanId or requestId in the body; do not pass an Idempotency-Key")
         }
-        let automatic = !bodyIdentity && idempotencyKey == nil && Self.acceptsAutomaticKey(path)
-        let key: String? = bodyIdentity ? nil : (idempotencyKey ?? (automatic ? UUID().uuidString : nil))
+        let key = idempotencyKey ?? (body["idempotencyKey"] ?? body["idempotency_key"]) as? String
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         for (name, value) in headers(idempotencyKey: key, path: path) {
             request.setValue(value, forHTTPHeaderField: name)
         }
         request.httpBody = try JSONSerialization.data(withJSONObject: body, options: [])
-        return try await execute(request, keyIsAutomatic: automatic)
+        return try await execute(request)
     }
 
     /// Sends one PDF as `multipart/form-data` with the caller's retained key.
@@ -239,60 +190,43 @@ public final class VedikaClient {
         return try await execute(request)
     }
 
-    /// True when resending `request` cannot be billed twice: a read, a request
-    /// carrying an idempotency key, or a scan operation whose identity is in the
-    /// body. A keyless billed POST is never retried after a network error or a
-    /// 5xx, because either can follow a completed charge.
-    private func isReplaySafe(_ request: URLRequest) -> Bool {
-        if request.httpMethod == "GET" { return true }
-        let headers = request.allHTTPHeaderFields ?? [:]
-        if Self.idempotencyHeaderNames.contains(where: { name in headers.keys.contains { $0.caseInsensitiveCompare(name) == .orderedSame } }) {
-            return true
+    /// Sends a PUT or a DELETE.
+    func send(_ method: String, _ path: String, body: [String: Any]? = nil) async throws -> [String: Any] {
+        guard let url = URL(string: config.baseURL + path) else {
+            throw VedikaApiError("Invalid path: \(path)")
         }
-        return usesBodyIdentity(request.url?.path ?? "")
+        var request = URLRequest(url: url)
+        request.httpMethod = method
+        for (name, value) in headers(path: path) {
+            request.setValue(value, forHTTPHeaderField: name)
+        }
+        if let body { request.httpBody = try JSONSerialization.data(withJSONObject: body) }
+        return try await execute(request)
     }
 
-    /// Runs `request`, retrying transient failures (see `maxRetries`).
-    /// Billed Vastu calls carry an `Idempotency-Key`, so a retry of the exact
-    /// same `URLRequest` (same body, same key) cannot double-charge even if the
-    /// first attempt reached the server before the network dropped the response.
-    ///
-    /// - Parameter keyIsAutomatic: the key was generated here, not supplied by
-    ///   the caller. If the endpoint answers 422 `IDEMPOTENCY_NOT_SUPPORTED`
-    ///   (no charge was attempted), the request is sent once more without the
-    ///   key and without any automatic retry, since it is no longer replay-safe.
-    ///   A caller's own key is never dropped: that case throws
-    ///   `VedikaIdempotencyNotSupportedError`.
-    private func execute(_ request: URLRequest, attempt: Int = 0, keyIsAutomatic: Bool = false) async throws -> [String: Any] {
-        let replaySafe = isReplaySafe(request)
+    /// Runs `request`, retrying network errors and 5xx (see `maxRetries`).
+    /// Every request may be sent again: it carries an `Idempotency-Key`, or is a
+    /// scan operation whose identity is in the body.
+    private func execute(_ request: URLRequest, attempt: Int = 0) async throws -> [String: Any] {
         let data: Data
         let response: URLResponse
         do {
             (data, response) = try await session.data(for: request)
         } catch {
-            if attempt < Self.maxRetries && replaySafe {
+            if attempt < Self.maxRetries {
                 try? await Task.sleep(nanoseconds: Self.retryBackoffBaseSeconds * UInt64(attempt + 1))
-                return try await execute(request, attempt: attempt + 1, keyIsAutomatic: keyIsAutomatic)
+                return try await execute(request, attempt: attempt + 1)
             }
             throw VedikaApiError("Network error: \(error.localizedDescription)")
         }
         guard let httpResponse = response as? HTTPURLResponse else {
             throw VedikaApiError("Invalid response (not HTTP)")
         }
-        if httpResponse.statusCode == 422, keyIsAutomatic, Self.errorCode(in: data) == "IDEMPOTENCY_NOT_SUPPORTED" {
-            var keyless = request
-            for name in Self.idempotencyHeaderNames { keyless.setValue(nil, forHTTPHeaderField: name) }
-            return try await execute(keyless, attempt: Self.maxRetries, keyIsAutomatic: false)
-        }
-        if httpResponse.statusCode >= 500 && attempt < Self.maxRetries && replaySafe {
+        if httpResponse.statusCode >= 500 && attempt < Self.maxRetries {
             try? await Task.sleep(nanoseconds: Self.retryBackoffBaseSeconds * UInt64(attempt + 1))
-            return try await execute(request, attempt: attempt + 1, keyIsAutomatic: keyIsAutomatic)
+            return try await execute(request, attempt: attempt + 1)
         }
         return try handleResponse(httpResponse, data: data)
-    }
-
-    private static func errorCode(in data: Data) -> String? {
-        ((try? JSONSerialization.jsonObject(with: data, options: [])) as? [String: Any])?["code"] as? String
     }
 
     func handleResponse(_ response: HTTPURLResponse, data: Data) throws -> [String: Any] {
@@ -313,11 +247,6 @@ public final class VedikaClient {
         case 402:
             throw VedikaInsufficientCredits(
                 body["error"] as? String ?? "Insufficient wallet balance", body: body)
-        case 422 where body["code"] as? String == "IDEMPOTENCY_NOT_SUPPORTED":
-            throw VedikaIdempotencyNotSupportedError(
-                body["message"] as? String
-                    ?? "This endpoint does not accept an idempotency key; call again without one",
-                body: body)
         case 429:
             // The body `code` names the limiter that refused the call; the
             // rate-limit headers describe the per-minute limiter only, so

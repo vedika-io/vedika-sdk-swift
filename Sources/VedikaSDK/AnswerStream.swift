@@ -44,6 +44,15 @@ public struct VedikaStreamEvent {
         case progress
         case clause
         case askUser = "ask_user"
+        case chart
+        case card
+        case file
+        /// A piece of your tool's input as it is written. Run calls only from `toolUse`.
+        case toolUseDelta = "tool_use_delta"
+        case webSearch = "web_search"
+        case toolUse = "tool_use"
+        case answerLimited = "answer_limited"
+        case thinkingSummary = "thinking_summary"
         case completed
         case billingCompleted = "billing_completed"
         case billingError = "billing_error"
@@ -82,16 +91,55 @@ public struct VedikaStreamEvent {
     }
 }
 
-/// What a finished stream amounts to.
+/// What an answer amounts to, streamed or not.
 public struct VedikaAnswer {
     public let answer: String
     /// Pass this back to continue the conversation.
     public let conversationId: String?
     /// Set when the model asked the user a question instead of finishing.
     public let askUser: AskUser?
-    /// The whole `completed` frame.
+    /// The whole `completed` frame of a stream, or the whole reply of `ask`.
     public let completed: [String: Any]
     public let billing: [String: Any]?
+    /// Set when the model called your tools instead of finishing.
+    public internal(set) var toolCalls: VedikaToolCalls?
+    /// The pictures the turn drew, when the question set `show`.
+    public internal(set) var charts: [VedikaChart] = []
+    /// The results the turn chose to show, when the question set `show`.
+    public internal(set) var cards: [VedikaCard] = []
+    /// The files the turn made, when `show` had `file`.
+    public internal(set) var files: [VedikaAnswerFile] = []
+    /// What a web search found and cost.
+    public internal(set) var webSearch: VedikaWebSearch?
+    /// Set when the answer was written at a limit, such as `time` or `length`.
+    public internal(set) var limitedReason: String?
+    /// The note on how the model reasoned, when the question asked for it. Only a
+    /// stream gives it.
+    public internal(set) var thinkingSummary: String?
+
+    static func limitReason(_ json: Any?) -> String? {
+        let reason = (json as? [String: Any])?["reason"] as? String
+        return reason?.isEmpty == false ? reason : nil
+    }
+}
+
+extension VedikaAnswer {
+    /// The reply of `ask`, with the same fields as a streamed answer. A part beside
+    /// the words that cannot be read is left out; the words stay.
+    public init(response: [String: Any]) {
+        self.init(
+            answer: response["response"] as? String ?? "",
+            conversationId: response["conversationId"] as? String,
+            askUser: AskUser(json: response["askUser"]),
+            completed: response,
+            billing: response["billing"] as? [String: Any])
+        toolCalls = VedikaToolCalls(json: response)
+        charts = (response["charts"] as? [Any] ?? []).compactMap { VedikaChart(json: $0) }
+        cards = (response["cards"] as? [Any] ?? []).compactMap { VedikaCard(json: $0) }
+        files = (response["files"] as? [Any] ?? []).compactMap { VedikaAnswerFile(json: $0) }
+        webSearch = VedikaWebSearch(json: response["webSearch"])
+        limitedReason = Self.limitReason(response["answerLimited"])
+    }
 }
 
 /// An answer stream that stopped before it was complete. The call may have been
@@ -115,6 +163,13 @@ extension AsyncThrowingStream where Element == VedikaStreamEvent, Failure == Err
         var completed: [String: Any]?
         var billing: [String: Any]?
         var ask: AskUser?
+        var calls: VedikaToolCalls?
+        var charts: [VedikaChart] = []
+        var cards: [VedikaCard] = []
+        var files: [VedikaAnswerFile] = []
+        var web: VedikaWebSearch?
+        var limited: String?
+        var thinking: String?
         do {
             for try await event in self {
                 onEvent?(event)
@@ -122,6 +177,13 @@ extension AsyncThrowingStream where Element == VedikaStreamEvent, Failure == Err
                 switch event.kind {
                 case .clause: clauses += event.text ?? ""
                 case .askUser: ask = event.askUser
+                case .toolUse: calls = VedikaToolCalls(json: event.data) ?? calls
+                case .chart: if let chart = VedikaChart(json: event.data) { charts.append(chart) }
+                case .card: if let card = VedikaCard(json: event.data) { cards.append(card) }
+                case .file: if let file = VedikaAnswerFile(json: event.data) { files.append(file) }
+                case .webSearch: web = VedikaWebSearch(json: event.data) ?? web
+                case .answerLimited: limited = VedikaAnswer.limitReason(event.data) ?? limited
+                case .thinkingSummary: thinking = map?["text"] as? String ?? thinking
                 case .billingCompleted: billing = map
                 case .completed: completed = map
                 case .error:
@@ -139,10 +201,19 @@ extension AsyncThrowingStream where Element == VedikaStreamEvent, Failure == Err
         guard let completed else {
             throw VedikaStreamCutError("The stream ended before the answer was complete.", partialAnswer: clauses)
         }
+        // What an event carried wins over the same field of the `completed` frame.
+        let done = VedikaAnswer(response: completed)
         return VedikaAnswer(
             answer: completed["response"] as? String ?? clauses,
-            conversationId: completed["conversationId"] as? String,
-            askUser: ask, completed: completed, billing: billing)
+            conversationId: done.conversationId,
+            askUser: ask ?? done.askUser, completed: completed, billing: billing,
+            toolCalls: calls ?? done.toolCalls,
+            charts: charts.isEmpty ? done.charts : charts,
+            cards: cards.isEmpty ? done.cards : cards,
+            files: files.isEmpty ? done.files : files,
+            webSearch: web ?? done.webSearch,
+            limitedReason: limited ?? done.limitedReason,
+            thinkingSummary: thinking)
     }
 }
 
@@ -185,10 +256,10 @@ private struct FrameReader {
 
 extension VedikaClient {
     /// The most photos one question takes.
-    public static let maxQuestionImages = 5
+    public static let maxQuestionImages = 600
 
     /// A photo for `images`, as the base64 the API takes: JPEG, PNG, WebP or
-    /// GIF, 5 MB or smaller. HEIC is refused by the API, so send a JPEG or PNG.
+    /// GIF, 10 MB or smaller as base64. HEIC is refused by the API, so send a JPEG or PNG.
     public static func encodeImage(_ data: Data) throws -> String {
         guard !data.isEmpty else {
             throw VedikaApiError("The photo is empty", body: ["code": "IMAGE_INPUT_INVALID"])
@@ -198,7 +269,11 @@ extension VedikaClient {
 
     private func questionBody(
         _ question: String, birthDetails: [String: Any], language: String?, conversationId: String?,
-        system: String?, speed: String?, images: [String]
+        system: String?, speed: String?, images: [String], systemPrompt: String?, promptSystem: String?,
+        responseFormat: String?, responseSchema: [String: Any]?, thinkingSummary: Bool?,
+        vastuContext: [String: Any]?, webSearch: Bool?, memoryUserId: String?, attachments: [VedikaFile],
+        show: [String], tools: [VedikaTool], toolTurnId: String?, toolResults: [VedikaToolResult],
+        toolChoice: [String: Any]?, maxTokens: Int?, effort: String?, detail: String?, stop: [String]
     ) throws -> [String: Any] {
         guard images.count <= Self.maxQuestionImages else {
             throw VedikaApiError("Send at most \(Self.maxQuestionImages) images per question")
@@ -209,35 +284,99 @@ extension VedikaClient {
         if let system { body["system"] = system }
         if let speed { body["speed"] = speed }
         if !images.isEmpty { body["images"] = images }
+        if let systemPrompt { body["systemPrompt"] = systemPrompt }
+        if let promptSystem { body["promptSystem"] = promptSystem }
+        if let responseFormat { body["responseFormat"] = responseFormat }
+        if let responseSchema { body["responseSchema"] = responseSchema }
+        if let thinkingSummary { body["thinkingSummary"] = thinkingSummary }
+        if let vastuContext { body["vastuContext"] = vastuContext }
+        if let webSearch { body["webSearch"] = webSearch }
+        if let memoryUserId { body["memoryUserId"] = memoryUserId }
+        if !attachments.isEmpty { body["attachments"] = try attachments.map { try $0.block() } }
+        if !show.isEmpty { body["show"] = show }
+        if !tools.isEmpty { body["tools"] = tools.map(\.json) }
+        if let toolTurnId { body["toolTurnId"] = toolTurnId }
+        if !toolResults.isEmpty { body["toolResults"] = toolResults.map(\.json) }
+        if let toolChoice { body["toolChoice"] = toolChoice }
+        if let maxTokens { body["maxTokens"] = maxTokens }
+        if let effort { body["effort"] = effort }
+        if let detail { body["detail"] = detail }
+        if !stop.isEmpty { body["stop"] = stop }
         return body
     }
 
-    /// Ask and wait for the whole answer. `images` are base64, data URIs or
-    /// public https URLs and need `speed: "pro-ultra"`; a refused photo is not
-    /// charged and carries an `IMAGE_INPUT_*` code on the error.
+    /// Ask and wait for the whole answer. `VedikaAnswer(response:)` reads it with
+    /// the same fields a streamed answer has.
+    ///
+    /// `images` are base64, data URIs or public https URLs and need
+    /// `speed: "pro-ultra"`; a refused photo is not charged and carries an
+    /// `IMAGE_INPUT_*` code on the error.
+    ///
+    /// `systemPrompt` is your own instructions for the answer and `promptSystem`
+    /// the answer style, such as `kp`. `responseSchema` is the JSON Schema of the
+    /// answer, with `responseFormat: "json_schema"`. `vastuContext` is a Vastu
+    /// report the question is about. `thinkingSummary` asks for a short note on
+    /// how the model reasoned, which only `streamQuestion` gives.
+    ///
+    /// These need `speed: "pro-ultra"`: `attachments` (files to read with the
+    /// question), `show` (what your app can show beside the answer: `chart`, `art`,
+    /// `card`, `file`, `questions`), `memoryUserId` (your own id for the end user; see `getMemory`),
+    /// `tools` (your own tools), and `toolTurnId` with `toolResults` to
+    /// send back what your tools gave. A file that cannot be sent throws
+    /// `VedikaApiError` before anything is sent.
+    ///
+    /// `toolChoice` is the model API's own object, such as `["type": "auto"]`.
+    /// `maxTokens`, `effort` (`low`, `medium`, `high` or `max`), `detail`
+    /// (`brief`, `standard` or `detailed`) and `stop` shape the answer.
+    /// `idempotencyKey` is your own key for this request: a repeat of the same key
+    /// and question within 6 hours gives back the first answer, free. Without one,
+    /// `ask` makes a new key for each call.
     public func ask(
         _ question: String, birthDetails: [String: Any], language: String? = nil,
-        conversationId: String? = nil, system: String? = nil, speed: String? = nil, images: [String] = []
+        conversationId: String? = nil, system: String? = nil, speed: String? = nil, images: [String] = [],
+        systemPrompt: String? = nil, promptSystem: String? = nil, responseFormat: String? = nil,
+        responseSchema: [String: Any]? = nil, thinkingSummary: Bool? = nil, vastuContext: [String: Any]? = nil,
+        webSearch: Bool? = nil, memoryUserId: String? = nil, attachments: [VedikaFile] = [],
+        show: [String] = [], tools: [VedikaTool] = [], toolTurnId: String? = nil,
+        toolResults: [VedikaToolResult] = [], toolChoice: [String: Any]? = nil, maxTokens: Int? = nil,
+        effort: String? = nil, detail: String? = nil, stop: [String] = [], idempotencyKey: String? = nil
     ) async throws -> [String: Any] {
         let body = try questionBody(
             question, birthDetails: birthDetails, language: language, conversationId: conversationId,
-            system: system, speed: speed, images: images)
-        return try await post("/api/v1/astrology/query", body: body)
+            system: system, speed: speed, images: images, systemPrompt: systemPrompt, promptSystem: promptSystem,
+            responseFormat: responseFormat, responseSchema: responseSchema, thinkingSummary: thinkingSummary,
+            vastuContext: vastuContext, webSearch: webSearch, memoryUserId: memoryUserId, attachments: attachments,
+            show: show, tools: tools, toolTurnId: toolTurnId, toolResults: toolResults, toolChoice: toolChoice,
+            maxTokens: maxTokens, effort: effort, detail: detail, stop: stop)
+        return try await post("/api/v1/astrology/query", body: body, idempotencyKey: idempotencyKey)
     }
 
     /// Ask and read the answer as named events. A streamed question is never
-    /// sent a second time.
+    /// sent a second time. The settings are those of `ask`.
     public func streamQuestion(
         _ question: String, birthDetails: [String: Any], language: String? = nil,
-        conversationId: String? = nil, system: String? = nil, speed: String? = nil, images: [String] = []
+        conversationId: String? = nil, system: String? = nil, speed: String? = nil, images: [String] = [],
+        systemPrompt: String? = nil, promptSystem: String? = nil, responseFormat: String? = nil,
+        responseSchema: [String: Any]? = nil, thinkingSummary: Bool? = nil, vastuContext: [String: Any]? = nil,
+        webSearch: Bool? = nil, memoryUserId: String? = nil, attachments: [VedikaFile] = [],
+        show: [String] = [], tools: [VedikaTool] = [], toolTurnId: String? = nil,
+        toolResults: [VedikaToolResult] = [], toolChoice: [String: Any]? = nil, maxTokens: Int? = nil,
+        effort: String? = nil, detail: String? = nil, stop: [String] = [], idempotencyKey: String? = nil
     ) -> AsyncThrowingStream<VedikaStreamEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
                     let body = try self.questionBody(
-                        question, birthDetails: birthDetails, language: language,
-                        conversationId: conversationId, system: system, speed: speed, images: images)
-                    try await self.readEvents("/api/v1/astrology/query/stream", body: body) {
+                        question, birthDetails: birthDetails, language: language, conversationId: conversationId,
+                        system: system, speed: speed, images: images, systemPrompt: systemPrompt,
+                        promptSystem: promptSystem, responseFormat: responseFormat, responseSchema: responseSchema,
+                        thinkingSummary: thinkingSummary, vastuContext: vastuContext, webSearch: webSearch,
+                        memoryUserId: memoryUserId, attachments: attachments, show: show, tools: tools,
+                        toolTurnId: toolTurnId, toolResults: toolResults, toolChoice: toolChoice,
+                        maxTokens: maxTokens, effort: effort, detail: detail, stop: stop)
+                    try await self.readEvents(
+                        "/api/v1/astrology/query/stream", body: body, idempotencyKey: idempotencyKey
+                    ) {
                         continuation.yield($0)
                     }
                     continuation.finish()
@@ -256,10 +395,16 @@ extension VedikaClient {
     }
 
     /// Answer an `ask_user` question: the picked label(s), or the user's own
-    /// words, sent as the next turn of `conversationId`.
+    /// words, sent as the next turn of `conversationId`. Pass the settings the
+    /// first question had.
     public func replyToAskUser(
         _ picks: [String], conversationId: String, birthDetails: [String: Any],
-        language: String? = nil, system: String? = nil, speed: String? = nil
+        language: String? = nil, system: String? = nil, speed: String? = nil,
+        systemPrompt: String? = nil, promptSystem: String? = nil, responseFormat: String? = nil,
+        responseSchema: [String: Any]? = nil, thinkingSummary: Bool? = nil, vastuContext: [String: Any]? = nil,
+        webSearch: Bool? = nil, memoryUserId: String? = nil, show: [String] = [], tools: [VedikaTool] = [],
+        toolChoice: [String: Any]? = nil, maxTokens: Int? = nil, effort: String? = nil, detail: String? = nil,
+        stop: [String] = [], idempotencyKey: String? = nil
     ) -> AsyncThrowingStream<VedikaStreamEvent, Error> {
         let text = picks.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }.joined(separator: ", ")
@@ -268,18 +413,25 @@ extension VedikaClient {
         }
         return streamQuestion(
             text, birthDetails: birthDetails, language: language,
-            conversationId: conversationId, system: system, speed: speed)
+            conversationId: conversationId, system: system, speed: speed,
+            systemPrompt: systemPrompt, promptSystem: promptSystem, responseFormat: responseFormat,
+            responseSchema: responseSchema, thinkingSummary: thinkingSummary, vastuContext: vastuContext,
+            webSearch: webSearch, memoryUserId: memoryUserId, show: show, tools: tools,
+            toolChoice: toolChoice, maxTokens: maxTokens, effort: effort, detail: detail, stop: stop,
+            idempotencyKey: idempotencyKey)
     }
 
     private func readEvents(
-        _ path: String, body: [String: Any], emit: (VedikaStreamEvent) -> Void
+        _ path: String, body: [String: Any], idempotencyKey: String?, emit: (VedikaStreamEvent) -> Void
     ) async throws {
         guard let url = URL(string: config.baseURL + path) else {
             throw VedikaApiError("Invalid path: \(path)")
         }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        for (name, value) in headers() { request.setValue(value, forHTTPHeaderField: name) }
+        for (name, value) in headers(idempotencyKey: idempotencyKey, path: path) {
+            request.setValue(value, forHTTPHeaderField: name)
+        }
         request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 

@@ -41,13 +41,10 @@ let package = Package(
         .testTarget(
             name: "VedikaSDKTests",
             dependencies: ["VedikaSDK"],
-            // The shared live fixture, so the package tests itself when it is
-            // consumed as a standalone repository rather than from inside the
-            // monorepo. `monorepoFixtureURL` still prefers the canonical copy
-            // when it is reachable, and `testBundledFixtureMatchesCanonical`
-            // fails if the two ever drift. `RoomCaptureFixtures` is the same
-            // arrangement for the shared room-capture fixtures: a byte copy that
-            // `testBundledRoomCaptureFixturesMatchCanonical` pins to the source.
+            // Test the same bundled sandbox responses in every checkout.
+            // The exporter checks these against the canonical response data.
+            // The room capture suite also compares its bundled fixtures with
+            // the originals when they are available.
             resources: [.process("Resources"), .copy("RoomCaptureFixtures")]
         ),
     ]

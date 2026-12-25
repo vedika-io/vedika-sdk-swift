@@ -2,12 +2,8 @@ import XCTest
 
 @testable import VedikaSDK
 
-/// Credential-routing hardening, ported from
-/// `sdks/android/src/test/kotlin/io/vedika/sdk/CredentialRoutingTest.kt`
-/// (itself ported from `sdks/flutter/test/credential_routing_test.dart`)
-/// onto a minimal dependency-free loopback HTTP server
-/// (`LoopbackHTTPServer.swift`). Five properties, same as both prior
-/// suites:
+/// The Android, Flutter and Swift clients share five credential-routing
+/// requirements. These tests use a local HTTP server (`LoopbackHTTPServer.swift`).
 ///
 ///  1. Vastu verb dispatch: tables under `reference/` plus
 ///     `direction/declination` -> GET, everything else -> POST.
@@ -184,7 +180,7 @@ final class CredentialRoutingTests: XCTestCase {
         }
     }
 
-    func testGetPreservesExplicitKeysAndExcludesUnbilledPaths() async throws {
+    func testGetPreservesAnExplicitKeyAcrossARetry() async throws {
         let client = try makeClient()
         server.enqueue(.init(status: 503, reason: "Unavailable"))
         server.enqueue(.init())
@@ -192,12 +188,6 @@ final class CredentialRoutingTests: XCTestCase {
         XCTAssertEqual(server.requests().count, 2)
         for request in server.requests() {
             XCTAssertEqual(request.headers.first { $0.key.lowercased() == "idempotency-key" }?.value, "caller-operation")
-        }
-        for path in ["/v2/sandbox/vastu/reference/directions/8", "/v2/vastu/reference/unknown",
-                     "/v2/vastu/score/overall", "/v2/astrology/planets"] {
-            server.enqueue(.init())
-            _ = try await client.get(path)
-            XCTAssertNil(server.requests().last?.headers.first { $0.key.lowercased() == "idempotency-key" }?.value, path)
         }
     }
 

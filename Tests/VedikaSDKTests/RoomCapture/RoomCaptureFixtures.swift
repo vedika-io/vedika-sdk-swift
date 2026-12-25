@@ -13,9 +13,8 @@ import XCTest
 enum RoomCaptureFixtures {
     private static let tolerance = 1e-6
 
-    /// The monorepo root, found a fixed number of levels above this source
-    /// file (sdks/swift/Tests/VedikaSDKTests/RoomCapture/), the same way
-    /// `VastuResponseFixtureTests.monorepoFixtureURL` finds its canonical copy.
+    /// The shared fixtures live six levels above this source file in the
+    /// full checkout. A standalone package uses its bundled copies instead.
     /// It deliberately does not walk up to `/`: on Xcode 16's Foundation the
     /// parent of `/` is `/..`, which never equals itself, so a walk-up loop
     /// never terminated there and hung or crashed the test process.

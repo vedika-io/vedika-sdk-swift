@@ -5399,6 +5399,7 @@ public struct VastuEntrancePadaDataPada {
     public var bearingEnd: Double { vastuDouble(raw["bearingEnd"])! }
     public var auspiciousness: String { (raw["auspiciousness"] as? String)! }
     public var source: String { (raw["source"] as? String)! }
+    public var tradition: String? { (raw["tradition"] as? String) }
     public var deityRosterName: String? { (raw["deityRosterName"] as? String) }
     public var deityNameClassification: String? { (raw["deityNameClassification"] as? String) }
     public var deityNameSource: String? { (raw["deityNameSource"] as? String) }
@@ -5957,6 +5958,87 @@ public struct VastuPlanImportDataPlan {
     public var entrance: VastuPlanImportDataPlanEntrance? { (raw["entrance"] as? [String: Any]).map { VastuPlanImportDataPlanEntrance(raw: $0) } }
     public var importReview: VastuPlanImportDataPlanImportReview { VastuPlanImportDataPlanImportReview(raw: raw["importReview"] as! [String: Any]) }
     public var units: String? { (raw["units"] as? String) }
+}
+
+public struct VastuPlanImportDataStoreysItemPlanPlot {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var polygon: [[Double]] { (raw["polygon"] as? [[Double]])! }
+    public var width: Double? { vastuDouble(raw["width"]) }
+    public var length: Double? { vastuDouble(raw["length"]) }
+}
+
+public struct VastuPlanImportDataStoreysItemPlanRoomsItem {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var id: String { (raw["id"] as? String)! }
+    public var name: String { (raw["name"] as? String)! }
+    public var roomType: String { (raw["roomType"] as? String)! }
+    public var label: String { (raw["label"] as? String)! }
+    public var polygon: [[Double]] { (raw["polygon"] as? [[Double]])! }
+}
+
+public struct VastuPlanImportDataStoreysItemPlanOpeningsItem {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var start: [Double] { (raw["start"] as? [Double])! }
+    public var end: [Double] { (raw["end"] as? [Double])! }
+    public var kind: String { (raw["kind"] as? String)! }
+}
+
+public struct VastuPlanImportDataStoreysItemPlanEntrance {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var start: [Double] { (raw["start"] as? [Double])! }
+    public var end: [Double] { (raw["end"] as? [Double])! }
+    public var kind: String { (raw["kind"] as? String)! }
+}
+
+public struct VastuPlanImportDataStoreysItemPlanImportReview {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var northKnown: Bool { vastuBool(raw["northKnown"])! }
+    public var scaleKnown: Bool { vastuBool(raw["scaleKnown"])! }
+    public var analysisReady: Bool { vastuBool(raw["analysisReady"])! }
+    public var coordinateFrame: String { (raw["coordinateFrame"] as? String)! }
+    public var units: String { (raw["units"] as? String)! }
+}
+
+public struct VastuPlanImportDataStoreysItemPlan {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var plot: VastuPlanImportDataStoreysItemPlanPlot { VastuPlanImportDataStoreysItemPlanPlot(raw: raw["plot"] as! [String: Any]) }
+    public var rooms: [VastuPlanImportDataStoreysItemPlanRoomsItem] { (raw["rooms"] as! [[String: Any]]).map { VastuPlanImportDataStoreysItemPlanRoomsItem(raw: $0) } }
+    public var openings: [VastuPlanImportDataStoreysItemPlanOpeningsItem] { (raw["openings"] as! [[String: Any]]).map { VastuPlanImportDataStoreysItemPlanOpeningsItem(raw: $0) } }
+    public var entrance: VastuPlanImportDataStoreysItemPlanEntrance? { (raw["entrance"] as? [String: Any]).map { VastuPlanImportDataStoreysItemPlanEntrance(raw: $0) } }
+    public var importReview: VastuPlanImportDataStoreysItemPlanImportReview { VastuPlanImportDataStoreysItemPlanImportReview(raw: raw["importReview"] as! [String: Any]) }
+    public var units: String? { (raw["units"] as? String) }
+}
+
+public struct VastuPlanImportDataStoreysItemScale {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var metersPerUnit: Double? { vastuDouble(raw["metersPerUnit"]) }
+    public var source: String { (raw["source"] as? String)! }
+}
+
+public struct VastuPlanImportDataStoreysItemNeedsReviewItem {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var field: String { (raw["field"] as? String)! }
+    public var reason: String { (raw["reason"] as? String)! }
+}
+
+public struct VastuPlanImportDataStoreysItem {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var index: Int { vastuInt(raw["index"])! }
+    public var label: String { (raw["label"] as? String)! }
+    public var roomCount: Int { vastuInt(raw["roomCount"])! }
+    public var plan: VastuPlanImportDataStoreysItemPlan { VastuPlanImportDataStoreysItemPlan(raw: raw["plan"] as! [String: Any]) }
+    public var scale: VastuPlanImportDataStoreysItemScale { VastuPlanImportDataStoreysItemScale(raw: raw["scale"] as! [String: Any]) }
+    public var needsReview: [VastuPlanImportDataStoreysItemNeedsReviewItem] { (raw["needsReview"] as! [[String: Any]]).map { VastuPlanImportDataStoreysItemNeedsReviewItem(raw: $0) } }
+    public var analysisReady: Bool { vastuBool(raw["analysisReady"])! }
 }
 
 public struct VastuPlanImportDataNorth {
@@ -8090,6 +8172,7 @@ public struct VastuPlanImportData: VastuData {
     public let raw: [String: Any]
     public init(raw: [String: Any]) { self.raw = raw }
     public var plan: VastuPlanImportDataPlan { VastuPlanImportDataPlan(raw: raw["plan"] as! [String: Any]) }
+    public var storeys: [VastuPlanImportDataStoreysItem]? { (raw["storeys"] as? [[String: Any]])?.map { VastuPlanImportDataStoreysItem(raw: $0) } }
     public var north: VastuPlanImportDataNorth { VastuPlanImportDataNorth(raw: raw["north"] as! [String: Any]) }
     public var scale: VastuPlanImportDataScale { VastuPlanImportDataScale(raw: raw["scale"] as! [String: Any]) }
     public var dimensions: [VastuPlanImportDataDimensionsItem] { (raw["dimensions"] as! [[String: Any]]).map { VastuPlanImportDataDimensionsItem(raw: $0) } }

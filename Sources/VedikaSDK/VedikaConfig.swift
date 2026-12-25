@@ -7,8 +7,9 @@ public struct VedikaConfig {
     /// Default base URL for the API.
     public static let defaultBaseURL = "https://api.vedika.io"
 
-    /// Default request timeout, in seconds.
-    public static let defaultTimeout: TimeInterval = 30
+    /// Default request timeout, in seconds. An answer that reads a file or
+    /// searches the web can take a minute.
+    public static let defaultTimeout: TimeInterval = 120
 
     /// Your Vedika API key (format: `vk_live_*` or `vk_ent_*`).
     public let apiKey: String

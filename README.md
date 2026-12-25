@@ -26,10 +26,85 @@ cancelling its task, stops the request. Photos go in `images` (base64, data URI
 or https URL) with `speed: "pro-ultra"`. `VedikaClient.encodeImage(data)` turns
 photo bytes into that base64.
 
+A question also takes `systemPrompt` (your own instructions), `promptSystem`,
+`responseFormat` with `responseSchema`, `webSearch` and `thinkingSummary`.
+`VedikaAnswer(response:)` reads the reply of `ask`, with the same fields a
+streamed answer has.
+
+`ask` and `streamQuestion` also take `maxTokens`, `effort`, `detail`, `stop` and
+`idempotencyKey`, your own key that makes a repeat of the same request safe:
+
+```swift
+let reply = try await client.ask(
+    question, birthDetails: birth, speed: "pro-ultra", maxTokens: 2000, idempotencyKey: savedKey)
+```
+
+## Files, charts and your own tools
+
+These need `speed: "pro-ultra"`.
+
+```swift
+let reading = try Data(contentsOf: fileURL)
+let reply = try await client.ask(
+    "What did this reading say about my career, and does my chart agree?",
+    birthDetails: birth, speed: "pro-ultra",
+    attachments: [VedikaFile(mediaType: "application/pdf", data: reading, title: "reading-2024.pdf")],
+    show: ["chart", "card"])  // what your app can show
+let answer = VedikaAnswer(response: reply)
+for chart in answer.charts { showPicture(chart.dataUrl, chart.alt) }  // an SVG data URL
+```
+
+A PDF can also go by link: `VedikaFile(url: "https://...", title: "reading.pdf")`.
+`answer.cards`, `answer.webSearch` (with `webSearch: true`) and
+`answer.limitedReason` sit beside the words too.
+
+Add `"file"` to `show` and a file the person asks for comes back as content in
+`answer.files` (on a stream, a `file` event), and your app builds the .xlsx or
+.docx from it. A stream also sends your tool's input as it is written, in
+`tool_use_delta` events; run calls only from `tool_use`.
+
+Name your own tools in `tools`. When the answer needs one, the turn stops and
+the calls come back in `answer.toolCalls`. Run them, then send the same question
+again with the results. The first request's tools stay in force.
+
+`toolChoice` says which tool may or must be called, such as `["type": "auto"]`.
+`extra` holds other keys of a tool, such as `strict`. A tool type of the model
+API that your app runs needs no schema:
+`VedikaTool(type: "bash_20250124", name: "bash")`. The model API's `computer_toolset_20260801` and `browser_toolset_20260801` take no name (`VedikaTool(type: "computer_toolset_20260801")`), their calls carry `toolsetName`, and a tool type can start `bash_`, `text_editor_`, `computer_`, `browser_`, `memory_` or `wait_`.
+
+```swift
+if let calls = answer.toolCalls {
+    _ = try await client.ask(
+        question, birthDetails: birth, speed: "pro-ultra", toolTurnId: calls.turnId,
+        toolResults: [VedikaToolResult(toolUseId: calls.calls[0].id, content: dates)])
+}
+```
+
+Files are a PDF or plain text. There is no limit on their number or pages beyond the 25 MB request body. A Pro
+Ultra question takes up to 600 photos, 10 MB each as base64; photos and files sent as data share the 25 MB body. Tool names are 1 to 128 letters, digits, `_` or `-`,
+and a tool's input schema can be any schema the model API takes. A tool call's input is what the model wrote: check
+it before you use it. On Pro Ultra every new request gets a new answer; only a repeat of the same
+request with the same `Idempotency-Key` within 6 hours returns the same answer, free. The max tokens setting goes up
+to 128,000 there and covers the written answer; thinking is extra and billed as output, and the two together never
+pass 128,000.
+
+## Memory for each of your users
+
+Send your own id for the end user as `memoryUserId`. With memory across chats on
+for the key (dashboard, AI defaults), the next chat can use what was saved for
+that id.
+
+```swift
+let saved = try await client.getMemory("user_42")  // saved["text"]
+_ = try await client.replaceMemory("user_42", text: "Prefers short answers in Hindi.")
+try await client.deleteMemory("user_42")
+try await client.deleteConversation(conversationId)
+```
+
 ## Install
 
 ```swift
-.package(url: "https://github.com/vedika-io/vedika-sdk-swift.git", from: "1.7.0")
+.package(url: "https://github.com/vedika-io/vedika-sdk-swift.git", from: "1.8.0")
 ```
 
 Then add `VedikaSDK` to your target's dependencies. For the coached RoomPlan

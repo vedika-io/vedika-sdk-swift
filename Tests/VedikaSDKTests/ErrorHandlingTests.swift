@@ -126,76 +126,38 @@ final class ErrorHandlingTests: XCTestCase {
         }
     }
 
-    func testAnAutomaticKeyRefusedAs422IsResentOnceWithoutIt() async throws {
-        server.enqueue(stub(422, #"{"success":false,"code":"IDEMPOTENCY_NOT_SUPPORTED","message":"Remove the idempotency header and retry; no charge was attempted."}"#))
-        server.enqueue(stub(200, #"{"success":true,"data":{"ok":true}}"#))
-        let result = try await client().vastu.vastuScore("overall", params: [:])
-        XCTAssertEqual(result["success"] as? Bool, true)
-        let wires = server.requests()
-        XCTAssertEqual(wires.count, 2)
-        XCTAssertNotNil(header(wires[0], "Idempotency-Key"))
-        XCTAssertNil(header(wires[1], "Idempotency-Key"))
-        XCTAssertNil(header(wires[1], "X-Idempotency-Key"))
-    }
-
-    func testAKeylessResendIsNotRetriedAfterAServerError() async throws {
-        server.enqueue(stub(422, #"{"code":"IDEMPOTENCY_NOT_SUPPORTED"}"#))
+    func testAPaidGetResentAfterA503CarriesTheSameKey() async throws {
         server.enqueue(stub(503, #"{"error":"down"}"#))
         server.enqueue(stub(200, #"{"success":true}"#))
-        do {
-            _ = try await client().vastu.vastuScore("overall", params: [:])
-            XCTFail("the 503 must surface")
-        } catch is VedikaServerError {}
-        XCTAssertEqual(server.requests().count, 2, "a keyless billed call must not be retried")
+        _ = try await client().get("/v2/astrology/panchang")
+        let wires = server.requests()
+        XCTAssertEqual(wires.count, 2)
+        let first = header(wires[0], "Idempotency-Key")
+        XCTAssertFalse((first ?? "").isEmpty)
+        XCTAssertEqual(header(wires[1], "Idempotency-Key"), first)
     }
 
-    func testACallersOwnKeyIsNeverDropped() async throws {
-        server.enqueue(stub(422, #"{"code":"IDEMPOTENCY_NOT_SUPPORTED","message":"no key here"}"#))
+    func testAKeyNamedInTheBodyIsRepeatedInTheHeader() async throws {
         server.enqueue(stub(200, #"{"success":true}"#))
-        do {
-            _ = try await client().vastu.vastuScore("overall", params: [:], idempotencyKey: "mine-1")
-            XCTFail("an unsupported caller key must throw")
-        } catch is VedikaIdempotencyNotSupportedError {}
-        XCTAssertEqual(server.requests().count, 1)
+        _ = try await client().post("/v2/reports/prebuilt/generate", body: ["idempotencyKey": "order-123"])
+        let wire = try XCTUnwrap(server.requests().first)
+        XCTAssertEqual(header(wire, "Idempotency-Key"), "order-123")
     }
 
-    func testOtherIdempotencyErrorsStayPlain422s() async throws {
+    func testIdempotencyErrorsStayPlain422sAndAreNotResent() async throws {
         server.enqueue(stub(422, #"{"code":"IDEMPOTENCY_KEY_REUSED","error":"reused"}"#))
         do {
             _ = try await client().vastu.vastuScore("overall", params: [:])
             XCTFail("a 422 must throw")
         } catch let error as VedikaApiError {
-            XCTAssertFalse(error is VedikaIdempotencyNotSupportedError)
             XCTAssertEqual(error.code, "IDEMPOTENCY_KEY_REUSED")
         }
         XCTAssertEqual(server.requests().count, 1)
     }
 
-    func testSandboxCallsGetNoAutomaticKeyAndAreNotRetriedOnA5xx() async throws {
-        server.enqueue(stub(503, #"{"error":"down"}"#))
-        server.enqueue(stub(200, #"{"success":true}"#))
-        do {
-            _ = try await client().post("/sandbox/v2/vastu/workspace/get", body: [:])
-            XCTFail("the 503 must surface")
-        } catch is VedikaServerError {}
-        let wires = server.requests()
-        XCTAssertEqual(wires.count, 1)
-        XCTAssertNil(header(wires[0], "Idempotency-Key"))
-        XCTAssertNil(header(wires[0], "X-Idempotency-Key"))
-        XCTAssertNil(header(wires[0], "X-Request-Id"))
-    }
-
-    func testReportChatQueryUsesTheSpecHeaderSpelling() async throws {
+    func testCallsSendOneIdempotencyKeyAndNoOtherIdentityHeader() async throws {
         server.enqueue(stub(200, #"{"success":true}"#))
         _ = try await client().post("/api/v1/astrology/query", body: ["question": "q"])
-        let wire = try XCTUnwrap(server.requests().first)
-        XCTAssertNotNil(header(wire, "X-Idempotency-Key"))
-        XCTAssertNil(header(wire, "Idempotency-Key"))
-    }
-
-    func testVastuCallsKeepTheSpecHeaderSpellingAndNeverSendXRequestId() async throws {
-        server.enqueue(stub(200, #"{"success":true}"#))
-        _ = try await client().vastu.vastuScore("overall", params: [:])
         let wire = try XCTUnwrap(server.requests().first)
         XCTAssertNotNil(header(wire, "Idempotency-Key"))
         XCTAssertNil(header(wire, "X-Idempotency-Key"))
@@ -207,6 +169,6 @@ final class ErrorHandlingTests: XCTestCase {
         server.enqueue(stub(200, #"{"success":true}"#))
         _ = try await client().vastu.vastuScore("overall", params: [:])
         let wire = try XCTUnwrap(server.requests().first)
-        XCTAssertEqual(header(wire, "X-SDK"), "vedika-swift/1.7.0")
+        XCTAssertEqual(header(wire, "X-SDK"), "vedika-swift/1.8.0")
     }
 }

@@ -3,11 +3,8 @@ import XCTest
 
 @testable import VedikaSDK
 
-/// Swift parity for `RoomCaptureGeometryTest.kt`
-/// (`sdks/android-ar/src/test/kotlin/io/vedika/sdk/ar/RoomCaptureGeometryTest.kt`)
-/// and, through it, `web/vedika-public/js/vastu/__tests__/room-capture-geometry.test.mjs`.
-/// Same shared fixtures, same scenarios, same expected outcomes (numeric
-/// fields within 1e-6 — see `RoomCaptureFixtures`).
+/// The Swift, Android and web clients use the same room geometry fixtures
+/// and expected results. Numeric fields must agree within 1e-6.
 final class RoomCaptureGeometryTests: XCTestCase {
 
     private func withFixtures(_ block: ([(name: String, json: [String: Any])]) throws -> Void) throws {

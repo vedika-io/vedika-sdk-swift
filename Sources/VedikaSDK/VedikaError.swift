@@ -111,9 +111,7 @@ public final class VedikaRateLimitError: VedikaApiError {
     public var upgradeUrl: String? { body?["upgradeUrl"] as? String }
 }
 
-/// Thrown when a call carried an idempotency key that the endpoint does not
-/// accept (HTTP 422, `IDEMPOTENCY_NOT_SUPPORTED`) and the key was the caller's
-/// own. No charge was attempted. Call again without `idempotencyKey`.
+/// No longer thrown: every paid route takes a retry key. Kept so existing `catch` clauses compile.
 public final class VedikaIdempotencyNotSupportedError: VedikaApiError {
     public init(_ message: String, body: [String: Any]? = nil) {
         super.init(message, statusCode: 422, body: body)

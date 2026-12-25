@@ -3,12 +3,8 @@ import XCTest
 
 @testable import VedikaSDK
 
-/// Swift parity for the model-only scenarios in `RoomCaptureModelTest.kt`
-/// (`sdks/android-ar/src/test/kotlin/io/vedika/sdk/ar/RoomCaptureModelTest.kt`),
-/// itself parity for `web/vedika-public/js/vastu/__tests__/room-capture-webxr.test.mjs`
-/// (the WebGL/DOM/XR-session driver half of that suite has no iOS analogue —
-/// a real RoomPlan/ARKit capture controller is exercised on-device only, see
-/// `sdks/ios-acceptance` instead).
+/// Swift uses the same room model scenarios as Android and the web.
+/// A real RoomPlan or ARKit capture requires a device.
 final class RoomCaptureModelTests: XCTestCase {
 
     private final class Clock {
@@ -156,7 +152,7 @@ final class RoomCaptureModelTests: XCTestCase {
     }
 
     func testEveryOfferedRoomNameIsOneTheServerRecognises() throws {
-        // Mirrors normalize_room_type in ported/vastu.rs.
+        // The server normalizes each of these room names.
         let known = try NSRegularExpression(pattern:
             "kitchen|cooking|master|pooja|puja|mandir|prayer|toilet|bath|living|hall|drawing|dining|" +
             "treasury|granary|locker|vault|storage|store|study|stair|entrance|door|entry|guest|children|kid|bed"

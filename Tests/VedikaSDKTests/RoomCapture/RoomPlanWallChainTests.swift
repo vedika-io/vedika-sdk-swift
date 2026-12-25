@@ -131,7 +131,7 @@ final class RoomPlanWallChainTests: XCTestCase {
         let quality = RoomPlanCaptureQuality.measured()
         XCTAssertEqual(quality.pointCloudDensityBasis, "none")
         XCTAssertNil(quality.pointCloudDensity)
-        // The server rule (vastu_room_capture.rs): a density is sent exactly when the basis is not "none".
+        // Send density exactly when the measurement basis differs from "none".
         XCTAssertEqual(quality.pointCloudDensity != nil, quality.pointCloudDensityBasis != "none")
         let capture = try build(try RoomPlanWallChain.trace(cleanRoom))
         XCTAssertEqual(capture.quality.pointCloudDensityBasis, "none")
