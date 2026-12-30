@@ -3,15 +3,15 @@
   "compiler": "typescript 5.9.3; ES2020/CommonJS; esbuild 0.28.2 minify",
   "sources": {
     "package-vastu-native-runtime.mjs": "b75c88a38d25d830972b6e2cdd4e205b1b2c7436293a28969c4b237657d5711d",
-    "ar-overlay.js": "679df75ca64968485637f936509ac6356c8b97172ceaa8ce641b0c6aa230f9a6",
-    "heading-provider.js": "a2d7094004df39fae255c968346081869e3d5f334b10b474bdeb9006141c903f",
+    "ar-overlay.js": "0b25aad1517f2b453c489e603abaf9a884f5bb6b130b434cac9b16cea2f1ad53",
+    "heading-provider.js": "bdb6672991d390f07383dd35bbba59037a13d73cd8af9209e82e5012955c45d4",
     "hud-mandala.png": "12b1e9d6d7a1a842f3918232f057ac6b3e78e35d5c09df80ce8078d5233f73a1",
     "native-bridge.js": "b378a93bd04353931bdaa56bcac745624794a6954d1f7de6228f18f034ef3908",
-    "widget-locales.js": "dafbef1f2e97e1d543d299a5a517595840be2b4ac812470b9b384711d335ec47"
+    "widget-locales.js": "6cd3e141cbeeb3943ec4959b2da19d0a89d66b42e97abd973d42a5e95e930672"
   },
   "files": {
     "hud-mandala.png": "12b1e9d6d7a1a842f3918232f057ac6b3e78e35d5c09df80ce8078d5233f73a1",
     "index.html": "784f332a411931cb35b8ba51312883725e4637129b9e25955c446fd63152d015",
-    "runtime.js": "5bb10837098aeb48a4911f73e25d7509d7d358256e3a0d6772c5b23cc344718b"
+    "runtime.js": "f3fb15864dc3cd7ec1c84bfe6baa01a7ada8b4ad741dea0222c5b8270812f25b"
   }
 }

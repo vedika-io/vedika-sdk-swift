@@ -4,11 +4,10 @@
 # SwiftPM module that imports VedikaSDK; CocoaPods merges a pod into one module, so that import cannot resolve
 # and room capture stays SwiftPM only.
 #
-# The version is the git tag on github.com/vedika-io/vedika-sdk-swift. `pod lib lint` and `pod trunk push` need
-# macOS and Xcode (see the PR that added this file for the exact commands).
+# The version is the git tag on github.com/vedika-io/vedika-sdk-swift.
 Pod::Spec.new do |s|
   s.name         = 'VedikaSDK'
-  s.version      = '1.8.0'
+  s.version      = '1.9.0'
   s.summary      = 'Native Swift client for the Vedika astrology API: Vastu reviews, saved scans and the AR view.'
   s.description  = <<-DESC
     URLSession-only Swift client for the Vedika API, covering the Vastu surface and the offline AR view.

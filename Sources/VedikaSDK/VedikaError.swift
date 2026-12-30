@@ -34,7 +34,14 @@ public class VedikaApiError: Error, CustomStringConvertible {
 
     /// Machine-readable error `code` from the response body, for example
     /// `INSUFFICIENT_BALANCE` or `DAILY_LIMIT_EXCEEDED`, when the API sent one.
-    public var code: String? { body?["code"] as? String }
+    public var code: String? {
+        if let top = body?["code"] as? String, !top.isEmpty { return top }
+        if let nested = body?["error"] as? [String: Any] {
+            if let nestedCode = nested["code"] as? String, !nestedCode.isEmpty { return nestedCode }
+            if let nestedType = nested["type"] as? String, !nestedType.isEmpty { return nestedType }
+        }
+        return nil
+    }
 
     public var description: String {
         "VedikaApiError(\(statusCode.map(String.init) ?? "nil")): \(message)"

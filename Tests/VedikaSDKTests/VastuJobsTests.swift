@@ -37,6 +37,36 @@ final class VastuJobsTests: XCTestCase {
         wire.headers.first { $0.key.lowercased() == name.lowercased() }?.value
     }
 
+    func testAHomeGoesAsThePlanAnEarlierCallReturned() {
+        let plan: [String: Any] = ["plot": ["width": 9, "length": 9]]
+        for body in [VastuEntrancePadaRequest(plan: plan).dictionary, VastuPlanAnalyzeRequest(plan: plan).dictionary] {
+            XCTAssertEqual(Array(body.keys), ["plan"])
+        }
+        let assessed = VastuAssessmentsRequest(plan: plan, inputSource: "plan-derived").dictionary
+        XCTAssertEqual(assessed.keys.sorted(), ["inputSource", "plan"])
+        XCTAssertNotNil(VastuPlotShapeRequest(plotPolygon: []).dictionary["plotPolygon"])
+    }
+
+    func testABuildingSendsEachPlanOnceAndSaysHowEachFlatStands() {
+        let plan: [String: Any] = ["plot": ["width": 9, "length": 9]]
+        let body = VastuJobsRequest(
+            items: [
+                VastuJobsRequestItem(id: "A-101", input: VastuJobsFlat(plan: "2bhk")),
+                VastuJobsRequestItem(id: "A-102", input: VastuJobsFlat(plan: "2bhk", mirrored: true, turnedDeg: 90, fields: ["inputSource": "plan-derived"])),
+            ],
+            plans: ["2bhk": plan]
+        ).dictionary
+        XCTAssertEqual((body["plans"] as? [String: Any])?.count, 1)
+        let flats = (body["items"] as? [[String: Any]])?.compactMap { $0["input"] as? [String: Any] }
+        XCTAssertEqual(flats?.map { $0["plan"] as? String }, ["2bhk", "2bhk"])
+        XCTAssertNil(flats?[0]["placed"])
+        let placed = flats?[1]["placed"] as? [String: Any]
+        XCTAssertEqual(placed?["mirrored"] as? Bool, true)
+        XCTAssertEqual(placed?["turnedDeg"] as? Double, 90)
+        XCTAssertEqual(flats?[1]["inputSource"] as? String, "plan-derived")
+        XCTAssertNil(request().dictionary["plans"])
+    }
+
     func testRequestBodyNamesTheOperationAndCarriesItemsUnderInput() {
         let body = request().dictionary
         XCTAssertEqual(body["operation"] as? String, "assessments")

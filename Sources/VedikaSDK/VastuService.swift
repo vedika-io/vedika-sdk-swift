@@ -133,6 +133,7 @@ public enum VastuOperation: String, CaseIterable, Sendable {
     case planImportIfc = "plan/import-ifc"
     case planImportImage = "plan/import-image"
     case planImportPdf = "plan/import-pdf"
+    case planInstantReport = "plan/instant-report"
     case planUpload = "plan/upload"
     case planReport = "plan/report"
     case planGenerate = "plan/generate"
@@ -1135,6 +1136,8 @@ public struct VastuArHeatmapRasterRequestRoomsItem: VastuRequest {
 }
 
 public struct VastuArHeatmapRasterRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -1142,9 +1145,12 @@ public struct VastuArHeatmapRasterRequest: VastuRequest {
     public var plotPolygon: [[Double]]?
     public var bearingDeg: Double?
     public init(rooms: [VastuArHeatmapRasterRequestRoomsItem], plotPolygon: [[Double]]? = nil, bearingDeg: Double? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rooms = rooms; self.plotPolygon = plotPolygon; self.bearingDeg = bearingDeg ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = plotPolygon as Any? { result["plotPolygon"] = encodeVastu(value) }
         if let value = bearingDeg as Any? { result["bearingDeg"] = encodeVastu(value) }
         if let value = propertyId { result["propertyId"] = value }
@@ -1947,6 +1953,8 @@ public struct VastuAssessmentsRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuAssessmentsRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var rulesVersion: String? = nil
     public var receipt: Bool? = nil
     public var propertyId: String?
@@ -1968,8 +1976,11 @@ public struct VastuAssessmentsRequest: VastuRequest {
     public var scanDurationSec: Double?
     public var scannedAreaM2: Double?
     public init(inputSource: String, rooms: [VastuAssessmentsRequestRoomsItem]? = nil, plotPolygon: [[Double]]? = nil, doorXY: VastuPoint? = nil, bearingDeg: Double? = nil, confidence: Double? = nil, pointCloudDensity: Double? = nil, polygonClosure: Bool? = nil, roomsTagged: Bool? = nil, compassConfidence: Double? = nil, gpsConfidence: Double? = nil, scanDurationSec: Double? = nil, scannedAreaM2: Double? = nil, rulesVersion: String? = nil, receipt: Bool? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rulesVersion = rulesVersion; self.receipt = receipt; self.inputSource = inputSource; self.rooms = rooms; self.plotPolygon = plotPolygon; self.doorXY = doorXY; self.bearingDeg = bearingDeg; self.confidence = confidence; self.pointCloudDensity = pointCloudDensity; self.polygonClosure = polygonClosure; self.roomsTagged = roomsTagged; self.compassConfidence = compassConfidence; self.gpsConfidence = gpsConfidence; self.scanDurationSec = scanDurationSec; self.scannedAreaM2 = scannedAreaM2; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any], inputSource: String) { self.init(inputSource: inputSource); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
+        if let value = plan { result["plan"] = encodeVastu(value) }
         if let value = inputSource as Any? { result["inputSource"] = encodeVastu(value) }
         if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
         if let value = plotPolygon as Any? { result["plotPolygon"] = encodeVastu(value) }
@@ -2037,6 +2048,8 @@ public struct VastuAuditFloorPlanDetailedRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuAuditFloorPlanDetailedRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var merchantCatalogId: String?
     public var propertyId: String?
     public var tenantRef: String?
@@ -2047,9 +2060,12 @@ public struct VastuAuditFloorPlanDetailedRequest: VastuRequest {
     public var plotPolygon: [[Double]]?
     public var bearingDeg: Double?
     public init(rooms: [VastuAuditFloorPlanDetailedRequestRoomsItem], plotPolygon: [[Double]]? = nil, bearingDeg: Double? = nil, merchantCatalogId: String? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.merchantCatalogId = merchantCatalogId; self.rooms = rooms; self.plotPolygon = plotPolygon; self.bearingDeg = bearingDeg; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = plotPolygon as Any? { result["plotPolygon"] = encodeVastu(value) }
         if let value = bearingDeg as Any? { result["bearingDeg"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
@@ -2082,6 +2098,8 @@ public struct VastuAuditFloorPlanRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuAuditFloorPlanRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var merchantCatalogId: String?
     public var propertyId: String?
     public var tenantRef: String?
@@ -2091,8 +2109,11 @@ public struct VastuAuditFloorPlanRequest: VastuRequest {
     public var rooms: [VastuAuditFloorPlanRequestRoomsItem]?
     public var text: String?
     public init(rooms: [VastuAuditFloorPlanRequestRoomsItem]? = nil, text: String? = nil, merchantCatalogId: String? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.merchantCatalogId = merchantCatalogId; self.rooms = rooms; self.text = text; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
+        if let value = plan { result["plan"] = encodeVastu(value) }
         if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
         if let value = text as Any? { result["text"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
@@ -2166,6 +2187,8 @@ public struct VastuCompareBeforeAfterRemedyRequestRemediesItem: VastuEncodable {
 }
 
 public struct VastuCompareBeforeAfterRemedyRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -2173,8 +2196,11 @@ public struct VastuCompareBeforeAfterRemedyRequest: VastuRequest {
     public var text: String?
     public var remedies: [VastuCompareBeforeAfterRemedyRequestRemediesItem]
     public init(rooms: [VastuCompareBeforeAfterRemedyRequestRoomsItem]? = nil, text: String? = nil, remedies: [VastuCompareBeforeAfterRemedyRequestRemediesItem], propertyId: String? = nil, tenantRef: String? = nil) { self.rooms = rooms; self.text = text; self.remedies = remedies ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any], remedies: [VastuCompareBeforeAfterRemedyRequestRemediesItem]) { self.init(remedies: remedies); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
+        if let value = plan { result["plan"] = encodeVastu(value) }
         if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
         if let value = text as Any? { result["text"] = encodeVastu(value) }
         if let value = remedies as Any? { result["remedies"] = encodeVastu(value) }
@@ -2354,6 +2380,8 @@ public struct VastuElementsDistributionRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuElementsDistributionRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -2361,9 +2389,12 @@ public struct VastuElementsDistributionRequest: VastuRequest {
     public var positionErrorM: Double? = nil
     public var rooms: [VastuElementsDistributionRequestRoomsItem]
     public init(rooms: [VastuElementsDistributionRequestRoomsItem], propertyId: String? = nil, tenantRef: String? = nil) { self.rooms = rooms ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
         if let v = positionErrorM { result["positionErrorM"] = v }
         if let value = propertyId { result["propertyId"] = value }
@@ -2396,6 +2427,8 @@ public struct VastuEntranceObstructionCheckRequest: VastuRequest {
 }
 
 public struct VastuEntrancePadaRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -2405,10 +2438,13 @@ public struct VastuEntrancePadaRequest: VastuRequest {
     public var doorXY: [Double]
     public var bearingDeg: Double?
     public init(plotPolygon: [[Double]], doorXY: [Double], bearingDeg: Double? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.plotPolygon = plotPolygon; self.doorXY = doorXY; self.bearingDeg = bearingDeg ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(plotPolygon: [], doorXY: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = plotPolygon as Any? { result["plotPolygon"] = encodeVastu(value) }
-        if let value = doorXY as Any? { result["doorXY"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !plotPolygon.isEmpty { result["plotPolygon"] = encodeVastu(plotPolygon) }
+        if plan == nil || !doorXY.isEmpty { result["doorXY"] = encodeVastu(doorXY) }
         if let value = bearingDeg as Any? { result["bearingDeg"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
         if let v = positionErrorM { result["positionErrorM"] = v }
@@ -2476,6 +2512,8 @@ public struct VastuFusionChartRequest: VastuRequest {
 }
 
 public struct VastuMandalaProject81PadaRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -2485,9 +2523,12 @@ public struct VastuMandalaProject81PadaRequest: VastuRequest {
     public var bearingDeg: Double?
     public var doorXY: [Double]?
     public init(plotPolygon: [[Double]], bearingDeg: Double? = nil, doorXY: [Double]? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.plotPolygon = plotPolygon; self.bearingDeg = bearingDeg; self.doorXY = doorXY ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(plotPolygon: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = plotPolygon as Any? { result["plotPolygon"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !plotPolygon.isEmpty { result["plotPolygon"] = encodeVastu(plotPolygon) }
         if let value = bearingDeg as Any? { result["bearingDeg"] = encodeVastu(value) }
         if let value = doorXY as Any? { result["doorXY"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
@@ -2499,6 +2540,8 @@ public struct VastuMandalaProject81PadaRequest: VastuRequest {
 }
 
 public struct VastuMandalaProject9ZoneRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -2508,9 +2551,12 @@ public struct VastuMandalaProject9ZoneRequest: VastuRequest {
     public var bearingDeg: Double?
     public var doorXY: [Double]?
     public init(plotPolygon: [[Double]], bearingDeg: Double? = nil, doorXY: [Double]? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.plotPolygon = plotPolygon; self.bearingDeg = bearingDeg; self.doorXY = doorXY ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(plotPolygon: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = plotPolygon as Any? { result["plotPolygon"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !plotPolygon.isEmpty { result["plotPolygon"] = encodeVastu(plotPolygon) }
         if let value = bearingDeg as Any? { result["bearingDeg"] = encodeVastu(value) }
         if let value = doorXY as Any? { result["doorXY"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
@@ -2522,6 +2568,8 @@ public struct VastuMandalaProject9ZoneRequest: VastuRequest {
 }
 
 public struct VastuMandalaProjectBrahmasthanRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -2531,9 +2579,12 @@ public struct VastuMandalaProjectBrahmasthanRequest: VastuRequest {
     public var bearingDeg: Double?
     public var doorXY: [Double]?
     public init(plotPolygon: [[Double]], bearingDeg: Double? = nil, doorXY: [Double]? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.plotPolygon = plotPolygon; self.bearingDeg = bearingDeg; self.doorXY = doorXY ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(plotPolygon: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = plotPolygon as Any? { result["plotPolygon"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !plotPolygon.isEmpty { result["plotPolygon"] = encodeVastu(plotPolygon) }
         if let value = bearingDeg as Any? { result["bearingDeg"] = encodeVastu(value) }
         if let value = doorXY as Any? { result["doorXY"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
@@ -2942,7 +2993,9 @@ public struct VastuPlanAnalyzeRequestRoomsItem: VastuEncodable {
     public var direction: String?
     public var polygon: [[Double]]?
     public var area: Double?
-    public init(name: String, roomType: String? = nil, zone: String? = nil, direction: String? = nil, polygon: [[Double]]? = nil, area: Double? = nil, holes: [[[Double]]]? = nil, multipolygons: [[String: Any]]? = nil) { self.multipolygons = multipolygons; self.holes = holes; self.name = name; self.roomType = roomType; self.zone = zone; self.direction = direction; self.polygon = polygon; self.area = area }
+    /// How the bed, the stove, the toilet seat, the prayer place and the desk are turned: bedHead, cook, toiletSeat, prayer, desk.
+    public var fittings: [String: String]?
+    public init(name: String, roomType: String? = nil, zone: String? = nil, direction: String? = nil, polygon: [[Double]]? = nil, area: Double? = nil, holes: [[[Double]]]? = nil, multipolygons: [[String: Any]]? = nil, fittings: [String: String]? = nil) { self.fittings = fittings; self.multipolygons = multipolygons; self.holes = holes; self.name = name; self.roomType = roomType; self.zone = zone; self.direction = direction; self.polygon = polygon; self.area = area }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
         if let value = multipolygons { result["multipolygons"] = encodeVastu(value) }
@@ -2953,11 +3006,14 @@ public struct VastuPlanAnalyzeRequestRoomsItem: VastuEncodable {
         if let value = direction as Any? { result["direction"] = encodeVastu(value) }
         if let value = polygon as Any? { result["polygon"] = encodeVastu(value) }
         if let value = area as Any? { result["area"] = encodeVastu(value) }
+        if let value = fittings { result["fittings"] = encodeVastu(value) }
         return result
     }
 }
 
 public struct VastuPlanAnalyzeRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var merchantCatalogId: String?
     public var rulesVersion: String? = nil
     public var receipt: Bool? = nil
@@ -2971,10 +3027,13 @@ public struct VastuPlanAnalyzeRequest: VastuRequest {
     public var plot: [String: Any]?
     public var zoneResolution: Int?
         public init(rooms: [VastuPlanAnalyzeRequestRoomsItem], plot: [String: Any]? = nil, zoneResolution: Int? = nil, merchantCatalogId: String? = nil, rulesVersion: String? = nil, receipt: Bool? = nil, propertyId: String? = nil, tenantRef: String? = nil, units: String? = nil) { self.rulesVersion = rulesVersion; self.receipt = receipt; self.merchantCatalogId = merchantCatalogId; self.rooms = rooms; self.plot = plot; self.zoneResolution = zoneResolution; self.propertyId = propertyId; self.tenantRef = tenantRef; self.units = units }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
+        if let value = plan { result["plan"] = encodeVastu(value) }
         if let value = units { result["units"] = encodeVastu(value) }
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = plot as Any? { result["plot"] = encodeVastu(value) }
         if let value = zoneResolution as Any? { result["zoneResolution"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
@@ -3277,7 +3336,9 @@ public struct VastuPlanReportRequestRoomsItem: VastuEncodable {
     public var direction: String?
     public var polygon: [[Double]]?
     public var area: Double?
-    public init(name: String, roomType: String? = nil, zone: String? = nil, direction: String? = nil, polygon: [[Double]]? = nil, area: Double? = nil, holes: [[[Double]]]? = nil, multipolygons: [[String: Any]]? = nil) { self.multipolygons = multipolygons; self.holes = holes; self.name = name; self.roomType = roomType; self.zone = zone; self.direction = direction; self.polygon = polygon; self.area = area }
+    /// How the bed, the stove, the toilet seat, the prayer place and the desk are turned: bedHead, cook, toiletSeat, prayer, desk.
+    public var fittings: [String: String]?
+    public init(name: String, roomType: String? = nil, zone: String? = nil, direction: String? = nil, polygon: [[Double]]? = nil, area: Double? = nil, holes: [[[Double]]]? = nil, multipolygons: [[String: Any]]? = nil, fittings: [String: String]? = nil) { self.fittings = fittings; self.multipolygons = multipolygons; self.holes = holes; self.name = name; self.roomType = roomType; self.zone = zone; self.direction = direction; self.polygon = polygon; self.area = area }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
         if let value = multipolygons { result["multipolygons"] = encodeVastu(value) }
@@ -3288,6 +3349,7 @@ public struct VastuPlanReportRequestRoomsItem: VastuEncodable {
         if let value = direction as Any? { result["direction"] = encodeVastu(value) }
         if let value = polygon as Any? { result["polygon"] = encodeVastu(value) }
         if let value = area as Any? { result["area"] = encodeVastu(value) }
+        if let value = fittings { result["fittings"] = encodeVastu(value) }
         return result
     }
 }
@@ -3335,6 +3397,8 @@ public struct VastuPlanReportRequestComposition: VastuRequest {
 }
 
 public struct VastuPlanReportRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -3351,10 +3415,13 @@ public struct VastuPlanReportRequest: VastuRequest {
     public var composition: VastuPlanReportRequestComposition?
     public var merchantCatalogId: String?
         public init(rooms: [VastuPlanReportRequestRoomsItem], plot: [String: Any]? = nil, format: String? = nil, brand: VastuPlanReportRequestBrand? = nil, reportTitle: String? = nil, generatedFor: String? = nil, tenantName: String? = nil, headingErrorDeg: Double? = nil, positionErrorM: Double? = nil, composition: VastuPlanReportRequestComposition? = nil, merchantCatalogId: String? = nil, propertyId: String? = nil, tenantRef: String? = nil, units: String? = nil) { self.rooms = rooms; self.plot = plot; self.format = format; self.brand = brand; self.reportTitle = reportTitle; self.generatedFor = generatedFor; self.tenantName = tenantName; self.headingErrorDeg = headingErrorDeg; self.positionErrorM = positionErrorM; self.composition = composition; self.merchantCatalogId = merchantCatalogId; self.propertyId = propertyId; self.tenantRef = tenantRef; self.units = units }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
+        if let value = plan { result["plan"] = encodeVastu(value) }
         if let value = units { result["units"] = encodeVastu(value) }
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = plot as Any? { result["plot"] = encodeVastu(value) }
         if let value = format as Any? { result["format"] = encodeVastu(value) }
         if let value = brand as Any? { result["brand"] = encodeVastu(value) }
@@ -3387,7 +3454,9 @@ public struct VastuPlanUploadRequestRoomsItem: VastuEncodable {
     public var direction: String?
     public var polygon: [[Double]]?
     public var area: Double?
-    public init(name: String, roomType: String? = nil, zone: String? = nil, direction: String? = nil, polygon: [[Double]]? = nil, area: Double? = nil, holes: [[[Double]]]? = nil, multipolygons: [[String: Any]]? = nil) { self.multipolygons = multipolygons; self.holes = holes; self.name = name; self.roomType = roomType; self.zone = zone; self.direction = direction; self.polygon = polygon; self.area = area }
+    /// How the bed, the stove, the toilet seat, the prayer place and the desk are turned: bedHead, cook, toiletSeat, prayer, desk.
+    public var fittings: [String: String]?
+    public init(name: String, roomType: String? = nil, zone: String? = nil, direction: String? = nil, polygon: [[Double]]? = nil, area: Double? = nil, holes: [[[Double]]]? = nil, multipolygons: [[String: Any]]? = nil, fittings: [String: String]? = nil) { self.fittings = fittings; self.multipolygons = multipolygons; self.holes = holes; self.name = name; self.roomType = roomType; self.zone = zone; self.direction = direction; self.polygon = polygon; self.area = area }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
         if let value = multipolygons { result["multipolygons"] = encodeVastu(value) }
@@ -3398,6 +3467,7 @@ public struct VastuPlanUploadRequestRoomsItem: VastuEncodable {
         if let value = direction as Any? { result["direction"] = encodeVastu(value) }
         if let value = polygon as Any? { result["polygon"] = encodeVastu(value) }
         if let value = area as Any? { result["area"] = encodeVastu(value) }
+        if let value = fittings { result["fittings"] = encodeVastu(value) }
         return result
     }
 }
@@ -3423,6 +3493,27 @@ public struct VastuPlanImportImageRequest: VastuRequest {
         if let value = units { result["units"] = value }
         if let value = inputUnits { result["inputUnits"] = value }
         if let value = scaleInputUnitsPerUnit { result["scaleInputUnitsPerUnit"] = value }
+        return result
+    }
+}
+
+/// A plan file and the Vastu report to make from it. `format` is image, pdf, dxf or ifc, and `plan` is that
+/// reading call's own request. `report` is the body of the report call without property: the plan file is the
+/// property. `storey` names the floor when the file has more than one.
+public struct VastuPlanInstantReportRequest: VastuRequest {
+    public var format: String
+    public var plan: any VastuRequest
+    public var report: [String: Any]
+    public var storey: Any?
+    public init(format: String, plan: any VastuRequest, report: [String: Any], storey: Any? = nil) {
+        self.format = format
+        self.plan = plan
+        self.report = report
+        self.storey = storey
+    }
+    public var dictionary: [String: Any] {
+        var result: [String: Any] = ["format": format, "plan": plan.dictionary, "report": report]
+        if let storey { result["storey"] = storey }
         return result
     }
 }
@@ -3455,6 +3546,8 @@ public struct VastuPlanImportPdfRequest: VastuRequest {
 }
 
 public struct VastuPlanUploadRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var merchantCatalogId: String?
     public var propertyId: String?
     public var tenantRef: String?
@@ -3467,8 +3560,11 @@ public struct VastuPlanUploadRequest: VastuRequest {
     public var asciiGrid: String?
     public var plot: [String: Any]?
         public init(rooms: [VastuPlanUploadRequestRoomsItem]? = nil, layout: [String: Any]? = nil, asciiGrid: String? = nil, plot: [String: Any]? = nil, merchantCatalogId: String? = nil, propertyId: String? = nil, tenantRef: String? = nil, units: String? = nil) { self.merchantCatalogId = merchantCatalogId; self.rooms = rooms; self.layout = layout; self.asciiGrid = asciiGrid; self.plot = plot; self.propertyId = propertyId; self.tenantRef = tenantRef; self.units = units }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
+        if let value = plan { result["plan"] = encodeVastu(value) }
         if let value = units { result["units"] = encodeVastu(value) }
         if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
         if let value = layout as Any? { result["layout"] = encodeVastu(value) }
@@ -3484,6 +3580,8 @@ public struct VastuPlanUploadRequest: VastuRequest {
 }
 
 public struct VastuPlotExtensionsCutsRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -3493,8 +3591,11 @@ public struct VastuPlotExtensionsCutsRequest: VastuRequest {
     public var length: Double?
     public var width: Double?
     public init(plotPolygon: [[Double]]? = nil, length: Double? = nil, width: Double? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.plotPolygon = plotPolygon; self.length = length; self.width = width ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
+        if let value = plan { result["plan"] = encodeVastu(value) }
         if let value = plotPolygon as Any? { result["plotPolygon"] = encodeVastu(value) }
         if let value = length as Any? { result["length"] = encodeVastu(value) }
         if let value = width as Any? { result["width"] = encodeVastu(value) }
@@ -3528,6 +3629,8 @@ public struct VastuPlotOrientationRequest: VastuRequest {
 }
 
 public struct VastuPlotRatioRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -3537,9 +3640,12 @@ public struct VastuPlotRatioRequest: VastuRequest {
     public var bearingDeg: Double?
     public var doorXY: [Double]?
     public init(plotPolygon: [[Double]], bearingDeg: Double? = nil, doorXY: [Double]? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.plotPolygon = plotPolygon; self.bearingDeg = bearingDeg; self.doorXY = doorXY ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(plotPolygon: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = plotPolygon as Any? { result["plotPolygon"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !plotPolygon.isEmpty { result["plotPolygon"] = encodeVastu(plotPolygon) }
         if let value = bearingDeg as Any? { result["bearingDeg"] = encodeVastu(value) }
         if let value = doorXY as Any? { result["doorXY"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
@@ -3578,6 +3684,8 @@ public struct VastuPlotRoadOrientationRequest: VastuRequest {
 }
 
 public struct VastuPlotShapeRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -3587,9 +3695,12 @@ public struct VastuPlotShapeRequest: VastuRequest {
     public var bearingDeg: Double?
     public var doorXY: [Double]?
     public init(plotPolygon: [[Double]], bearingDeg: Double? = nil, doorXY: [Double]? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.plotPolygon = plotPolygon; self.bearingDeg = bearingDeg; self.doorXY = doorXY ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(plotPolygon: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = plotPolygon as Any? { result["plotPolygon"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !plotPolygon.isEmpty { result["plotPolygon"] = encodeVastu(plotPolygon) }
         if let value = bearingDeg as Any? { result["bearingDeg"] = encodeVastu(value) }
         if let value = doorXY as Any? { result["doorXY"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
@@ -4046,6 +4157,8 @@ public struct VastuScoreComplianceIndexRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuScoreComplianceIndexRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var rulesVersion: String? = nil
     public var receipt: Bool? = nil
     public var propertyId: String?
@@ -4056,9 +4169,12 @@ public struct VastuScoreComplianceIndexRequest: VastuRequest {
     public var rooms: [VastuScoreComplianceIndexRequestRoomsItem]
     public var plot: [String: Any]?
     public init(rooms: [VastuScoreComplianceIndexRequestRoomsItem], plot: [String: Any]? = nil, rulesVersion: String? = nil, receipt: Bool? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rulesVersion = rulesVersion; self.receipt = receipt; self.rooms = rooms; self.plot = plot; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = plot as Any? { result["plot"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
         if let v = positionErrorM { result["positionErrorM"] = v }
@@ -4091,6 +4207,8 @@ public struct VastuScoreOverallRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuScoreOverallRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var rulesVersion: String? = nil
     public var receipt: Bool? = nil
     public var propertyId: String?
@@ -4101,9 +4219,12 @@ public struct VastuScoreOverallRequest: VastuRequest {
     public var rooms: [VastuScoreOverallRequestRoomsItem]
     public var plot: [String: Any]?
     public init(rooms: [VastuScoreOverallRequestRoomsItem], plot: [String: Any]? = nil, rulesVersion: String? = nil, receipt: Bool? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rulesVersion = rulesVersion; self.receipt = receipt; self.rooms = rooms; self.plot = plot; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = plot as Any? { result["plot"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
         if let v = positionErrorM { result["positionErrorM"] = v }
@@ -4136,6 +4257,8 @@ public struct VastuScoreZoneWiseRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuScoreZoneWiseRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var rulesVersion: String? = nil
     public var receipt: Bool? = nil
     public var propertyId: String?
@@ -4146,9 +4269,12 @@ public struct VastuScoreZoneWiseRequest: VastuRequest {
     public var rooms: [VastuScoreZoneWiseRequestRoomsItem]
     public var plot: [String: Any]?
     public init(rooms: [VastuScoreZoneWiseRequestRoomsItem], plot: [String: Any]? = nil, rulesVersion: String? = nil, receipt: Bool? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rulesVersion = rulesVersion; self.receipt = receipt; self.rooms = rooms; self.plot = plot; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = plot as Any? { result["plot"] = encodeVastu(value) }
         if let v = headingErrorDeg { result["headingErrorDeg"] = v }
         if let v = positionErrorM { result["positionErrorM"] = v }
@@ -4181,6 +4307,8 @@ public struct VastuSpecializedCommercialRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuSpecializedCommercialRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -4192,9 +4320,12 @@ public struct VastuSpecializedCommercialRequest: VastuRequest {
     public var lat: Double?
     public var lon: Double?
     public init(rooms: [VastuSpecializedCommercialRequestRoomsItem], facing: String? = nil, buildingFacing: String? = nil, lat: Double? = nil, lon: Double? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rooms = rooms; self.facing = facing; self.buildingFacing = buildingFacing; self.lat = lat; self.lon = lon ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = facing as Any? { result["facing"] = encodeVastu(value) }
         if let value = buildingFacing as Any? { result["buildingFacing"] = encodeVastu(value) }
         if let value = lat as Any? { result["lat"] = encodeVastu(value) }
@@ -4228,6 +4359,8 @@ public struct VastuSpecializedEducationalRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuSpecializedEducationalRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -4239,9 +4372,12 @@ public struct VastuSpecializedEducationalRequest: VastuRequest {
     public var lat: Double?
     public var lon: Double?
     public init(rooms: [VastuSpecializedEducationalRequestRoomsItem], facing: String? = nil, buildingFacing: String? = nil, lat: Double? = nil, lon: Double? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rooms = rooms; self.facing = facing; self.buildingFacing = buildingFacing; self.lat = lat; self.lon = lon ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = facing as Any? { result["facing"] = encodeVastu(value) }
         if let value = buildingFacing as Any? { result["buildingFacing"] = encodeVastu(value) }
         if let value = lat as Any? { result["lat"] = encodeVastu(value) }
@@ -4275,6 +4411,8 @@ public struct VastuSpecializedFactoryRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuSpecializedFactoryRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -4286,9 +4424,12 @@ public struct VastuSpecializedFactoryRequest: VastuRequest {
     public var lat: Double?
     public var lon: Double?
     public init(rooms: [VastuSpecializedFactoryRequestRoomsItem], facing: String? = nil, buildingFacing: String? = nil, lat: Double? = nil, lon: Double? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rooms = rooms; self.facing = facing; self.buildingFacing = buildingFacing; self.lat = lat; self.lon = lon ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = facing as Any? { result["facing"] = encodeVastu(value) }
         if let value = buildingFacing as Any? { result["buildingFacing"] = encodeVastu(value) }
         if let value = lat as Any? { result["lat"] = encodeVastu(value) }
@@ -4322,6 +4463,8 @@ public struct VastuSpecializedHospitalRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuSpecializedHospitalRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -4333,9 +4476,12 @@ public struct VastuSpecializedHospitalRequest: VastuRequest {
     public var lat: Double?
     public var lon: Double?
     public init(rooms: [VastuSpecializedHospitalRequestRoomsItem], facing: String? = nil, buildingFacing: String? = nil, lat: Double? = nil, lon: Double? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rooms = rooms; self.facing = facing; self.buildingFacing = buildingFacing; self.lat = lat; self.lon = lon ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = facing as Any? { result["facing"] = encodeVastu(value) }
         if let value = buildingFacing as Any? { result["buildingFacing"] = encodeVastu(value) }
         if let value = lat as Any? { result["lat"] = encodeVastu(value) }
@@ -4369,6 +4515,8 @@ public struct VastuSpecializedResidentialRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuSpecializedResidentialRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -4380,9 +4528,12 @@ public struct VastuSpecializedResidentialRequest: VastuRequest {
     public var lat: Double?
     public var lon: Double?
     public init(rooms: [VastuSpecializedResidentialRequestRoomsItem], facing: String? = nil, buildingFacing: String? = nil, lat: Double? = nil, lon: Double? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rooms = rooms; self.facing = facing; self.buildingFacing = buildingFacing; self.lat = lat; self.lon = lon ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = facing as Any? { result["facing"] = encodeVastu(value) }
         if let value = buildingFacing as Any? { result["buildingFacing"] = encodeVastu(value) }
         if let value = lat as Any? { result["lat"] = encodeVastu(value) }
@@ -4416,6 +4567,8 @@ public struct VastuSpecializedRestaurantRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuSpecializedRestaurantRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -4427,9 +4580,12 @@ public struct VastuSpecializedRestaurantRequest: VastuRequest {
     public var lat: Double?
     public var lon: Double?
     public init(rooms: [VastuSpecializedRestaurantRequestRoomsItem], facing: String? = nil, buildingFacing: String? = nil, lat: Double? = nil, lon: Double? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rooms = rooms; self.facing = facing; self.buildingFacing = buildingFacing; self.lat = lat; self.lon = lon ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = facing as Any? { result["facing"] = encodeVastu(value) }
         if let value = buildingFacing as Any? { result["buildingFacing"] = encodeVastu(value) }
         if let value = lat as Any? { result["lat"] = encodeVastu(value) }
@@ -4463,6 +4619,8 @@ public struct VastuSpecializedTempleRequestRoomsItem: VastuEncodable {
 }
 
 public struct VastuSpecializedTempleRequest: VastuRequest {
+    /// The home as an earlier call returned it. Send it instead of the fields that describe the home.
+    public var plan: [String: Any]? = nil
     public var propertyId: String?
     public var tenantRef: String?
 
@@ -4474,9 +4632,12 @@ public struct VastuSpecializedTempleRequest: VastuRequest {
     public var lat: Double?
     public var lon: Double?
     public init(rooms: [VastuSpecializedTempleRequestRoomsItem], facing: String? = nil, buildingFacing: String? = nil, lat: Double? = nil, lon: Double? = nil, propertyId: String? = nil, tenantRef: String? = nil) { self.rooms = rooms; self.facing = facing; self.buildingFacing = buildingFacing; self.lat = lat; self.lon = lon ; self.propertyId = propertyId; self.tenantRef = tenantRef }
+    /// The request for a home that an earlier call returned as a plan.
+    public init(plan: [String: Any]) { self.init(rooms: []); self.plan = plan }
     public var dictionary: [String: Any] {
         var result: [String: Any] = [:]
-        if let value = rooms as Any? { result["rooms"] = encodeVastu(value) }
+        if let value = plan { result["plan"] = encodeVastu(value) }
+        if plan == nil || !rooms.isEmpty { result["rooms"] = encodeVastu(rooms) }
         if let value = facing as Any? { result["facing"] = encodeVastu(value) }
         if let value = buildingFacing as Any? { result["buildingFacing"] = encodeVastu(value) }
         if let value = lat as Any? { result["lat"] = encodeVastu(value) }
@@ -4727,6 +4888,7 @@ public struct VastuArRoomCaptureDataCapture {
     public var floorIndex: Int { vastuInt(raw["floorIndex"])! }
     public var outline: VastuArRoomCaptureDataCaptureOutline { VastuArRoomCaptureDataCaptureOutline(raw: raw["outline"] as! [String: Any]) }
     public var originShiftM: [Double] { (raw["originShiftM"] as? [Double])! }
+    public var misfitM: Double? { vastuDouble(raw["misfitM"]) }
     public var roomCount: Int { vastuInt(raw["roomCount"])! }
     public var openingCount: Int { vastuInt(raw["openingCount"])! }
     public var units: String? { (raw["units"] as? String) }
@@ -5030,6 +5192,7 @@ public struct VastuAssessmentBatchDataResultsItemResponseData {
     public var meta: [String: Any] { (raw["meta"] as? [String: Any])! }
     public var listingId: Any? { (raw["listingId"] is NSNull ? nil : raw["listingId"]) }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuAssessmentBatchDataResultsItemResponseBilling {
@@ -5566,6 +5729,7 @@ public struct VastuMandalaReferenceDataCellsItem {
     public var zone: String? { (raw["zone"] as? String) }
     public var isBrahmasthan: Bool? { vastuBool(raw["isBrahmasthan"]) }
     public var devata: String? { (raw["devata"] as? String) }
+    public var devatas: [String]? { (raw["devatas"] as? [String]) }
     public var source: String? { (raw["source"] as? String) }
     public var devataVerified: Bool? { vastuBool(raw["devataVerified"]) }
     public var devataNameVerified: Bool? { vastuBool(raw["devataNameVerified"]) }
@@ -6027,6 +6191,7 @@ public struct VastuPlanImportDataStoreysItemNeedsReviewItem {
     public init(raw: [String: Any]) { self.raw = raw }
     public var field: String { (raw["field"] as? String)! }
     public var reason: String { (raw["reason"] as? String)! }
+    public var label: String? { (raw["label"] as? String) }
 }
 
 public struct VastuPlanImportDataStoreysItem {
@@ -6077,6 +6242,7 @@ public struct VastuPlanImportDataNeedsReviewItem {
     public init(raw: [String: Any]) { self.raw = raw }
     public var field: String { (raw["field"] as? String)! }
     public var reason: String { (raw["reason"] as? String)! }
+    public var label: String? { (raw["label"] as? String) }
 }
 
 public struct VastuPlanImportDataSourceDocument {
@@ -6348,6 +6514,24 @@ public struct VastuPlanImportIfcDataReviewReasonsItem {
     public init(raw: [String: Any]) { self.raw = raw }
     public var id: String? { (raw["id"] as? String) }
     public var reason: String { (raw["reason"] as? String)! }
+}
+
+public struct VastuPlanInstantReportDataReportNotMade {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var code: String { (raw["code"] as? String)! }
+    public var message: String { (raw["message"] as? String)! }
+    public var lookAt: Any? { (raw["lookAt"] is NSNull ? nil : raw["lookAt"]) }
+}
+
+public struct VastuPlanInstantReportDataChargesItem {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var part: String { (raw["part"] as? String)! }
+    public var endpoint: String { (raw["endpoint"] as? String)! }
+    public var charged: String { (raw["charged"] as? String)! }
+    public var chargedMillicents: Int { vastuInt(raw["chargedMillicents"])! }
+    public var currency: String { (raw["currency"] as? String)! }
 }
 
 public struct VastuPlanOptimizeDataPlotRegionGeometry {
@@ -6924,6 +7108,14 @@ public struct VastuRemedyComparisonDataNotAssessedItem {
     public var graded: Bool { vastuBool(raw["graded"])! }
 }
 
+public struct VastuRemedyStepsStepsItem {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var step: String { (raw["step"] as? String)! }
+    public var advice: String { (raw["advice"] as? String)! }
+    public var source: String? { (raw["source"] as? String) }
+}
+
 public struct VastuScanStoredDataAuditStatus {
     public let raw: [String: Any]
     public init(raw: [String: Any]) { self.raw = raw }
@@ -7218,6 +7410,7 @@ public struct VastuArRoomCaptureData: VastuData {
     public var uncertainty: VastuMeasurementUncertainty? { (raw["uncertainty"] as? [String: Any]).map { VastuMeasurementUncertainty(raw: $0) } }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
     public var auditStatus: VastuArRoomCaptureDataAuditStatus? { (raw["auditStatus"] as? [String: Any]).map { VastuArRoomCaptureDataAuditStatus(raw: $0) } }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuArScanQualityData: VastuData {
@@ -7410,6 +7603,7 @@ public struct VastuAssessmentData: VastuData {
     public var uncertainty: VastuMeasurementUncertainty? { (raw["uncertainty"] as? [String: Any]).map { VastuMeasurementUncertainty(raw: $0) } }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
     public var receipt: VastuAssessmentDataReceipt? { (raw["receipt"] as? [String: Any]).map { VastuAssessmentDataReceipt(raw: $0) } }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuAuspiciousFacingData: VastuData {
@@ -7498,6 +7692,7 @@ public struct VastuCatalogReferenceData: VastuData {
     public var referenceVersion: String { (raw["referenceVersion"] as? String)! }
     public var zoneRemedies: [VastuCatalogReferenceDataZoneRemediesItem]? { (raw["zoneRemedies"] as? [[String: Any]])?.map { VastuCatalogReferenceDataZoneRemediesItem(raw: $0) } }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuChatUploadData: VastuData {
@@ -7558,6 +7753,7 @@ public struct VastuComplianceIndexData: VastuData {
     public var scoreNote: String? { (raw["scoreNote"] as? String) }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
     public var receipt: VastuComplianceIndexDataReceipt? { (raw["receipt"] as? [String: Any]).map { VastuComplianceIndexDataReceipt(raw: $0) } }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuDetailedFloorPlanAuditData: VastuData {
@@ -7588,6 +7784,7 @@ public struct VastuDetailedFloorPlanAuditData: VastuData {
     public var receipt: VastuDetailedFloorPlanAuditDataReceipt? { (raw["receipt"] as? [String: Any]).map { VastuDetailedFloorPlanAuditDataReceipt(raw: $0) } }
     public var gradeStatus: String? { (raw["gradeStatus"] as? String) }
     public var gradeReasons: [String]? { (raw["gradeReasons"] as? [String]) }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuDirectionCorrectData: VastuData {
@@ -7760,6 +7957,19 @@ public struct VastuFeedListingsData: VastuData {
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
 }
 
+public struct VastuFittingRow: VastuData {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var room: String? { (raw["room"] as? String) }
+    public var item: String { (raw["item"] as? String)! }
+    public var direction: String { (raw["direction"] as? String)! }
+    public var verdict: String { (raw["verdict"] as? String)! }
+    public var goodDirections: [String] { (raw["goodDirections"] as? [String])! }
+    public var reason: String { (raw["reason"] as? String)! }
+    public var source: String { (raw["source"] as? String)! }
+    public var advice: String? { (raw["advice"] as? String) }
+}
+
 public struct VastuFloorPlanAuditData: VastuData {
     public let raw: [String: Any]
     public init(raw: [String: Any]) { self.raw = raw }
@@ -7782,6 +7992,7 @@ public struct VastuFloorPlanAuditData: VastuData {
     public var merchantCatalogRevision: Int? { vastuInt(raw["merchantCatalogRevision"]) }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
     public var receipt: VastuFloorPlanAuditDataReceipt? { (raw["receipt"] as? [String: Any]).map { VastuFloorPlanAuditDataReceipt(raw: $0) } }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuFloorRulesData: VastuData {
@@ -7908,6 +8119,9 @@ public struct VastuMandalaProjectionData: VastuData {
     public var bearingDeg: Double { vastuDouble(raw["bearingDeg"])! }
     public var sources: [String] { (raw["sources"] as? [String])! }
     public var verified: Bool { vastuBool(raw["verified"])! }
+    public var marma: [String: Any]? { (raw["marma"] as? [String: Any]) }
+    public var labelledGrid: [String: Any]? { (raw["labelledGrid"] as? [String: Any]) }
+    public var mandalaSvg: String? { (raw["mandalaSvg"] as? String) }
     public var bearingAssumedNorth: Bool? { vastuBool(raw["bearingAssumedNorth"]) }
     public var classification: String? { (raw["classification"] as? String) }
     public var computed: Bool? { vastuBool(raw["computed"]) }
@@ -8002,6 +8216,7 @@ public struct VastuOverallScoreData: VastuData {
     public var scoreNote: String? { (raw["scoreNote"] as? String) }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
     public var receipt: VastuOverallScoreDataReceipt? { (raw["receipt"] as? [String: Any]).map { VastuOverallScoreDataReceipt(raw: $0) } }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuPlacementData: VastuData {
@@ -8073,6 +8288,8 @@ public struct VastuPlanAuditData: VastuData {
     public var gradeReasons: [String]? { (raw["gradeReasons"] as? [String]) }
     public var directionalScoreStatus: String? { (raw["directionalScoreStatus"] as? String) }
     public var directionalScoreMessage: String? { (raw["directionalScoreMessage"] as? String) }
+    public var fittings: [VastuFittingRow]? { (raw["fittings"] as? [[String: Any]])?.map { VastuFittingRow(raw: $0) } }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuPlanConvertUnitsData: VastuData {
@@ -8222,6 +8439,15 @@ public struct VastuPlanImportIfcData: VastuData {
     public var inputUnits: String? { (raw["inputUnits"] as? String) }
     public var metresPerInputUnit: Double? { vastuDouble(raw["metresPerInputUnit"]) }
     public var canonicalUnits: String? { (raw["canonicalUnits"] as? String) }
+}
+
+public struct VastuPlanInstantReportData: VastuData {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var reading: Any? { (raw["reading"] is NSNull ? nil : raw["reading"]) }
+    public var report: Any? { (raw["report"] is NSNull ? nil : raw["report"]) }
+    public var reportNotMade: VastuPlanInstantReportDataReportNotMade? { (raw["reportNotMade"] as? [String: Any]).map { VastuPlanInstantReportDataReportNotMade(raw: $0) } }
+    public var charges: [VastuPlanInstantReportDataChargesItem] { (raw["charges"] as! [[String: Any]]).map { VastuPlanInstantReportDataChargesItem(raw: $0) } }
 }
 
 public struct VastuPlanOptimizeData: VastuData {
@@ -8674,6 +8900,18 @@ public struct VastuRemedyComparisonData: VastuData {
     public var verified: Bool? { vastuBool(raw["verified"]) }
     public var notAssessed: [VastuRemedyComparisonDataNotAssessedItem]? { (raw["notAssessed"] as? [[String: Any]])?.map { VastuRemedyComparisonDataNotAssessedItem(raw: $0) } }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
+}
+
+public struct VastuRemedySteps: VastuData {
+    public let raw: [String: Any]
+    public init(raw: [String: Any]) { self.raw = raw }
+    public var code: String { (raw["code"] as? String)! }
+    public var room: String? { (raw["room"] as? String) }
+    public var zone: String { (raw["zone"] as? String)! }
+    public var steps: [VastuRemedyStepsStepsItem] { (raw["steps"] as! [[String: Any]]).map { VastuRemedyStepsStepsItem(raw: $0) } }
+    public var remedyClassification: String { (raw["remedyClassification"] as? String)! }
+    public var remedySource: String { (raw["remedySource"] as? String)! }
 }
 
 public struct VastuRoadOrientationData: VastuData {
@@ -8726,6 +8964,7 @@ public struct VastuRoomData: VastuData {
     public var merchantCatalogId: String? { (raw["merchantCatalogId"] as? String) }
     public var merchantCatalogRevision: Int? { vastuInt(raw["merchantCatalogRevision"]) }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuRuleVersionsData: VastuData {
@@ -8788,6 +9027,7 @@ public struct VastuScansRetrieveData: VastuData {
     public var persistence: String { (raw["persistence"] as? String)! }
     public var previewNote: String? { (raw["previewNote"] as? String) }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuScansSaveData: VastuData {
@@ -8800,6 +9040,7 @@ public struct VastuScansSaveData: VastuData {
     public var previewNote: String? { (raw["previewNote"] as? String) }
     public var deviceAttestation: Any? { (raw["deviceAttestation"] is NSNull ? nil : raw["deviceAttestation"]) }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuScansTimelapseData: VastuData {
@@ -8834,6 +9075,7 @@ public struct VastuSingleRoomAuditData: VastuData {
     public var merchantCatalogId: String? { (raw["merchantCatalogId"] as? String) }
     public var merchantCatalogRevision: Int? { vastuInt(raw["merchantCatalogRevision"]) }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuSpecializedAuditData: VastuData {
@@ -8861,6 +9103,7 @@ public struct VastuSpecializedAuditData: VastuData {
     public var uncertainty: VastuMeasurementUncertainty? { (raw["uncertainty"] as? [String: Any]).map { VastuMeasurementUncertainty(raw: $0) } }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
     public var receipt: VastuSpecializedAuditDataReceipt? { (raw["receipt"] as? [String: Any]).map { VastuSpecializedAuditDataReceipt(raw: $0) } }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuSunPathData: VastuData {
@@ -8990,6 +9233,7 @@ public struct VastuZoneWiseScoreData: VastuData {
     public var scoreNote: String? { (raw["scoreNote"] as? String) }
     public var rulesVersion: String? { (raw["rulesVersion"] as? String) }
     public var receipt: VastuZoneWiseScoreDataReceipt? { (raw["receipt"] as? [String: Any]).map { VastuZoneWiseScoreDataReceipt(raw: $0) } }
+    public var remedySteps: [VastuRemedySteps]? { (raw["remedySteps"] as? [[String: Any]])?.map { VastuRemedySteps(raw: $0) } }
 }
 
 public struct VastuTypedResponse<Data: VastuData> { public let success: Bool; public let data: Data; public let raw: [String: Any]; public var billing: [String: Any] { raw["billing"] as! [String: Any] } }
@@ -9152,6 +9396,8 @@ public enum VastuContracts {
     public static let planImportImage = VastuContract<VastuPlanImportImageRequest, VastuPlanImportData>(operation: .planImportImage, decode: VastuPlanImportData.init)
 
     public static let planImportPdf = VastuContract<VastuPlanImportPdfRequest, VastuPlanImportData>(operation: .planImportPdf, decode: VastuPlanImportData.init)
+
+    static let planInstantReport = VastuContract<VastuPlanInstantReportRequest, VastuPlanInstantReportData>(operation: .planInstantReport, decode: VastuPlanInstantReportData.init)
 
     public static let planUpload = VastuContract<VastuPlanUploadRequest, VastuPlanAuditData>(operation: .planUpload, decode: VastuPlanAuditData.init)
 
@@ -9626,6 +9872,17 @@ public final class VastuService {
             success: raw["success"] as? Bool ?? false,
             data: VastuAssessmentBatchData(raw: raw["data"] as? [String: Any] ?? [:]), raw: raw
         )
+    }
+
+    /// A plan file in, the finished Vastu report out. The reading and the report are each charged at their own price.
+    ///
+    /// Keep `idempotencyKey` with the request: sent again with the same key, it returns the same result without a
+    /// second charge. Give the client a timeout of at least 120 seconds.
+    public func vastuPlanInstantReport(_ request: VastuPlanInstantReportRequest, idempotencyKey: String) async throws -> VastuPlanInstantReportData {
+        let raw = try await client.post(
+            "\(Self.base)/\(VastuOperation.planInstantReport.rawValue)", body: request.dictionary, idempotencyKey: idempotencyKey
+        )
+        return VastuPlanInstantReportData(raw: raw["data"] as? [String: Any] ?? [:])
     }
 
     /// Queue 1 to 1,000 assessments and get a jobId back at once (HTTP 202).

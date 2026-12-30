@@ -91,6 +91,23 @@ final class VastuReportChatTests: XCTestCase {
         XCTAssertEqual(followUp["speed"] as? String, "fast")
     }
 
+    func testAskTakesTheHomeItself() async throws {
+        let plan: [String: Any] = ["rooms": [["name": "kitchen", "zone": "SW"]]]
+        let withPlan = try VastuReportChat.askBody(
+            question: "q", report: nil, reportRef: nil, plan: plan, conversationId: nil, language: nil, speed: nil)
+        let rooms = ((withPlan["vastuContext"] as? [String: Any])?["plan"] as? [String: Any])?["rooms"]
+        XCTAssertEqual((rooms as? [[String: String]])?.first?["zone"], "SW")
+        let saved = try VastuReportChat.askBody(
+            question: "q", report: nil, reportRef: nil, propertyId: "prop_1", conversationId: nil, language: nil,
+            speed: nil)
+        XCTAssertEqual((saved["vastuContext"] as? [String: String])?["propertyId"], "prop_1")
+        do {
+            _ = try await client().vastu.askVastuReport("q", plan: plan, propertyId: "prop_1")
+            XCTFail("one home for one question")
+        } catch let error as VedikaApiError { XCTAssertTrue(error.message.contains("exactly one")) }
+        XCTAssertEqual(server.requests().count, 0)
+    }
+
     func testAskRefusesAmbiguousOrEmptyContextBeforeAnyRequest() async throws {
         let client = try client()
         let cases: [([String: Any]?, VastuReportRef?, String?)] = [

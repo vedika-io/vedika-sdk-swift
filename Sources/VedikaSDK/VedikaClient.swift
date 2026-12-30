@@ -1,6 +1,6 @@
 import Foundation
 
-/// Main client for the Vedika Intelligence API — Vastu surface.
+/// Main client for the Vedika Intelligence API.
 ///
 /// Instantiate with your API key and call into `vastu`:
 ///
@@ -9,24 +9,21 @@ import Foundation
 /// let score = try await client.vastu.vastuScore("overall", params: ["rooms": rooms])
 /// ```
 ///
-/// First deliverable scope: the Vastu
-/// domain only, not the full 23-domain surface the Flutter SDK covers. New
-/// domains get their own `*Service` class alongside `VastuService`, exposed
-/// as a new property here — this class's own shape (construction, origin
-/// policy, `get`/`post` primitives, response handling) does not need to
-/// change to add one.
+/// `palmistry` reads a palm photo, and `ask` answers a question. A new domain
+/// gets its own `*Service` class, exposed as a property here.
 public final class VedikaClient {
-    private static let sdkVersion = "vedika-swift/1.8.0"
+    private static let sdkVersion = "vedika-swift/1.9.0"
 
     /// Two extra attempts for network failures and 5xx responses. Either
     /// can follow a completed charge, so billed requests must retain their
     /// idempotency key. A rejected 4xx request is never retried.
     private static let maxRetries = 2
 
-    /// Submits that charge per item and so must carry a caller-retained key: a batch and an async job.
+    /// Calls that must carry a caller-retained key: a batch and an async job charge per item, a report made from a plan charges twice.
     private static let retainedKeyPaths: Set<String> = [
         "/v2/vastu/assessments/batch", "/v2/astrology/vastu/assessments/batch",
         "/v2/vastu/jobs", "/v2/astrology/vastu/jobs",
+        "/v2/vastu/plan/instant-report", "/v2/astrology/vastu/plan/instant-report",
     ]
 
     /// Linear backoff base; attempt 0 waits this long, attempt 1 waits 2x, etc.
@@ -40,6 +37,9 @@ public final class VedikaClient {
     /// generation.
     /// Stateless façade over this client; cheap to create on each access.
     public var vastu: VastuService { VastuService(client: self) }
+
+    /// Palm reading from a photo: a reading, questions about it, and its PDF report.
+    public var palmistry: PalmistryService { PalmistryService(client: self) }
 
     /// The underlying `URLSession`. Redirect-following is refused via
     /// `RedirectRefusingDelegate` on purpose (credential-routing
@@ -207,7 +207,28 @@ public final class VedikaClient {
     /// Runs `request`, retrying network errors and 5xx (see `maxRetries`).
     /// Every request may be sent again: it carries an `Idempotency-Key`, or is a
     /// scan operation whose identity is in the body.
-    private func execute(_ request: URLRequest, attempt: Int = 0) async throws -> [String: Any] {
+    private func execute(_ request: URLRequest) async throws -> [String: Any] {
+        let (response, data) = try await perform(request)
+        return try handleResponse(response, data: data)
+    }
+
+    /// The bytes of a file an answer made, by its `VedikaAnswerFile.id`.
+    public func downloadFile(_ fileId: String) async throws -> Data {
+        let path = try "/v1/files/" + pathSegment(fileId) + "/content"
+        guard let url = URL(string: config.baseURL + path) else {
+            throw VedikaApiError("Invalid path: \(path)")
+        }
+        var request = URLRequest(url: url)
+        for (name, value) in headers(path: path) {
+            request.setValue(value, forHTTPHeaderField: name)
+        }
+        let (response, data) = try await perform(request)
+        // Every other status is thrown as the kit's error.
+        if !(200..<300).contains(response.statusCode) { _ = try handleResponse(response, data: data) }
+        return data
+    }
+
+    private func perform(_ request: URLRequest, attempt: Int = 0) async throws -> (HTTPURLResponse, Data) {
         let data: Data
         let response: URLResponse
         do {
@@ -215,7 +236,7 @@ public final class VedikaClient {
         } catch {
             if attempt < Self.maxRetries {
                 try? await Task.sleep(nanoseconds: Self.retryBackoffBaseSeconds * UInt64(attempt + 1))
-                return try await execute(request, attempt: attempt + 1)
+                return try await perform(request, attempt: attempt + 1)
             }
             throw VedikaApiError("Network error: \(error.localizedDescription)")
         }
@@ -224,9 +245,51 @@ public final class VedikaClient {
         }
         if httpResponse.statusCode >= 500 && attempt < Self.maxRetries {
             try? await Task.sleep(nanoseconds: Self.retryBackoffBaseSeconds * UInt64(attempt + 1))
-            return try await execute(request, attempt: attempt + 1)
+            return try await perform(request, attempt: attempt + 1)
         }
-        return try handleResponse(httpResponse, data: data)
+        return (httpResponse, data)
+    }
+
+    private func extractErrorMessage(_ body: [String: Any], fallback: String) -> String {
+        if let message = body["message"] as? String,
+           !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        {
+            return message
+        }
+        if let error = body["error"] as? String,
+           !error.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        {
+            return error
+        }
+        if let nested = body["error"] as? [String: Any],
+           let nestedMessage = nested["message"] as? String,
+           !nestedMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        {
+            return nestedMessage
+        }
+        return fallback
+    }
+
+    private func extractRetryAfterSeconds(_ body: [String: Any], response: HTTPURLResponse) -> Int? {
+        let nested = body["error"] as? [String: Any]
+        let candidates: [Any?] = [
+            body["retryAfter"],
+            nested?["retryAfter"],
+            body["retryAfterSeconds"],
+            response.value(forHTTPHeaderField: "Retry-After"),
+        ]
+        let boolType = type(of: NSNumber(value: true))
+        for raw in candidates {
+            if let text = raw as? String,
+               let parsed = Int(text.trimmingCharacters(in: .whitespacesAndNewlines))
+            {
+                return parsed
+            }
+            if let number = raw as? NSNumber, type(of: number) != boolType {
+                return number.intValue
+            }
+        }
+        return nil
     }
 
     func handleResponse(_ response: HTTPURLResponse, data: Data) throws -> [String: Any] {
@@ -243,20 +306,18 @@ public final class VedikaClient {
         case 200..<300:  // job submit answers 202
             return body
         case 401:
-            throw VedikaAuthError(body["error"] as? String ?? "Invalid API key", body: body)
+            throw VedikaAuthError(extractErrorMessage(body, fallback: "Invalid API key"), body: body)
         case 402:
             throw VedikaInsufficientCredits(
-                body["error"] as? String ?? "Insufficient wallet balance", body: body)
+                extractErrorMessage(body, fallback: "Insufficient wallet balance"), body: body)
         case 429:
             // The body `code` names the limiter that refused the call; the
             // rate-limit headers describe the per-minute limiter only, so
             // nothing is decided from them. This client never retries a 429.
-            let bodyRetry = (body["retryAfter"] as? NSNumber)?.intValue
-            let retryAfter = bodyRetry ?? response.value(forHTTPHeaderField: "Retry-After").flatMap(Int.init)
             throw VedikaRateLimitError(
-                body["message"] as? String ?? "Rate limit exceeded",
+                extractErrorMessage(body, fallback: "Rate limit exceeded"),
                 body: body,
-                retryAfterSeconds: retryAfter
+                retryAfterSeconds: extractRetryAfterSeconds(body, response: response)
             )
         case 300..<400:
             // Credential-routing: redirects are refused (see
@@ -271,13 +332,13 @@ public final class VedikaClient {
             )
         case 500...:
             throw VedikaServerError(
-                body["error"] as? String ?? "Server error: \(response.statusCode)",
+                extractErrorMessage(body, fallback: "Server error: \(response.statusCode)"),
                 statusCode: response.statusCode,
                 body: body
             )
         default:
             throw VedikaApiError(
-                body["error"] as? String ?? "API error: \(response.statusCode)",
+                extractErrorMessage(body, fallback: "API error: \(response.statusCode)"),
                 statusCode: response.statusCode,
                 body: body
             )

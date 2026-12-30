@@ -169,6 +169,48 @@ final class ErrorHandlingTests: XCTestCase {
         server.enqueue(stub(200, #"{"success":true}"#))
         _ = try await client().vastu.vastuScore("overall", params: [:])
         let wire = try XCTUnwrap(server.requests().first)
-        XCTAssertEqual(header(wire, "X-SDK"), "vedika-swift/1.8.0")
+        XCTAssertEqual(header(wire, "X-SDK"), "vedika-swift/1.9.0")
+    }
+
+    func testNestedErrorExtractsCodeAndMessage() async throws {
+        server.enqueue(stub(400, #"{"success":false,"error":{"code":"MISSING_DATETIME","message":"datetime is required"}}"#))
+        do {
+            _ = try await client().vastu.vastuScore("overall", params: [:])
+            XCTFail("a 400 must throw")
+        } catch let error as VedikaApiError {
+            XCTAssertEqual(error.statusCode, 400)
+            XCTAssertEqual(error.code, "MISSING_DATETIME")
+            XCTAssertEqual(error.message, "datetime is required")
+        }
+    }
+
+    func test529ModelErrorExtractsErrorTypeAndMessage() async throws {
+        for _ in 0..<3 {
+            server.enqueue(stub(529, #"{"type":"error","error":{"type":"overloaded_error","message":"The model is busy"}}"#))
+        }
+        do {
+            _ = try await client().vastu.vastuScore("overall", params: [:])
+            XCTFail("a 529 must throw")
+        } catch let error as VedikaServerError {
+            XCTAssertEqual(error.statusCode, 529)
+            XCTAssertEqual(error.code, "overloaded_error")
+            XCTAssertEqual(error.message, "The model is busy")
+        }
+        XCTAssertEqual(server.requests().count, 3)
+    }
+
+    func test429NestedErrorAndRetryAfterSecondsAreParsed() async throws {
+        server.enqueue(stub(429, #"{"success":false,"error":{"code":"DAILY_LIMIT_EXCEEDED","message":"Daily cap reached"},"retryAfterSeconds":45}"#))
+        do {
+            _ = try await client().vastu.vastuScore("overall", params: [:])
+            XCTFail("a 429 must throw")
+        } catch let error as VedikaRateLimitError {
+            XCTAssertEqual(error.code, "DAILY_LIMIT_EXCEEDED")
+            XCTAssertEqual(error.message, "Daily cap reached")
+            XCTAssertTrue(error.isDailyLimit)
+            XCTAssertFalse(error.isRetryable)
+            XCTAssertEqual(error.retryAfterSeconds, 45)
+        }
+        XCTAssertEqual(server.requests().count, 1)
     }
 }

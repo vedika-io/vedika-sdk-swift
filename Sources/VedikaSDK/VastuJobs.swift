@@ -8,6 +8,26 @@ public struct VastuJobsRequestItem: VastuEncodable {
     public var dictionary: [String: Any] { ["id": id, "input": input.dictionary] }
 }
 
+/// One flat of a building: the name of its plan under `plans`, and how the flat stands against it.
+public struct VastuJobsFlat: VastuRequest {
+    public var plan: String
+    /// Left and right of the drawing are changed over. A flat is mirrored first and turned after.
+    public var mirrored: Bool
+    /// How far the flat is turned clockwise, from 0 up to 360 degrees.
+    public var turnedDeg: Double
+    /// The other fields of the operation, such as `inputSource`.
+    public var fields: [String: Any]
+    public init(plan: String, mirrored: Bool = false, turnedDeg: Double = 0, fields: [String: Any] = [:]) {
+        self.plan = plan; self.mirrored = mirrored; self.turnedDeg = turnedDeg; self.fields = fields
+    }
+    public var dictionary: [String: Any] {
+        var result = fields
+        result["plan"] = plan
+        if mirrored || turnedDeg != 0 { result["placed"] = ["mirrored": mirrored, "turnedDeg": turnedDeg] as [String: Any] }
+        return result
+    }
+}
+
 /// Queue 1 to 1,000 assessments, plan analyses or reports (`POST /v2/astrology/vastu/jobs`). The submit
 /// needs a caller-retained idempotency key: the same key and body return the
 /// same job, a different body under the same key is refused with 409.
@@ -16,10 +36,15 @@ public struct VastuJobsRequest: VastuRequest {
     public var items: [VastuJobsRequestItem]
     /// An active webhook on this account that receives the job's final event.
     public var webhookId: String?
-    public init(items: [VastuJobsRequestItem], webhookId: String? = nil, operation: String = "assessments") { self.items = items; self.webhookId = webhookId; self.operation = operation }
+    /// Plans that several items share, by a name you choose. A `VastuJobsFlat` names one.
+    public var plans: [String: [String: Any]]?
+    public init(items: [VastuJobsRequestItem], webhookId: String? = nil, operation: String = "assessments", plans: [String: [String: Any]]? = nil) {
+        self.items = items; self.webhookId = webhookId; self.operation = operation; self.plans = plans
+    }
     public var dictionary: [String: Any] {
         var result: [String: Any] = ["operation": operation, "items": items.map { $0.dictionary }]
         if let webhookId { result["webhookId"] = webhookId }
+        if let plans { result["plans"] = plans }
         return result
     }
 }
