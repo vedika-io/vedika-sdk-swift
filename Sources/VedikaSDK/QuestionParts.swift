@@ -2,8 +2,7 @@
 // for what is saved for one of your end users.
 import Foundation
 
-/// A file to read with a question, such as an old reading. Needs
-/// `speed: "pro-ultra"`.
+/// A file to read with a question, such as an old reading.
 public struct VedikaFile: Equatable, Sendable {
     /// Its name, such as `reading-2024.pdf`.
     public let title: String?
@@ -57,7 +56,7 @@ public struct VedikaFile: Equatable, Sendable {
 }
 
 /// One of your own tools. The model calls it when the answer needs it: see
-/// `VedikaAnswer.toolCalls`. Needs `speed: "pro-ultra"`.
+/// `VedikaAnswer.toolCalls`.
 public struct VedikaTool {
     public let name: String
     public let description: String
@@ -133,7 +132,7 @@ public struct VedikaToolCall {
 
 /// A turn that waits for your tools. Run each call, then send the same question
 /// again with `turnId` as `toolTurnId` and one `VedikaToolResult` for each
-/// call. A turn waits one hour.
+/// call. A turn waits 24 hours, 7 days with an Enterprise key.
 public struct VedikaToolCalls {
     public let turnId: String
     public let calls: [VedikaToolCall]
@@ -188,31 +187,42 @@ public struct VedikaCard {
     }
 }
 
-/// The content of a file the person asked for; your app builds the file from it.
+/// A finished file the model wrote with code: a CSV, or a Word, Excel,
+/// PowerPoint or PDF file when `container` names that skill. Get its bytes with
+/// `downloadFile(file.id)`. It is stored until you delete it.
 public struct VedikaAnswerFile {
-    /// `excel`, with `columns` and `rows`, or `word`, with `text`.
+    /// Always `file`.
     public let format: String
+    /// For `downloadFile`.
+    public let id: String
+    /// The file's name.
     public let title: String
-    public let columns: [String]
-    /// Each cell is a `String` or an `NSNumber`.
-    public let rows: [[Any]]
-    /// The document, in markdown.
-    public let text: String
+    public let mimeType: String?
+    public let sizeBytes: Int?
 
     init?(json: Any?) {
-        guard let map = json as? [String: Any], let format = map["format"] as? String else { return nil }
-        self.format = format
+        guard let map = json as? [String: Any], let id = map["id"] as? String else { return nil }
+        format = map["format"] as? String ?? "file"
+        self.id = id
         title = map["title"] as? String ?? ""
-        columns = map["columns"] as? [String] ?? []
-        rows = map["rows"] as? [[Any]] ?? []
-        text = map["text"] as? String ?? ""
+        mimeType = map["mimeType"] as? String
+        sizeBytes = (map["sizeBytes"] as? NSNumber)?.intValue
     }
 }
 
-/// A page the answer used.
+/// A page the answer used or a search returned.
 public struct VedikaWebSource: Equatable, Sendable {
     public let url: String
     public let title: String
+    /// When the page was last updated, when the search knows.
+    public var pageAge: String?
+
+    static func list(_ json: Any?) -> [VedikaWebSource] {
+        (json as? [Any] ?? []).compactMap { item in
+            guard let page = item as? [String: Any], let url = page["url"] as? String else { return nil }
+            return VedikaWebSource(url: url, title: page["title"] as? String ?? "", pageAge: page["pageAge"] as? String)
+        }
+    }
 }
 
 /// What a web search found and cost. Show the sources with the answer.
@@ -221,16 +231,16 @@ public struct VedikaWebSearch: Equatable, Sendable {
     public let pagesRead: Int
     public let priceUsd: Double
     public let sources: [VedikaWebSource]
+    /// Every page the searches returned, whether or not the answer used it.
+    public let results: [VedikaWebSource]
 
     init?(json: Any?) {
         guard let map = json as? [String: Any] else { return nil }
         searches = (map["searches"] as? NSNumber)?.intValue ?? 0
         pagesRead = (map["pagesRead"] as? NSNumber)?.intValue ?? 0
         priceUsd = (map["priceUsd"] as? NSNumber)?.doubleValue ?? 0
-        sources = (map["sources"] as? [Any] ?? []).compactMap { item -> VedikaWebSource? in
-            guard let source = item as? [String: Any], let url = source["url"] as? String else { return nil }
-            return VedikaWebSource(url: url, title: source["title"] as? String ?? "")
-        }
+        sources = VedikaWebSource.list(map["sources"])
+        results = VedikaWebSource.list(map["results"])
     }
 }
 
@@ -272,7 +282,7 @@ extension VedikaClient {
     }
 
     /// `id` as one escaped path segment.
-    private func pathSegment(_ id: String) throws -> String {
+    func pathSegment(_ id: String) throws -> String {
         let plain = CharacterSet(
             charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
         guard !id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, id != ".", id != "..",

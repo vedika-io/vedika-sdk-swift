@@ -57,7 +57,7 @@ public struct RoomCaptureUploader {
     /// `POST /v2/astrology/vastu/scans/save` (`snapshot.capture`). Only the
     /// capture JSON is stored; no mesh or camera image is ever uploaded.
     ///
-    /// This call is billed (USD 0.005 per save) and needs account scan
+    /// This call is billed (USD 0.01 per save) and needs account scan
     /// storage enabled on the deployment; otherwise the API answers
     /// `503 SCAN_STORAGE_DISABLED` before any charge.
     ///

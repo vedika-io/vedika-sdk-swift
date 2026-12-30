@@ -28,21 +28,25 @@ extension VastuService {
             "/api/v1/vastu/chat/uploads", pdf: pdf, filename: filename, idempotencyKey: idempotencyKey)
     }
 
-    /// Ask a question about a Vastu report: pass exactly one of `report` (a
-    /// response body from plan/analyze, plan/report, audit or score, up to
-    /// 64 KB) or `reportRef` (an upload). A follow-up may pass only
-    /// `conversationId`, which reuses the conversation's saved report.
+    /// Ask a question about a Vastu report or a home: pass exactly one of
+    /// `report` (a response body from plan/analyze, plan/report, audit or
+    /// score, up to 64 KB), `reportRef` (an upload), `plan` (the home itself,
+    /// as the `plan` a Vastu call returned) or `propertyId` (a home you saved,
+    /// with its plan in `data.plan`). A follow-up may pass only
+    /// `conversationId`, which reuses what the conversation holds.
     @discardableResult
     public func askVastuReport(
         _ question: String,
         report: [String: Any]? = nil,
         reportRef: VastuReportRef? = nil,
+        plan: [String: Any]? = nil,
+        propertyId: String? = nil,
         conversationId: String? = nil,
         language: String? = nil,
         speed: String? = nil
     ) async throws -> [String: Any] {
         let body = try VastuReportChat.askBody(
-            question: question, report: report, reportRef: reportRef,
+            question: question, report: report, reportRef: reportRef, plan: plan, propertyId: propertyId,
             conversationId: conversationId, language: language, speed: speed)
         return try await client.post("/api/v1/astrology/query", body: body)
     }
@@ -59,21 +63,26 @@ enum VastuReportChat {
 
     static func askBody(
         question: String, report: [String: Any]?, reportRef: VastuReportRef?,
+        plan: [String: Any]? = nil, propertyId: String? = nil,
         conversationId: String?, language: String?, speed: String?
     ) throws -> [String: Any] {
-        if report != nil && reportRef != nil {
-            throw VedikaApiError("askVastuReport takes exactly one of report or reportRef, not both")
+        let given = [report != nil, reportRef != nil, plan != nil, propertyId != nil].filter { $0 }.count
+        if given > 1 {
+            throw VedikaApiError("askVastuReport takes exactly one of report, reportRef, plan or propertyId")
         }
         if let reportRef, !isValidUploadId(reportRef.id) {
             throw VedikaApiError("reportRef.id must be a vup_ id from uploadVastuReport")
         }
-        if report == nil && reportRef == nil && (conversationId ?? "").isEmpty {
-            throw VedikaApiError("askVastuReport needs a report, a reportRef or a conversationId that already holds one")
+        if given == 0 && (conversationId ?? "").isEmpty {
+            throw VedikaApiError(
+                "askVastuReport needs a report, a reportRef, a plan, a propertyId or a conversationId that already holds one")
         }
         var body: [String: Any] = ["question": question]
         if let language { body["language"] = language }
         if let report { body["vastuContext"] = ["report": report] }
         if let reportRef { body["vastuContext"] = ["reportRef": reportRef.dictionary] }
+        if let plan { body["vastuContext"] = ["plan": plan] }
+        if let propertyId { body["vastuContext"] = ["propertyId": propertyId] }
         if let conversationId, !conversationId.isEmpty { body["conversationId"] = conversationId }
         if let speed { body["speed"] = speed }
         return body

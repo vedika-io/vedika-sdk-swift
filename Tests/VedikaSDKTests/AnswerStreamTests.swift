@@ -162,7 +162,7 @@ final class AnswerStreamTests: XCTestCase {
                 "dataUrl": "data:image/svg+xml;base64,PHN2Zy8+",
             ],
             "card": ["tool": "vedika_dasha", "data": ["current": words]],
-            "file": ["format": "excel", "title": words, "columns": ["Date"], "rows": [["2027-02-14", 12.5]]],
+            "file": ["format": "file", "id": "file_1", "title": words, "mimeType": "text/csv", "sizeBytes": 12],
             "web": ["searches": 2, "pagesRead": 1, "priceUsd": 0.04, "sources": [source]],
             "ask": ["call_id": "call_2", "questions": [question]],
         ]
@@ -182,11 +182,11 @@ final class AnswerStreamTests: XCTestCase {
         XCTAssertEqual(answer.charts.map(\.dataUrl), ["data:image/svg+xml;base64,PHN2Zy8+"])
         XCTAssertEqual(answer.cards.map(\.tool), ["vedika_dasha"])
         XCTAssertEqual((answer.cards.first?.data as? [String: Any])?["current"] as? String, words)
-        XCTAssertEqual(answer.files.map(\.format), ["excel"])
+        XCTAssertEqual(answer.files.map(\.format), ["file"])
+        XCTAssertEqual(answer.files.map(\.id), ["file_1"])
         XCTAssertEqual(answer.files.map(\.title), [words])
-        XCTAssertEqual(answer.files.first?.columns, ["Date"])
-        XCTAssertEqual(answer.files.first?.rows.first?.first as? String, "2027-02-14")
-        XCTAssertEqual(answer.files.first?.rows.first?.last as? Double, 12.5)
+        XCTAssertEqual(answer.files.first?.mimeType, "text/csv")
+        XCTAssertEqual(answer.files.first?.sizeBytes, 12)
         XCTAssertEqual(answer.webSearch?.searches, 2)
         XCTAssertEqual(answer.webSearch?.pagesRead, 1)
         XCTAssertEqual(answer.webSearch?.priceUsd ?? 0, 0.04, accuracy: 1e-9)
@@ -254,12 +254,12 @@ final class AnswerStreamTests: XCTestCase {
             _ = try await client().ask(
                 question, birthDetails: birth, speed: "pro-ultra", attachments: [VedikaFile(url: link, title: "r.pdf")],
                 tools: tools, toolTurnId: "turn_1", toolResults: results, toolChoice: ["type": "any"], maxTokens: 900,
-                effort: "high", detail: "brief", stop: ["END"], idempotencyKey: "order-0000000000000001")
+                effort: "high", model: "pro-ultra", thinking: ["type": "disabled"], detail: "brief", stop: ["END"], idempotencyKey: "order-0000000000000001")
             server.enqueue(.init(body: "event: completed\ndata: {\"response\":\"ok\"}\n\n"))
             _ = try await client().streamQuestion(
                 question, birthDetails: birth, speed: "pro-ultra", attachments: [VedikaFile(url: link, title: "r.pdf")],
                 tools: tools, toolTurnId: "turn_1", toolResults: results, toolChoice: ["type": "any"], maxTokens: 900,
-                effort: "high", detail: "brief", stop: ["END"], idempotencyKey: "order-0000000000000002"
+                effort: "high", model: "pro-ultra", thinking: ["type": "disabled"], detail: "brief", stop: ["END"], idempotencyKey: "order-0000000000000002"
             ).finalAnswer()
             let file: [String: Any] = ["type": "document", "title": "r.pdf", "source": ["type": "url", "url": link]]
             let typed: [String: Any] = ["type": "computer_20250124", "name": "computer", "display_width_px": 1024]
@@ -271,7 +271,7 @@ final class AnswerStreamTests: XCTestCase {
             let expected: [String: Any] = [
                 "question": question, "birthDetails": birth, "speed": "pro-ultra", "attachments": [file],
                 "tools": [typed, own, ["type": "computer_toolset_20260801"]], "toolTurnId": "turn_1", "toolResults": [result],
-                "toolChoice": ["type": "any"], "maxTokens": 900, "effort": "high", "detail": "brief", "stop": ["END"],
+                "toolChoice": ["type": "any"], "maxTokens": 900, "effort": "high", "model": "pro-ultra", "thinking": ["type": "disabled"], "detail": "brief", "stop": ["END"],
             ]
             XCTAssertEqual(try sent(index * 2) as NSDictionary, expected as NSDictionary)
             XCTAssertEqual(try sent(index * 2 + 1) as NSDictionary, expected as NSDictionary)

@@ -107,7 +107,7 @@ public struct VedikaAnswer {
     public internal(set) var charts: [VedikaChart] = []
     /// The results the turn chose to show, when the question set `show`.
     public internal(set) var cards: [VedikaCard] = []
-    /// The files the turn made, when `show` had `file`.
+    /// The finished files the model wrote with code; see `downloadFile`.
     public internal(set) var files: [VedikaAnswerFile] = []
     /// What a web search found and cost.
     public internal(set) var webSearch: VedikaWebSearch?
@@ -273,7 +273,8 @@ extension VedikaClient {
         responseFormat: String?, responseSchema: [String: Any]?, thinkingSummary: Bool?,
         vastuContext: [String: Any]?, webSearch: Bool?, memoryUserId: String?, attachments: [VedikaFile],
         show: [String], tools: [VedikaTool], toolTurnId: String?, toolResults: [VedikaToolResult],
-        toolChoice: [String: Any]?, maxTokens: Int?, effort: String?, detail: String?, stop: [String]
+        toolChoice: [String: Any]?, maxTokens: Int?, effort: String?, model: String?, thinking: [String: Any]?, detail: String?, stop: [String],
+        container: Any?
     ) throws -> [String: Any] {
         guard images.count <= Self.maxQuestionImages else {
             throw VedikaApiError("Send at most \(Self.maxQuestionImages) images per question")
@@ -300,7 +301,10 @@ extension VedikaClient {
         if let toolChoice { body["toolChoice"] = toolChoice }
         if let maxTokens { body["maxTokens"] = maxTokens }
         if let effort { body["effort"] = effort }
+        if let model { body["model"] = model }
+        if let thinking { body["thinking"] = thinking }
         if let detail { body["detail"] = detail }
+        if let container { body["container"] = container }
         if !stop.isEmpty { body["stop"] = stop }
         return body
     }
@@ -308,26 +312,31 @@ extension VedikaClient {
     /// Ask and wait for the whole answer. `VedikaAnswer(response:)` reads it with
     /// the same fields a streamed answer has.
     ///
-    /// `images` are base64, data URIs or public https URLs and need
-    /// `speed: "pro-ultra"`; a refused photo is not charged and carries an
-    /// `IMAGE_INPUT_*` code on the error.
+    /// `images` are base64, data URIs or public https URLs. A refused photo is not
+    /// charged and carries an `IMAGE_INPUT_*` code on the error.
     ///
     /// `systemPrompt` is your own instructions for the answer and `promptSystem`
-    /// the answer style, such as `kp`. `responseSchema` is the JSON Schema of the
+    /// another way to choose the chart system: `vedic`, `western`, `kp` or `vastu`. `responseSchema` is the JSON Schema of the
     /// answer, with `responseFormat: "json_schema"`. `vastuContext` is a Vastu
     /// report the question is about. `thinkingSummary` asks for a short note on
     /// how the model reasoned, which only `streamQuestion` gives.
     ///
-    /// These need `speed: "pro-ultra"`: `attachments` (files to read with the
+    /// A question can also carry `attachments` (files to read with the
     /// question), `show` (what your app can show beside the answer: `chart`, `art`,
-    /// `card`, `file`, `questions`), `memoryUserId` (your own id for the end user; see `getMemory`),
+    /// `card`, `questions`), `memoryUserId` (your own id for the end user; see `getMemory`),
     /// `tools` (your own tools), and `toolTurnId` with `toolResults` to
     /// send back what your tools gave. A file that cannot be sent throws
     /// `VedikaApiError` before anything is sent.
     ///
     /// `toolChoice` is the model API's own object, such as `["type": "auto"]`.
-    /// `maxTokens`, `effort` (`low`, `medium`, `high` or `max`), `detail`
-    /// (`brief`, `standard` or `detailed`) and `stop` shape the answer.
+    /// `maxTokens`, `effort` (`low`, `medium`, `high`, `xhigh` or `max`; `medium`
+    /// when left out), `detail` (`brief`, `standard` or `detailed`) and `stop` shape
+    /// the answer.
+    /// `model` is `pro-ultra`, the same as leaving it out, or `pro-ultra-max`, the
+    /// stronger model, which costs more. `thinking` with `["type": "disabled"]` has
+    /// Pro Ultra answer without thinking first; it goes with `effort` `high` or lower,
+    /// and Pro Ultra Max always thinks. Leave `speed` out: the levels it chose between
+    /// are retired, and Vedika Pro Ultra answers them.
     /// `idempotencyKey` is your own key for this request: a repeat of the same key
     /// and question within 6 hours gives back the first answer, free. Without one,
     /// `ask` makes a new key for each call.
@@ -339,7 +348,7 @@ extension VedikaClient {
         webSearch: Bool? = nil, memoryUserId: String? = nil, attachments: [VedikaFile] = [],
         show: [String] = [], tools: [VedikaTool] = [], toolTurnId: String? = nil,
         toolResults: [VedikaToolResult] = [], toolChoice: [String: Any]? = nil, maxTokens: Int? = nil,
-        effort: String? = nil, detail: String? = nil, stop: [String] = [], idempotencyKey: String? = nil
+        effort: String? = nil, model: String? = nil, thinking: [String: Any]? = nil, detail: String? = nil, stop: [String] = [], container: Any? = nil, idempotencyKey: String? = nil
     ) async throws -> [String: Any] {
         let body = try questionBody(
             question, birthDetails: birthDetails, language: language, conversationId: conversationId,
@@ -347,7 +356,8 @@ extension VedikaClient {
             responseFormat: responseFormat, responseSchema: responseSchema, thinkingSummary: thinkingSummary,
             vastuContext: vastuContext, webSearch: webSearch, memoryUserId: memoryUserId, attachments: attachments,
             show: show, tools: tools, toolTurnId: toolTurnId, toolResults: toolResults, toolChoice: toolChoice,
-            maxTokens: maxTokens, effort: effort, detail: detail, stop: stop)
+            maxTokens: maxTokens, effort: effort, model: model, thinking: thinking, detail: detail, stop: stop,
+            container: container)
         return try await post("/api/v1/astrology/query", body: body, idempotencyKey: idempotencyKey)
     }
 
@@ -361,7 +371,7 @@ extension VedikaClient {
         webSearch: Bool? = nil, memoryUserId: String? = nil, attachments: [VedikaFile] = [],
         show: [String] = [], tools: [VedikaTool] = [], toolTurnId: String? = nil,
         toolResults: [VedikaToolResult] = [], toolChoice: [String: Any]? = nil, maxTokens: Int? = nil,
-        effort: String? = nil, detail: String? = nil, stop: [String] = [], idempotencyKey: String? = nil
+        effort: String? = nil, model: String? = nil, thinking: [String: Any]? = nil, detail: String? = nil, stop: [String] = [], container: Any? = nil, idempotencyKey: String? = nil
     ) -> AsyncThrowingStream<VedikaStreamEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
@@ -373,7 +383,8 @@ extension VedikaClient {
                         thinkingSummary: thinkingSummary, vastuContext: vastuContext, webSearch: webSearch,
                         memoryUserId: memoryUserId, attachments: attachments, show: show, tools: tools,
                         toolTurnId: toolTurnId, toolResults: toolResults, toolChoice: toolChoice,
-                        maxTokens: maxTokens, effort: effort, detail: detail, stop: stop)
+                        maxTokens: maxTokens, effort: effort, model: model, thinking: thinking, detail: detail, stop: stop,
+                        container: container)
                     try await self.readEvents(
                         "/api/v1/astrology/query/stream", body: body, idempotencyKey: idempotencyKey
                     ) {
@@ -403,8 +414,8 @@ extension VedikaClient {
         systemPrompt: String? = nil, promptSystem: String? = nil, responseFormat: String? = nil,
         responseSchema: [String: Any]? = nil, thinkingSummary: Bool? = nil, vastuContext: [String: Any]? = nil,
         webSearch: Bool? = nil, memoryUserId: String? = nil, show: [String] = [], tools: [VedikaTool] = [],
-        toolChoice: [String: Any]? = nil, maxTokens: Int? = nil, effort: String? = nil, detail: String? = nil,
-        stop: [String] = [], idempotencyKey: String? = nil
+        toolChoice: [String: Any]? = nil, maxTokens: Int? = nil, effort: String? = nil, model: String? = nil, thinking: [String: Any]? = nil, detail: String? = nil,
+        stop: [String] = [], container: Any? = nil, idempotencyKey: String? = nil
     ) -> AsyncThrowingStream<VedikaStreamEvent, Error> {
         let text = picks.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }.joined(separator: ", ")
@@ -417,8 +428,8 @@ extension VedikaClient {
             systemPrompt: systemPrompt, promptSystem: promptSystem, responseFormat: responseFormat,
             responseSchema: responseSchema, thinkingSummary: thinkingSummary, vastuContext: vastuContext,
             webSearch: webSearch, memoryUserId: memoryUserId, show: show, tools: tools,
-            toolChoice: toolChoice, maxTokens: maxTokens, effort: effort, detail: detail, stop: stop,
-            idempotencyKey: idempotencyKey)
+            toolChoice: toolChoice, maxTokens: maxTokens, effort: effort, model: model, thinking: thinking, detail: detail, stop: stop,
+            container: container, idempotencyKey: idempotencyKey)
     }
 
     private func readEvents(

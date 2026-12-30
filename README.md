@@ -1,7 +1,7 @@
 # Vedika Swift SDK
 
-Native Swift client for the [Vedika](https://vedika.io) astrology API, covering the
-Vastu surface and the AR view. URLSession only — no external dependencies.
+Native Swift client for the [Vedika](https://vedika.io) astrology API: questions, palm
+readings from a photo, Vastu and the AR view. URLSession only, no external dependencies.
 
 This repository is a mirror. The source of truth is the Swift package in the Vedika
 monorepo; the package lives here at the repository root because SwiftPM cannot
@@ -23,7 +23,7 @@ if let ask = answer.askUser, let id = answer.conversationId {
 
 `ask` returns the whole reply at once. Leaving the `for try await` loop, or
 cancelling its task, stops the request. Photos go in `images` (base64, data URI
-or https URL) with `speed: "pro-ultra"`. `VedikaClient.encodeImage(data)` turns
+or https URL). `VedikaClient.encodeImage(data)` turns
 photo bytes into that base64.
 
 A question also takes `systemPrompt` (your own instructions), `promptSystem`,
@@ -31,23 +31,21 @@ A question also takes `systemPrompt` (your own instructions), `promptSystem`,
 `VedikaAnswer(response:)` reads the reply of `ask`, with the same fields a
 streamed answer has.
 
-`ask` and `streamQuestion` also take `maxTokens`, `effort`, `detail`, `stop` and
+`ask` and `streamQuestion` also take `maxTokens`, `effort`, `model`, `thinking`, `detail`, `stop` and
 `idempotencyKey`, your own key that makes a repeat of the same request safe:
 
 ```swift
 let reply = try await client.ask(
-    question, birthDetails: birth, speed: "pro-ultra", maxTokens: 2000, idempotencyKey: savedKey)
+    question, birthDetails: birth, maxTokens: 2000, idempotencyKey: savedKey)
 ```
 
 ## Files, charts and your own tools
-
-These need `speed: "pro-ultra"`.
 
 ```swift
 let reading = try Data(contentsOf: fileURL)
 let reply = try await client.ask(
     "What did this reading say about my career, and does my chart agree?",
-    birthDetails: birth, speed: "pro-ultra",
+    birthDetails: birth,
     attachments: [VedikaFile(mediaType: "application/pdf", data: reading, title: "reading-2024.pdf")],
     show: ["chart", "card"])  // what your app can show
 let answer = VedikaAnswer(response: reply)
@@ -58,9 +56,7 @@ A PDF can also go by link: `VedikaFile(url: "https://...", title: "reading.pdf")
 `answer.cards`, `answer.webSearch` (with `webSearch: true`) and
 `answer.limitedReason` sit beside the words too.
 
-Add `"file"` to `show` and a file the person asks for comes back as content in
-`answer.files` (on a stream, a `file` event), and your app builds the .xlsx or
-.docx from it. A stream also sends your tool's input as it is written, in
+A stream also sends your tool's input as it is written, in
 `tool_use_delta` events; run calls only from `tool_use`.
 
 Name your own tools in `tools`. When the answer needs one, the turn stops and
@@ -75,18 +71,69 @@ API that your app runs needs no schema:
 ```swift
 if let calls = answer.toolCalls {
     _ = try await client.ask(
-        question, birthDetails: birth, speed: "pro-ultra", toolTurnId: calls.turnId,
+        question, birthDetails: birth, toolTurnId: calls.turnId,
         toolResults: [VedikaToolResult(toolUseId: calls.calls[0].id, content: dates)])
 }
 ```
 
-Files are a PDF or plain text. There is no limit on their number or pages beyond the 25 MB request body. A Pro
+Files are a PDF or plain text. A PDF holds at most 600 pages and has no password, and everything you send must fit in 1,000,000 tokens. We add no other limit beyond the 25 MB request body. A Pro
 Ultra question takes up to 600 photos, 10 MB each as base64; photos and files sent as data share the 25 MB body. Tool names are 1 to 128 letters, digits, `_` or `-`,
 and a tool's input schema can be any schema the model API takes. A tool call's input is what the model wrote: check
-it before you use it. On Pro Ultra every new request gets a new answer; only a repeat of the same
+it before you use it. Every new request gets a new answer; only a repeat of the same
 request with the same `Idempotency-Key` within 6 hours returns the same answer, free. The max tokens setting goes up
-to 128,000 there and covers the written answer; thinking is extra and billed as output, and the two together never
-pass 128,000.
+to 128,000 there and covers thinking and the written answer together, so leave room for both. Both are
+billed as output.
+
+The model writes finished files with code: a CSV, or a Word, Excel, PowerPoint or PDF file when `container`
+names that skill (`docx`, `xlsx`, `pptx` or `pdf`). Each skill needs only its `skill_id`. `container` goes with a
+question as you write it. The files come in `answer.files`, each with its `id`, `title`, `mimeType` and
+`sizeBytes`; on a stream each one is a `file` event, and `finalAnswer()` collects them. `downloadFile` returns
+the bytes. A file is stored until you delete it with `DELETE /v1/files/{id}`.
+
+```swift
+let reply = try await client.ask(
+    "Make my chart a PDF", birthDetails: birth,
+    container: ["skills": [["skill_id": "pdf"]]])
+for file in VedikaAnswer(response: reply).files {
+    let bytes = try await client.downloadFile(file.id)
+    save(bytes, as: file.title)
+}
+```
+
+## Read a palm
+
+```swift
+do {
+    let photo = image.jpegData(compressionQuality: 0.9)!  // an iPhone's HEIC is not taken
+    let reading = try await client.palmistry.read(photo, hand: .right, language: "hi", tracedPhoto: true)
+    show(reading.display)                                 // the whole reading
+    if let data = reading.tracedPhoto { photoView.image = UIImage(data: data) }  // its lines drawn on it
+} catch let error as VedikaApiError where error.palmDisplay != nil {
+    show(error.palmDisplay)                               // what is wrong with the photo; not charged
+}
+
+func show(_ page: PalmDisplay?) {
+    for block in page?.blocks ?? [] {
+        if let title = block.title { addTitle(title, colour: block.color) }
+        if let text = block.text { addText(text) }
+        for part in block.parts { addText(part.label + ": " + part.text) }
+        for item in block.items { addBullet(item) }
+    }
+}
+```
+
+The same loop shows a reading and the advice for a better photo, in the language you asked for. Every
+other field is in `reading.data`. `read(left:right:)` reads both hands together. `deep: true` is a
+closer reading at its own price, which also answers a `question`, with the birth chart if you send
+`birth`. Then, with `reading.readingId`:
+
+```swift
+let answer = try await client.palmistry.ask(id, "shadi kb hogi btaiye")
+let pdf = try await client.palmistry.reportPDF(id, language: "hi", name: "Asha")
+```
+
+`compatibility`, `withChart` and `deleteReading` are there too. In an app, send the photo to your own
+server, call Vedika there, and hand the reply to `PalmReading(response:)` in the app.
 
 ## Memory for each of your users
 
@@ -104,7 +151,7 @@ try await client.deleteConversation(conversationId)
 ## Install
 
 ```swift
-.package(url: "https://github.com/vedika-io/vedika-sdk-swift.git", from: "1.8.0")
+.package(url: "https://github.com/vedika-io/vedika-sdk-swift.git", from: "1.9.0")
 ```
 
 Then add `VedikaSDK` to your target's dependencies. For the coached RoomPlan

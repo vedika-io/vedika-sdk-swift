@@ -30,6 +30,8 @@ final class LoopbackHTTPServer {
         var reason: String = "OK"
         var headers: [String: String] = ["Content-Type": "application/json"]
         var body: String = #"{"success":true,"data":{"ok":true}}"#
+        /// A file's bytes, sent in place of `body`.
+        var bytes: Data?
 
         static func redirect(to location: String) -> StubResponse {
             StubResponse(status: 302, reason: "Found", headers: ["Location": location], body: "")
@@ -203,7 +205,8 @@ final class LoopbackHTTPServer {
 
     private func writeResponse(_ fd: Int32, _ response: StubResponse) {
         var headers = response.headers
-        headers["Content-Length"] = "\(response.body.utf8.count)"
+        let payload = response.bytes ?? Data(response.body.utf8)
+        headers["Content-Length"] = "\(payload.count)"
         headers["Connection"] = "close"
 
         var text = "HTTP/1.1 \(response.status) \(response.reason)\r\n"
@@ -211,9 +214,8 @@ final class LoopbackHTTPServer {
             text += "\(key): \(value)\r\n"
         }
         text += "\r\n"
-        text += response.body
 
-        let bytes = Array(text.utf8)
+        let bytes = Array(text.utf8) + Array(payload)
         bytes.withUnsafeBufferPointer { ptr in
             _ = write(fd, ptr.baseAddress, ptr.count)
         }
